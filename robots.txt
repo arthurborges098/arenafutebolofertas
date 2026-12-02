@@ -1,3 +1,7 @@
+# Arena Futebol: tudo liberado para buscadores; arquivos técnicos fora.
 User-agent: *
 Allow: /
+Disallow: /*.json$
+
 Sitemap: https://arenafutebolofertas.com.br/sitemap.xml
+Sitemap: https://arenafutebolofertas.com.br/sitemap-news.xml
