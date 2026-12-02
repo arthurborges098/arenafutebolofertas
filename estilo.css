@@ -135,3 +135,7 @@ header .marca::before,.marca-topo::before{content:"";position:absolute;left:-1px
 .lista small{display:block;font-size:12px;opacity:.7;text-transform:uppercase;letter-spacing:1px}
 .lista b{display:block;font-size:18px;margin:4px 0}.lista em{font-style:normal;font-size:14px;opacity:.8}
 @media(max-width:560px){.lista .item{grid-template-columns:1fr}.lista img{width:100%;height:160px}}
+.resposta{border-left:4px solid var(--amarelo);margin:18px 0}.resposta b{color:var(--amarelo);text-transform:uppercase;font-size:13px;letter-spacing:1px}.resposta p{margin-top:6px}
+.faq details{background:#0008;border:1px solid #ffffff1f;border-radius:12px;padding:14px 16px;margin-top:10px}
+.faq summary{cursor:pointer;font-weight:800;font-size:17px}.faq p{margin-top:8px}
+.leia{margin-top:30px;border-top:1px solid #ffffff1f;padding-top:10px}
