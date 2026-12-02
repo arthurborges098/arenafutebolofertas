@@ -1,11 +1,12 @@
 // Aviso de cookies + Google Tag Manager (só carrega depois do "Aceitar") + evento do botão do canal.
 (function () {
-  var GTM = 'GTM-PQZVSFK6', TTQ = 'DC7MVNBC77U703IH290G', CHAVE = 'arena_cookies';
+  var GTM = 'GTM-PQZVSFK6', TTQ = 'DC7MVNBC77U703IH290G', CLARITY = 'zmj45lc5ho', CHAVE = 'arena_cookies';
   window.dataLayer = window.dataLayer || [];
 
   function carregarGTM() {
     if (window.__gtm) return; window.__gtm = 1;
     pixelTikTok();
+    clarity();
     window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
     var s = document.createElement('script'); s.async = true;
     s.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM;
@@ -20,12 +21,22 @@
     }(window, document, 'ttq');
   }
 
+  // Microsoft Clarity (mapa de calor e gravação de sessão)
+  function clarity() {
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, 'clarity', 'script', CLARITY);
+  }
+
   // clique em qualquer link do Telegram = conversão "clique_canal"
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href*="t.me/"]');
     if (!a) return;
     window.dataLayer.push({ event: 'clique_canal', pagina: location.pathname });
     if (window.ttq) window.ttq.track('ClickButton', { content_name: 'entrar_canal_telegram' });
+    if (window.clarity) window.clarity('event', 'clique_canal');
   });
 
   var escolha = null;
