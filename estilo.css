@@ -115,3 +115,23 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
 /* NATAL (dez/2026): gorrinho na logo. Para tirar em janeiro: apagar este bloco. */
 header .marca,.marca-topo{position:relative}
 header .marca::before,.marca-topo::before{content:"";position:absolute;left:-1px;top:-16px;width:44px;height:33px;background:url(/img/gorro.svg) no-repeat center/contain;transform:none;pointer-events:none;filter:drop-shadow(0 2px 2px #0006)}
+/* BLOG */
+.post main{max-width:760px}
+.trilha{font-size:14px;opacity:.75;margin-bottom:14px}.trilha a{color:#fff}
+.post article h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-style:normal;font-size:clamp(32px,5vw,48px);line-height:1.08;margin-top:12px;text-transform:none}
+.post .meta{font-size:14px;opacity:.7;margin-top:10px}
+.post figure{margin:20px 0}.post figure img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px}
+.post figcaption{font-size:12px;opacity:.6;margin-top:6px}
+.post article h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:26px;margin:30px 0 10px}
+.post article p,.post article li{font-size:18px;line-height:1.7}
+.post article ul{margin:8px 0 0 22px}
+.cta-post{margin:30px 0;text-align:center}
+.tags a{display:inline-block;margin:4px 6px 0 0;padding:6px 12px;border-radius:999px;background:#ffffff14;color:#fff;text-decoration:none;font-size:14px}
+.fontes{margin-top:22px;font-size:14px;opacity:.85}.fontes li{font-size:14px}
+.lista{display:grid;gap:14px;margin-top:18px}
+.lista .item{display:grid;grid-template-columns:160px 1fr;gap:16px;align-items:center;background:#0008;border:1px solid #ffffff1f;border-radius:16px;padding:12px;color:#fff;text-decoration:none}
+.lista .item:hover{border-color:var(--amarelo)}
+.lista img{width:160px;height:100px;object-fit:cover;border-radius:10px}
+.lista small{display:block;font-size:12px;opacity:.7;text-transform:uppercase;letter-spacing:1px}
+.lista b{display:block;font-size:18px;margin:4px 0}.lista em{font-style:normal;font-size:14px;opacity:.8}
+@media(max-width:560px){.lista .item{grid-template-columns:1fr}.lista img{width:100%;height:160px}}
