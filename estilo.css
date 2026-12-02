@@ -139,3 +139,17 @@ header .marca::before,.marca-topo::before{content:"";position:absolute;left:-1px
 .faq details{background:#0008;border:1px solid #ffffff1f;border-radius:12px;padding:14px 16px;margin-top:10px}
 .faq summary{cursor:pointer;font-weight:800;font-size:17px}.faq p{margin-top:8px}
 .leia{margin-top:30px;border-top:1px solid #ffffff1f;padding-top:10px}
+.trilha{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;margin-bottom:14px}
+.trilha a{color:#fff;opacity:.75;text-decoration:none;padding:0;background:none}.trilha a:hover{opacity:1;text-decoration:underline}
+.trilha span{opacity:.5}.trilha b{color:var(--amarelo);font-weight:600}
+/* BLOG: Montserrat + ícones Lucide (dono, 02/12/2026) */
+body.post,body.post main,body.post p,body.post li,body.post h1,body.post h2,body.post summary,body.post .botao{font-family:Montserrat,system-ui,sans-serif}
+.post article h1{font-family:Montserrat,sans-serif;font-weight:800;letter-spacing:-.5px}
+.post article h2,.post h2{font-family:Montserrat,sans-serif;font-weight:700;font-size:24px;text-transform:none;display:flex;align-items:center;gap:10px}
+.post main>h1{font-family:Montserrat,sans-serif;font-weight:800;font-style:normal}
+.ic{width:1.1em;height:1.1em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.18em}
+.trilha .ic{width:14px;height:14px;opacity:.5}
+.post .meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.post .meta .sep{width:10px}
+.post h2 .ic,.resposta b .ic{color:var(--amarelo)}
+.resposta b,.cta-post>b,.fontes summary,.tags{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cta-post>b{font-size:20px}.cta-post>b .ic{color:#2AABEE}
