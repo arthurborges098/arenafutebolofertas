@@ -1,20 +1,31 @@
 // Aviso de cookies + Google Tag Manager (só carrega depois do "Aceitar") + evento do botão do canal.
 (function () {
-  var GTM = 'GTM-PQZVSFK6', CHAVE = 'arena_cookies';
+  var GTM = 'GTM-PQZVSFK6', TTQ = 'DC7MVNBC77U703IH290G', CHAVE = 'arena_cookies';
   window.dataLayer = window.dataLayer || [];
 
   function carregarGTM() {
     if (window.__gtm) return; window.__gtm = 1;
+    pixelTikTok();
     window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
     var s = document.createElement('script'); s.async = true;
     s.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM;
     document.head.appendChild(s);
   }
 
+  // Pixel do TikTok (código oficial do Gerenciador de Eventos)
+  function pixelTikTok() {
+    !function (w, d, t) {
+      w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script");n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+      ttq.load(TTQ); ttq.page();
+    }(window, document, 'ttq');
+  }
+
   // clique em qualquer link do Telegram = conversão "clique_canal"
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href*="t.me/"]');
-    if (a) window.dataLayer.push({ event: 'clique_canal', pagina: location.pathname });
+    if (!a) return;
+    window.dataLayer.push({ event: 'clique_canal', pagina: location.pathname });
+    if (window.ttq) window.ttq.track('ClickButton', { content_name: 'entrar_canal_telegram' });
   });
 
   var escolha = null;
