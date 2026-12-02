@@ -1,0 +1,28 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;color:#fff;min-height:100vh;
+background:radial-gradient(120% 70% at 50% 0%,#1f7a3e 0%,#0d3b1f 45%,#050a07 100%) fixed}
+a{color:#ffd54a}
+header{display:flex;align-items:center;gap:10px;max-width:760px;margin:0 auto;padding:14px 18px;flex-wrap:wrap}
+header .marca{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:900;font-style:italic;font-size:18px;margin-right:auto}
+header .marca img{width:40px;height:40px;border-radius:50%;border:2px solid #ffd54a}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;font-size:14px;font-weight:700;padding:7px 11px;border-radius:8px;background:#0006}
+nav a.ativo,nav a:hover{background:#ffd54a;color:#111}
+main{max-width:760px;margin:0 auto;padding:18px 18px 40px}
+h1{font-size:32px;line-height:1.1;font-weight:900;font-style:italic;text-transform:uppercase;text-shadow:0 4px 14px #000a}
+h1 b{color:#ffd54a}
+h2{margin:26px 0 10px;font-size:20px;color:#ffd54a;text-transform:uppercase}
+p,li{font-size:17px;line-height:1.5}
+p+p{margin-top:10px}
+.caixa{background:#0008;border:1px solid #ffffff22;border-radius:14px;padding:16px 18px;margin-top:16px}
+.botao{display:inline-block;margin-top:18px;padding:15px 22px;background:linear-gradient(180deg,#2AABEE,#229ED9);color:#fff;
+text-decoration:none;font-size:19px;font-weight:900;border-radius:12px;box-shadow:0 8px 24px #0009}
+.botao.tt{background:#111;border:2px solid #fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.card{border-radius:12px;padding:14px 10px;text-align:center;font-weight:800;border:1px solid #ffffff33}
+.card .sigla{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;
+font-size:15px;font-weight:900;border:3px solid #fff8;margin-bottom:8px}
+.legal p,.legal li{font-size:15px;opacity:.92}
+.legal ul{margin:6px 0 0 20px}
+footer{max-width:760px;margin:0 auto;padding:0 18px 30px;font-size:12px;line-height:1.5;opacity:.6;text-align:center}
+footer a{color:#fff}
