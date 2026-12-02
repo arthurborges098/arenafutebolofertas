@@ -153,3 +153,13 @@ body.post,body.post main,body.post p,body.post li,body.post h1,body.post h2,body
 .post h2 .ic,.resposta b .ic{color:var(--amarelo)}
 .resposta b,.cta-post>b,.fontes summary,.tags{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
 .cta-post>b{font-size:20px}.cta-post>b .ic{color:#2AABEE}
+/* BLOG: hubs/pilares */
+.hub{margin-bottom:10px}.hub h1{font-family:Montserrat,sans-serif;font-weight:800;font-style:normal;font-size:clamp(28px,4.5vw,42px);line-height:1.1;text-transform:none;margin-top:10px}
+.hub p{margin-top:10px;opacity:.9}
+.pill{display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.pilares{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pilares a{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#ffffff10;border:1px solid #ffffff22;color:#fff;text-decoration:none;font-size:14px;font-weight:600}
+.pilares a:hover{border-color:var(--amarelo)}.pilares small{opacity:.6}
+.guia{display:flex;gap:14px;align-items:flex-start;margin-top:26px}.guia>.ic{width:28px;height:28px;color:var(--amarelo)}.guia p{margin-top:4px}
+.post .meta a{color:#fff}
+a.card{color:#fff;text-decoration:none;display:block}a.card:hover{border-color:var(--amarelo)}
