@@ -101,3 +101,10 @@ background:var(--amarelo);color:#111;font-family:Anton,Impact,sans-serif;font-si
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important}.msg{opacity:1}}
 .card .escudo{width:64px;height:64px;object-fit:contain;margin-bottom:10px;filter:drop-shadow(0 6px 12px #000a)}
+/* início: foto ocupando a tela toda, atrás do menu */
+body.home{position:relative}
+body.home::before{content:'';position:absolute;top:0;left:0;right:0;height:100svh;min-height:640px;z-index:-1;
+background:linear-gradient(180deg,#04120a66 0%,#04120a99 45%,#04120ae6 80%,var(--fundo) 100%),url(/img/bola.webp) center/cover no-repeat}
+body.home header{background:transparent;border-bottom-color:transparent}
+body.home .hero::before{display:none}
+body.home .hero{min-height:calc(100svh - 160px)!important;align-content:center}
