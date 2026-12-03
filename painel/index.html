@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Painel · Arena Futebol</title>
+<link rel="icon" href="/img/logo.png">
+<style>
+:root{--bg:#0d110e;--card:#161c18;--line:#26302a;--tx:#eef2ee;--mut:#8f9b92;--am:#ffd54a;--ok:#3ddc84;--bad:#ff6b6b;--warn:#ffb347}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,Segoe UI,Arial,sans-serif}
+a{color:var(--am)}header{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0d110ef0;z-index:5}
+header img{width:38px;height:38px;border-radius:50%;border:2px solid var(--am)}header b{font-size:17px}header small{color:var(--mut);margin-left:auto;text-align:right}
+main{max-width:1180px;margin:0 auto;padding:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.kpi span{color:var(--mut);font-size:12.5px;display:block}
+.kpi b{font-size:28px;display:block;margin-top:2px}.kpi i{font-style:normal;font-size:12px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+h2{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--am);margin:0 0 10px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--mut);font-weight:600;font-size:12px}
+td.n{text-align:right;white-space:nowrap}.mut{color:var(--mut)}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11.5px;font-weight:700;background:#ffffff14}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+.bars{display:flex;align-items:flex-end;gap:4px;height:110px;margin-top:6px}.bars div{flex:1;background:var(--am);border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.bars div:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#000;padding:2px 6px;border-radius:6px;font-size:11px;white-space:nowrap}
+.blbl{display:flex;justify-content:space-between;color:var(--mut);font-size:11px}
+#login{max-width:340px;margin:18vh auto;text-align:center}#login img{width:90px;border-radius:50%;border:3px solid var(--am)}
+#login input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--tx);font-size:16px;margin:14px 0 8px}
+#login button{width:100%;padding:12px;border:0;border-radius:10px;background:var(--am);font-weight:800;font-size:16px;cursor:pointer}
+label.lemb{display:block;color:var(--mut);font-size:13px;margin-top:8px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.tabs button{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:99px;padding:7px 14px;cursor:pointer;font-weight:600}
+.tabs button.on{background:var(--am);color:#111;border-color:var(--am)}
+.alerta{background:#ff6b6b18;border:1px solid #ff6b6b55;border-radius:12px;padding:10px 14px;margin-bottom:14px}
+</style></head><body>
+<div id="login">
+  <img src="/img/logo.png" alt=""><h1 style="font-size:20px">Painel da operação</h1>
+  <form id="f"><input id="s" type="password" placeholder="Senha" autocomplete="current-password" autofocus>
+  <button>Entrar</button><label class="lemb"><input type="checkbox" id="lemb" checked> lembrar neste aparelho</label></form>
+  <p id="err" class="bad"></p>
+</div>
+<div id="app" hidden>
+<header><img src="/img/logo.png" alt=""><b>Arena Futebol · Painel</b><small id="atu"></small></header>
+<main>
+  <div id="alertas"></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="tabs" id="tabs"></div>
+  <div id="conteudo"></div>
+</main></div>
+<script>
+const $ = (s) => document.querySelector(s);
+const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const brl = (n) => 'R$ ' + Number(n || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const quando = (s) => { if (!s) return '—'; const d = new Date(s); if (isNaN(d)) return esc(s); const m = (Date.now() - d) / 6e4;
+  if (m < 0) return d.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+  return m < 60 ? `há ${m | 0} min` : m < 1440 ? `há ${(m / 60) | 0} h` : d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ' ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); };
+
+async function abrir(senha) {
+  const r = await fetch('dados.json?t=' + Date.now(), { cache: 'no-store' }); const p = await r.json();
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(senha), 'PBKDF2', false, ['deriveKey']);
+  const k = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(p.salt), iterations: 200000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  const txt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(p.iv) }, k, b64(p.dados));
+  return JSON.parse(new TextDecoder().decode(txt));
+}
+async function entrar(senha, lembrar) {
+  try { const D = await abrir(senha); if (lembrar) localStorage.setItem('painel_s', senha); $('#login').hidden = true; $('#app').hidden = false; mostrar(D);
+    setInterval(async () => { try { mostrar(await abrir(senha)); } catch {} }, 5 * 60e3);
+  } catch { $('#err').textContent = 'Senha errada.'; localStorage.removeItem('painel_s'); }
+}
+$('#f').onsubmit = (e) => { e.preventDefault(); entrar($('#s').value, $('#lemb').checked); };
+if (localStorage.getItem('painel_s')) entrar(localStorage.getItem('painel_s'), true);
+
+const barras = (lista, campo, fmt = (v) => v) => { const vs = lista.map((x) => x[campo] ?? 0), mx = Math.max(1, ...vs);
+  return `<div class="bars">${lista.map((x) => `<div style="height:${(100 * (x[campo] ?? 0)) / mx}%" data-t="${x.d.slice(5)}: ${fmt(x[campo] ?? 0)}"></div>`).join('')}</div>
+  <div class="blbl"><span>${lista[0]?.d.slice(5) || ''}</span><span>${lista.at(-1)?.d.slice(5) || ''}</span></div>`; };
+const tabela = (cab, linhas) => `<table><tr>${cab.map((c) => `<th>${c}</th>`).join('')}</tr>${linhas.join('') || `<tr><td colspan="${cab.length}" class="mut">nada ainda</td></tr>`}</table>`;
+const sec = (t, h) => `<section><h2>${t}</h2>${h}</section>`;
+let aba = localStorage.getItem('painel_aba') || 'geral';
+
+function mostrar(D) {
+  window.D = D;
+  const idade = (Date.now() - new Date(D.gerado_em)) / 6e4;
+  $('#atu').innerHTML = `atualizado ${quando(D.gerado_em)}${idade > 75 ? ' <span class="bad">· PC desligado?</span>' : ''}<br><span class="mut">renova sozinho a cada 30 min</span>`;
+  // alertas automáticos
+  const al = [];
+  if (idade > 75) al.push('O painel não atualiza há mais de 1 h: o PC pode estar desligado ou sem internet.');
+  const lg = D.saude?.logs || {};
+  if (lg.ofertas_telegram && Date.now() - new Date(lg.ofertas_telegram) > 3 * 36e5 && new Date().getHours() >= 9 && new Date().getHours() <= 23) al.push('Ofertas do Telegram paradas há mais de 3 h.');
+  if (lg.vigia && Date.now() - new Date(lg.vigia) > 6 * 36e5) al.push('Vigia de jogos sem atividade há mais de 6 h.');
+  for (const t of D.saude?.tarefas || []) if (t.resultado && !/^(0|267009|267011|267008)$/.test(t.resultado)) al.push(`Tarefa "${esc(t.nome)}" terminou com erro (código ${esc(t.resultado)}).`);
+  if (D.tiktok?.falhas) al.push(`${D.tiktok.falhas} post(s) do TikTok com falha na Schedule & Chill.`);
+  $('#alertas').innerHTML = al.map((a) => `<div class="alerta">⚠️ ${a}</div>`).join('');
+
+  const k = (r, v, s = '') => `<div class="kpi"><span>${r}</span><b>${v ?? '—'}</b><i>${s}</i></div>`;
+  const h = D.historico || [], ont = h.at(-2) || {};
+  const dif = (c) => { const a = h.at(-1)?.[c], b = ont[c]; return a != null && b != null && a !== b ? `${a - b > 0 ? '+' : ''}${a - b} desde ontem` : ''; };
+  $('#kpis').innerHTML = [
+    k('Membros Telegram', D.telegram?.membros, dif('telegram')),
+    k('Seguidores X', D.x?.seguidores, '@' + (D.x?.conta || '')),
+    k('Posts TikTok (7 dias)', D.tiktok?.publicados_7d, `${D.tiktok?.agendados ?? 0} agendado(s)`),
+    k('Ofertas hoje', D.ofertas?.hoje, `${D.ofertas?.d7 ?? 0} em 7 dias`),
+    k('Posts no X hoje', D.x?.hoje, ''),
+    k('Comissão Shopee (30d)', brl(D.ganhos?.shopee_30d), `${D.ganhos?.shopee_pedidos_30d ?? 0} pedido(s)`),
+    k('Gasto total', brl(D.gastos?.total), 'pago + ativo'),
+    k('Posts no blog', D.blog?.publicados, `${D.blog?.rascunhos ?? 0} rascunho(s)`),
+  ].join('');
+
+  const abas = { geral: 'Geral', tiktok: 'TikTok', ofertas: 'Ofertas', dinheiro: 'Dinheiro', sistema: 'Sistema' };
+  $('#tabs').innerHTML = Object.entries(abas).map(([id, t]) => `<button class="${id === aba ? 'on' : ''}" data-a="${id}">${t}</button>`).join('');
+  $('#tabs').onclick = (e) => { const a = e.target.dataset.a; if (!a) return; aba = a; localStorage.setItem('painel_aba', a); mostrar(D); };
+
+  const st = (s) => `<span class="pill ${/publish/.test(s) ? 'ok' : /fail|error/.test(s) ? 'bad' : 'warn'}">${esc({ published: 'publicado', scheduled: 'agendado', failed: 'falhou' }[s] || s)}</span>`;
+  const tkPosts = tabela(['Post', 'Status', 'Quando', 'Views'], (D.tiktok?.posts || []).slice(0, 25).map((p) =>
+    `<tr><td>${p.url ? `<a href="${esc(p.url)}" target="_blank">${esc(p.texto)}</a>` : esc(p.texto)}${p.erro ? `<br><small class="bad">${esc(p.erro).slice(0, 90)}</small>` : ''}</td><td>${st(p.status)}</td><td class="n">${quando(p.quando)}</td><td class="n">${p.views ?? '<span class="mut">—</span>'}</td></tr>`));
+  const top = tabela(['Recordes', 'Views'], (D.controle?.top || []).map((t) => `<tr><td>${t.url ? `<a href="${esc(t.url)}" target="_blank">${esc(t.assunto)}</a>` : esc(t.assunto)}</td><td class="n">${t.views}</td></tr>`));
+  const ofUlt = tabela(['Última oferta', 'Loja', 'Preço', 'Quando'], (D.ofertas?.ultimas || []).map((o) => `<tr><td><a href="${esc(o.link)}" target="_blank">${esc(o.titulo)}</a></td><td>${esc(o.loja)}</td><td class="n">R$ ${esc(o.preco)}</td><td class="n">${quando(o.quando)}</td></tr>`));
+  const kv = (o) => tabela(['', 'Qtd'], Object.entries(o || {}).sort((a, b) => b[1] - a[1]).map(([a, b]) => `<tr><td>${esc(a === 'undefined' ? 'sem categoria' : a)}</td><td class="n">${b}</td></tr>`));
+  const avisos = tabela(['Aviso', 'Quando'], (D.avisos || []).map((a) => `<tr><td><span class="pill">${esc(a.tipo)}</span> ${esc(a.texto)}</td><td class="n">${quando(a.quando)}</td></tr>`));
+  const pend = tabela(['O que falta você fazer'], (D.pendencias || []).map((p) => `<tr><td>${esc(p.item)}${p.onde ? ` · <a href="${esc(p.onde)}" target="_blank">abrir</a>` : ''}</td></tr>`));
+  const tarefas = tabela(['Automação', 'Última vez', 'Próxima', 'Resultado'], (D.saude?.tarefas || []).map((t) =>
+    `<tr><td>${esc(t.nome.replace('Arena Futebol - ', ''))}</td><td class="n">${esc(t.ultima)}</td><td class="n">${esc(t.proxima)}</td><td class="n ${/^(0|267009|267011)$/.test(t.resultado) ? 'ok' : 'bad'}">${t.resultado === '0' ? 'ok' : t.resultado === '267009' ? 'rodando' : esc(t.resultado)}</td></tr>`));
+  const logs = tabela(['Robô', 'Última atividade'], Object.entries(D.saude?.logs || {}).map(([a, b]) => `<tr><td>${esc(a.replace('_', ' '))}</td><td class="n">${quando(b)}</td></tr>`));
+  const gastos = tabela(['Gasto', 'Data', 'Valor'], (D.gastos?.itens || []).map((g) => `<tr><td>${esc(g.item)} <span class="mut">${esc(g.status)}</span></td><td class="n">${esc(g.data)}</td><td class="n">${brl(g.valor)}</td></tr>`));
+  const blog = tabela(['Blog', 'Quando'], (D.blog?.ultimos || []).map((p) => `<tr><td><a href="/blog/${esc(p.slug)}/" target="_blank">${esc(p.titulo)}</a></td><td class="n">${quando(p.data)}</td></tr>`));
+
+  const telas = {
+    geral: [sec('Membros do Telegram (por dia)', barras(h, 'telegram')), sec('Ofertas postadas (por dia)', barras(h, 'ofertas')), sec('Pendências', pend), sec('Avisos recentes', avisos)],
+    tiktok: [sec('Posts do TikTok (Schedule &amp; Chill)', tkPosts), sec('Posts por dia', barras(h, 'tiktok_posts')), sec('Recordes de views', top + '<p class="mut" style="font-size:12px">Views vêm da planilha de controle (a S&amp;C não informa views).</p>'), sec('Blog', blog)],
+    ofertas: [sec('Últimas ofertas', ofUlt), sec('Fila por loja', kv(D.ofertas?.por_loja)), sec('Fila por categoria', kv(D.ofertas?.por_cat)), sec('X — posts por dia', barras((D.x?.dias || []), 'posts'))],
+    dinheiro: [sec('Comissão Shopee 30 dias (por dia)', barras(h, 'shopee', brl)), sec('Gastos', gastos), sec('Amazon e Mercado Livre', '<p class="mut">Sem API de relatório ainda. Painéis: <a href="https://associados.amazon.com.br" target="_blank">Amazon Associados</a> · <a href="https://www.mercadolivre.com.br/afiliados" target="_blank">ML Afiliados</a></p>')],
+    sistema: [sec('Automações (Tarefas do Windows)', tarefas), sec('Robôs', logs)],
+  };
+  $('#conteudo').innerHTML = `<div class="grid">${(telas[aba] || telas.geral).join('')}</div>`;
+}
+</script></body></html>
