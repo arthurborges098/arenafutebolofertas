@@ -38,6 +38,14 @@
     if (window.ttq) window.ttq.track('ClickButton', { content_name: 'entrar_canal_telegram' });
     if (window.clarity) window.clarity('event', 'clique_canal');
   });
+  // clique num card da vitrine (link de afiliado) = conversão "clique_oferta" (03/12/2026)
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.v-card');
+    if (!a) return;
+    window.dataLayer.push({ event: 'clique_oferta', pagina: location.pathname, loja: (a.querySelector('.v-loja') || {}).textContent || '' });
+    if (window.ttq) window.ttq.track('ClickButton', { content_name: 'ver_oferta' });
+    if (window.clarity) window.clarity('event', 'clique_oferta');
+  });
 
   var escolha = null;
   try { escolha = localStorage.getItem(CHAVE); } catch (e) {}
