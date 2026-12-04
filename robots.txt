@@ -3,6 +3,7 @@ User-agent: *
 Allow: /
 Disallow: /*.json$
 Disallow: /painel/
+Disallow: /design/
 
 Sitemap: https://arenafutebolofertas.com.br/sitemap.xml
 Sitemap: https://arenafutebolofertas.com.br/sitemap-news.xml

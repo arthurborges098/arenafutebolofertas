@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Design System · Arena Futebol</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --amarelo:#ffd54a; --verde:#16a34a; --verde-escuro:#0b3d1f; --fundo:#04120a; --preto:#111111;
+  --txt:#f3f7f4; --suave:#b9c9bf; --borda:#ffffff1f; --telegram:#2AABEE; --erro:#e53935; --ok:#2e7d32;
+  --r-sm:8px; --r-md:14px; --r-lg:24px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Montserrat,'Segoe UI',Arial,sans-serif;background:var(--fundo);color:var(--txt);line-height:1.55}
+nav{position:sticky;top:0;z-index:9;background:#04120aee;backdrop-filter:blur(8px);border-bottom:1px solid var(--borda);display:flex;gap:6px;flex-wrap:wrap;padding:10px 20px}
+nav a{color:var(--suave);text-decoration:none;font-size:13px;font-weight:600;padding:6px 10px;border-radius:99px}
+nav a:hover{background:#ffffff14;color:#fff}
+main{max-width:1100px;margin:0 auto;padding:30px 20px 80px}
+header.topo{display:flex;align-items:center;gap:20px;padding:30px 0 10px}
+header.topo img{width:96px;height:96px;border-radius:50%;border:3px solid var(--amarelo)}
+h1{font-size:40px;font-weight:900;margin:0;line-height:1.1}
+h1 em,h2 em{color:var(--amarelo);font-style:normal}
+h2{font-size:26px;font-weight:900;margin:60px 0 6px;padding-top:10px;border-top:1px solid var(--borda)}
+h3{font-size:17px;font-weight:800;margin:26px 0 8px;color:var(--amarelo)}
+p.lead{color:var(--suave);margin:4px 0 0}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.card{background:#ffffff0a;border:1px solid var(--borda);border-radius:var(--r-md);padding:16px}
+.cor{height:90px;border-radius:var(--r-sm);margin-bottom:10px;border:1px solid var(--borda)}
+code{background:#ffffff14;padding:1px 6px;border-radius:5px;font-size:13px}
+ul{padding-left:20px} li{margin:4px 0}
+.sim{border-left:4px solid var(--ok)} .nao{border-left:4px solid var(--erro)}
+.sim h3{color:#7bd88f} .nao h3{color:#ff8a80}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{border-bottom:1px solid var(--borda);padding:8px;text-align:left;vertical-align:top}
+th{color:var(--amarelo)}
+/* componentes de exemplo */
+.selo{display:inline-block;background:var(--amarelo);color:var(--preto);font-weight:900;padding:4px 12px;border-radius:6px;letter-spacing:2px;font-size:13px}
+.placa{width:100%;aspect-ratio:4/5;border-radius:var(--r-md);position:relative;overflow:hidden;background:radial-gradient(120% 90% at 50% 30%,#1c5c2f 0%,#0b2a16 55%,#050505 100%)}
+.placa::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(135deg,#ffffff06 0 14px,#0000 14px 28px)}
+.placa .logo{position:absolute;left:5%;top:4%;width:12%;border-radius:50%;border:2px solid var(--amarelo);z-index:2}
+.placa .meio{position:absolute;left:6%;right:6%;bottom:14%;z-index:2}
+.placa .tit{font-weight:900;font-size:clamp(16px,2.4vw,26px);line-height:1.1;text-transform:uppercase;margin-top:8px}
+.placa .cta{position:absolute;left:5%;right:5%;bottom:3%;background:var(--amarelo);color:var(--preto);border-radius:10px;font-weight:900;text-align:center;font-size:12px;padding:6px;z-index:2}
+.tela{width:100%;aspect-ratio:9/16;border-radius:var(--r-md);position:relative;overflow:hidden;background:#0d2236}
+.tela .zona{position:absolute;left:0;right:0;background:#e5393533;border:1px dashed #ff8a80;font-size:11px;display:flex;align-items:center;justify-content:center;color:#ffcdd2}
+.leg{position:absolute;left:8%;right:20%;bottom:25%;background:#000000b0;border-radius:10px;padding:6px 8px;font-weight:800;font-size:13px;text-align:center}
+.leg b{color:var(--amarelo)}
+</style>
+</head>
+<body>
+<nav>
+  <a href="#marca">Marca</a><a href="#cores">Cores</a><a href="#tipo">Tipografia</a><a href="#voz">Voz e copy</a>
+  <a href="#carrossel">Carrossel</a><a href="#video">Vídeo</a><a href="#cenarios">Cenários</a><a href="#som">Som</a>
+  <a href="#fotos">Fotos</a><a href="#proibido">Proibido</a><a href="#site">Site</a><a href="#check">Checklist</a>
+</nav>
+<main>
+
+<header class="topo">
+  <img src="/logo.jpg" alt="Logo Arena Futebol">
+  <div><h1>Design System <em>Arena Futebol</em></h1>
+  <p class="lead">O manual de tudo que sai com a nossa marca: posts, vídeos, site, ofertas e anúncios. Se não está aqui, pergunta antes. Página fora do Google.</p></div>
+</header>
+
+<h2 id="marca">1. Marca</h2>
+<div class="grid">
+  <div class="card"><h3>Quem somos</h3>Futebol explicado de um jeito rápido e curioso. É o "você sabia?" que a pessoa manda pro amigo.</div>
+  <div class="card"><h3>Público</h3>Homem de 25 a 44 anos, brasileiro, torcedor. Chega pelo For You, então quase todo mundo ainda não nos segue.</div>
+  <div class="card"><h3>Promessa</h3>"Aprenda algo novo de futebol todo dia." Fato conferido, sem fofoca e sem boato.</div>
+  <div class="card"><h3>Logo</h3>Monograma <b>A</b> amarelo com bola, sobre gramado listrado. Aparece sempre em círculo com borda amarela. Arquivos: <code>marca/logo_oficial_*.png</code></div>
+</div>
+
+<h2 id="cores">2. Cores</h2>
+<p class="lead">O amarelo é o destaque (uma coisa por tela). O verde escuro é a base. Em post de clube, as cores do clube mandam e o amarelo fica para o destaque e o CTA.</p>
+<div class="grid">
+  <div class="card"><div class="cor" style="background:#ffd54a"></div><b>Amarelo Arena</b><br><code>#ffd54a</code><br>Destaque, selo, palavra-chave, CTA</div>
+  <div class="card"><div class="cor" style="background:#04120a"></div><b>Fundo Noite</b><br><code>#04120a</code><br>Fundo de site e telas escuras</div>
+  <div class="card"><div class="cor" style="background:#0b3d1f"></div><b>Verde Gramado</b><br><code>#0b3d1f</code><br>Fundos, cartões</div>
+  <div class="card"><div class="cor" style="background:#16a34a"></div><b>Verde Vivo</b><br><code>#16a34a</code><br>Acerto, "sim", resposta certa</div>
+  <div class="card"><div class="cor" style="background:#e53935"></div><b>Vermelho Erro</b><br><code>#e53935</code><br>X, eliminado, "não é esse"</div>
+  <div class="card"><div class="cor" style="background:#111111"></div><b>Preto Texto</b><br><code>#111111</code><br>Texto sobre amarelo</div>
+  <div class="card"><div class="cor" style="background:#f3f7f4"></div><b>Branco Texto</b><br><code>#f3f7f4</code><br>Texto sobre fundo escuro</div>
+  <div class="card"><div class="cor" style="background:#2AABEE"></div><b>Azul Telegram</b><br><code>#2AABEE</code><br>Só em botão ou ícone do canal</div>
+</div>
+<h3>Regras</h3>
+<ul>
+  <li>Texto sempre com contraste alto: branco no escuro, preto no amarelo. Número claro em caixa branca vira escuro.</li>
+  <li>Em fundo claro (time de camisa branca), nunca deixar o fundo branco: usar a cor principal escurecida.</li>
+  <li>Nada de degradê arco-íris nem combinações que lembrem bandeira de causa ou partido.</li>
+</ul>
+
+<h2 id="tipo">3. Tipografia</h2>
+<div class="grid">
+  <div class="card"><div style="font-weight:900;font-size:34px;line-height:1">MANCHETE 900</div>Montserrat Black. Título de post, capa de vídeo, placar. CAIXA ALTA, até 2 linhas.</div>
+  <div class="card"><div style="font-weight:800;font-size:24px">Subtítulo 800</div>Montserrat ExtraBold. Legenda queimada no vídeo e rótulos.</div>
+  <div class="card"><div style="font-weight:400;font-size:16px">Texto corrido 400. Usado no blog, no site e em explicação.</div>Montserrat Regular.</div>
+</div>
+<ul>
+  <li>Vídeo (1080×1920): título 84–110 px, legenda 56–64 px, rótulo de mapa 40 px. Imagem 4:5 (1080×1350): manchete 70–96 px.</li>
+  <li>Palavra-chave da frase em <b style="color:var(--amarelo)">amarelo</b>, uma por frase, nunca a frase toda.</li>
+  <li>Nome longo encolhe; nunca quebra no meio da palavra.</li>
+</ul>
+
+<h2 id="voz">4. Voz e copy</h2>
+<div class="grid">
+  <div class="card sim"><h3>Fazemos</h3><ul>
+    <li>Gancho nos 2 primeiros segundos: pergunta, número chocante ou "aposto que você erra".</li>
+    <li>Frase curta, de conversa, como no estilo do ge.</li>
+    <li>Número exato e conferido em 2 fontes ou mais.</li>
+    <li>Final com pergunta para comentar e "segue o Arena".</li></ul></div>
+  <div class="card nao"><h3>Não fazemos</h3><ul>
+    <li>Boato, "pode", "negocia", "estaria".</li>
+    <li>Citar o veículo na arte: a informação é nossa.</li>
+    <li>Dizer quantas ofertas mandamos ou de quanto em quanto tempo.</li>
+    <li>Prometer cupom, prazo ou o que não existe.</li>
+    <li>Copiar texto de outro site ou roteiro de outro criador.</li></ul></div>
+</div>
+<table>
+  <tr><th>Peça</th><th>Limite</th><th>Exemplo</th></tr>
+  <tr><td>Texto do post (S&amp;C)</td><td>≤ 90 caracteres, 1 frase + 2 hashtags</td><td>Qual estádio da Série A fica mais longe do mar? 🤔 #futebol #brasileirao</td></tr>
+  <tr><td>Gancho de notícia</td><td>2–3 palavras + emoji</td><td>❌ TÁ FORA! · 🚨 MUDOU! · 🔥 CHEGOU!</td></tr>
+  <tr><td>Narração de vídeo</td><td>600–1000 caracteres (~45–70 s)</td><td>"Provavelmente você pensou em…"</td></tr>
+</table>
+
+<h2 id="carrossel">5. Carrossel 4:5 (padrão de post)</h2>
+<div class="grid">
+  <div><div class="placa"><img class="logo" src="/logo.jpg" alt=""><div class="meio"><span class="selo">VOCÊ SABIA?</span><div class="tit">O Palmeiras já teve <span style="color:var(--amarelo)">outro nome</span></div></div></div><p class="lead">Slide 1: foto real + manchete</p></div>
+  <div><div class="placa"><div class="meio"><div class="tit" style="font-size:18px">Contexto em 2–3 linhas, nas cores do clube, com o escudo apagado ao fundo</div></div></div><p class="lead">Slides do meio: sem foto</p></div>
+  <div><div class="placa"><div class="meio"><div class="tit">E você, <span style="color:var(--amarelo)">sabia?</span></div></div><div class="cta">SEGUE O @ARENAFUTEBOL.LIVE</div></div><p class="lead">Último: pergunta + faixa CTA</p></div>
+</div>
+<ul>
+  <li>3 ou 4 slides: manchete → contexto → (lance) → pergunta.</li>
+  <li><b>Foto real só no 1º slide.</b> Nos outros: cores do clube e escudo apagado.</li>
+  <li>Logo em círculo no canto superior esquerdo. Faixa "ARRASTA PRO LADO" só no 1º slide.</li>
+  <li>Sem narração e sem vídeo: é imagem parada.</li>
+</ul>
+
+<h2 id="video">6. Vídeo vertical 9:16 (curiosidade narrada)</h2>
+<div class="grid">
+  <div><div class="tela">
+    <div class="zona" style="top:0;height:13.5%">topo 260 px: não usar</div>
+    <div class="zona" style="bottom:0;height:23%">base 440 px: só legenda acima disso</div>
+    <div class="zona" style="top:13.5%;bottom:23%;right:0;left:auto;width:14%;writing-mode:vertical-rl">direita 150</div>
+    <div class="leg">Qual estádio fica <b>mais longe</b> do mar?</div>
+  </div><p class="lead">Área segura do TikTok</p></div>
+  <div class="card" style="grid-column:span 2"><h3>Estrutura de todo vídeo</h3>
+  <ol>
+    <li><b>Gancho</b> (0–3 s): pergunta na tela, com título grande.</li>
+    <li><b>Palpite errado</b>: "provavelmente você pensou em…" e depois o X vermelho.</li>
+    <li><b>Mais um candidato</b>, para criar tensão ("chegou perto…").</li>
+    <li><b>Revelação</b>: zoom, destaque em ouro e número grande.</li>
+    <li><b>Virada</b>: um fato extra que surpreende.</li>
+    <li><b>Fecho</b>: pergunta para comentar, mais "segue o Arena".</li>
+  </ol>
+  <ul>
+    <li>Duração de 45 a 75 s, com 8 a 13 cenas, e cada cena com movimento.</li>
+    <li>Legenda queimada, até 6 palavras por vez, com a palavra-chave em amarelo.</li>
+    <li>Voz: Gemini TTS <b>Orus</b>, animada, ritmo ágil, tom de mistério.</li>
+    <li>Logo pequena no canto e crédito de foto embaixo, pequeno.</li>
+  </ul></div>
+</div>
+
+<h2 id="cenarios">7. Kit de cenários (o robô alterna)</h2>
+<p class="lead">Regra: 2 vídeos seguidos nunca usam o mesmo cenário nem o mesmo formato.</p>
+<table>
+  <tr><th>Cenário</th><th>Visual</th><th>Combina com</th></tr>
+  <tr><td>Mapa satélite</td><td>Visto de cima, pinos, setas com km</td><td>Distâncias, "mais longe", eliminação</td></tr>
+  <tr><td>Mapa 3D inclinado</td><td>Câmera deitada, relevo real</td><td>Altitude, viagens, estádios</td></tr>
+  <tr><td>Globo girando</td><td>A Terra inteira girando até o país</td><td>Copa, Europa, carreira pelo mundo</td></tr>
+  <tr><td>Linha do tempo</td><td>Anos avançando com fotos reais</td><td>Origem de clube, trajetória</td></tr>
+  <tr><td>Duelo</td><td>Dois lados, com barras e números crescendo</td><td>Comparação de jogadores e clubes</td></tr>
+  <tr><td>Ranking</td><td>Contagem regressiva do 5 até o 1</td><td>Recordes, maiores de todos</td></tr>
+</table>
+
+<h2 id="som">8. Som</h2>
+<table>
+  <tr><th>Momento</th><th>Efeito</th></tr>
+  <tr><td>Zoom ou troca de cena</td><td>Whoosh</td></tr>
+  <tr><td>Pino aparecendo</td><td>Pop</td></tr>
+  <tr><td>Seta ou linha</td><td>Whoosh de flecha</td></tr>
+  <tr><td>Errado (X)</td><td>Buzzer curto</td></tr>
+  <tr><td>Resposta certa</td><td>Tom de acerto</td></tr>
+  <tr><td>Ranking</td><td>Pops em sequência</td></tr>
+</table>
+<p class="lead">Efeitos só da Mixkit (licença grátis comercial). A voz fica sempre acima dos efeitos. Música comercial só pelo app do TikTok.</p>
+
+<h2 id="fotos">9. Fotos</h2>
+<ul>
+  <li>Só do Wikimedia Commons com licença livre (PD, CC0, CC BY, CC BY-SA), sempre com crédito na tela.</li>
+  <li>A foto tem que ser do que está sendo citado: o nome do arquivo precisa bater com a busca. Na dúvida, fica sem foto.</li>
+  <li>Só futebol: nada de outro esporte com nome parecido.</li>
+  <li>Escudos oficiais podem (autorizado pelo dono). Em anúncio, nada de escudo, pessoa identificável ou marca de terceiros.</li>
+</ul>
+
+<h2 id="proibido">10. Proibido sempre</h2>
+<div class="card nao"><ul>
+  <li>LGBT, orgulho, arco-íris, política, protesto, eleição, religião (em foto ou texto).</li>
+  <li>Apostas, polícia, doping.</li>
+  <li>Réplica ou produto falsificado nas ofertas: só produto oficial.</li>
+  <li>Fato com uma fonte só, ou fato em que as fontes divergem.</li>
+  <li>Quantidade ou frequência de ofertas e urgência falsa ("outros lotados").</li>
+</ul></div>
+
+<h2 id="site">11. Site e ofertas</h2>
+<ul>
+  <li>Cabeçalho e rodapé vêm do modelo único (<code>gerar-site.cjs</code>) e de um CSS único (<code>estilo.css</code>).</li>
+  <li><code>/ofertas</code> é a página do anúncio: sem cabeçalho, de propósito.</li>
+  <li>Botão do canal em azul Telegram. Botões de ação em amarelo com texto preto.</li>
+  <li>Oferta no Telegram: [Loja] título · 📉 De (−%) · 🔥 Pix · 💳 parcelado · 🛒 link.</li>
+</ul>
+
+<h2 id="check">12. Checklist antes de publicar</h2>
+<div class="card"><ol>
+  <li>Gancho claro nos 2 primeiros segundos?</li>
+  <li>Todo número conferido em 2 fontes ou mais?</li>
+  <li>Foto certa, livre, com crédito e sem tema proibido?</li>
+  <li>Texto dentro da área segura e com contraste?</li>
+  <li>Cenário e formato diferentes do vídeo anterior?</li>
+  <li>Texto do post com até 90 caracteres, diferente do de ontem?</li>
+  <li>Fecha com pergunta e "segue o Arena"?</li>
+</ol></div>
+
+<p class="lead" style="margin-top:50px">Versão 1 · dezembro de 2026. Mudou alguma regra? Atualiza aqui primeiro.</p>
+</main>
+</body>
+</html>
