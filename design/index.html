@@ -53,7 +53,7 @@ th{color:var(--amarelo)}
 </head>
 <body>
 <nav>
-  <a href="#mandamentos">Mandamentos</a><a href="#marca">Marca</a><a href="#cores">Cores</a><a href="#tipo">Tipografia</a><a href="#voz">Voz e copy</a>
+  <a href="#operacao">Operação</a><a href="#mandamentos">Mandamentos</a><a href="#marca">Marca</a><a href="#cores">Cores</a><a href="#tipo">Tipografia</a><a href="#voz">Voz e copy</a>
   <a href="#carrossel">Carrossel</a><a href="#video">Vídeo</a><a href="#cenarios">Cenários</a><a href="#som">Som</a>
   <a href="#fotos">Fotos</a><a href="#proibido">Proibido</a><a href="#site">Site</a><a href="#check">Checklist</a>
 </nav>
@@ -64,6 +64,135 @@ th{color:var(--amarelo)}
   <div><h1>Design System <em>Arena Futebol</em></h1>
   <p class="lead">O manual de tudo que sai com a nossa marca: posts, vídeos, site, ofertas e anúncios. Se não está aqui, pergunta antes. Página fora do Google.</p></div>
 </header>
+
+<!--OPERACAO-->
+<style>
+.op-leg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--suave);margin:8px 0 18px}
+.op-leg span{display:inline-flex;align-items:center;gap:6px}
+.op-dia{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;margin:10px 0 26px}
+.op-dia div{background:#ffffff0a;border:1px solid var(--borda);border-radius:10px;padding:8px;font-size:12px;line-height:1.3}
+.op-dia b{display:block;color:var(--amarelo);font-size:15px;font-weight:900}
+.lane{display:grid;grid-template-columns:170px 1fr;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--borda)}
+.lane>h4{margin:0;font-size:14px;font-weight:900;line-height:1.25}
+.lane>h4 small{display:block;color:var(--suave);font-weight:600;font-size:11px;margin-top:3px}
+.fluxo{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.ag{background:#0b3d1f;border:1px solid #16a34a88;border-radius:10px;padding:7px 10px;font-size:12px;line-height:1.25;max-width:190px}
+.ag b{display:block;font-size:13px;color:#fff}
+.ag i{font-style:normal;color:var(--suave);font-size:11px}
+.ag.ia{background:#3a2f05;border-color:#ffd54a99}.ag.ia b{color:var(--amarelo)}
+.ag.rev{background:#3b0d0d;border-color:#e5393599}.ag.rev b{color:#ff8a80}
+.ag.pub{background:#0b2740;border-color:#2AABEE99}.ag.pub b{color:#8fd3ff}
+.ag.fonte{background:#ffffff0d;border-color:var(--borda)}
+.ag.plan{background:transparent;border:1.5px dashed #ffffff55;opacity:.85}
+.seta{color:var(--amarelo);font-weight:900;font-size:16px}
+.op-sup{margin-top:18px;background:linear-gradient(90deg,#3b0d0d,#0b3d1f);border:1px solid var(--borda);border-radius:var(--r-md);padding:14px 16px;font-size:13px}
+.op-sup b{color:var(--amarelo)}
+.op-plan{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}
+.op-plan div{border:1.5px dashed #ffffff55;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.35}
+.op-plan b{color:var(--amarelo);display:block;font-size:13.5px}
+@media(max-width:700px){.lane{grid-template-columns:1fr}.op-dia{grid-template-columns:repeat(3,1fr)}}
+</style>
+<h2 id="operacao">Operação de ponta a ponta</h2>
+<p class="lead">Quem faz o quê, em que hora e para quem passa o bastão. Tudo roda sozinho no PC do dono (tarefas do Windows); o dono só recebe aviso no celular (ntfy) quando algo foi consertado ou precisa dele.</p>
+<div class="op-leg">
+ <span><span class="ag fonte" style="padding:2px 8px">fonte</span> de onde vem a informação</span>
+ <span><span class="ag" style="padding:2px 8px">robô</span> script que faz</span>
+ <span><span class="ag ia" style="padding:2px 8px">IA</span> escreve (Claude) / voz (Gemini)</span>
+ <span><span class="ag rev" style="padding:2px 8px">revisor</span> barra erro, refaz até 3x</span>
+ <span><span class="ag pub" style="padding:2px 8px">publica</span> vai ao ar</span>
+ <span><span class="ag plan" style="padding:2px 8px">planejado</span> ainda não existe</span>
+</div>
+
+<h3>O dia da operação</h3>
+<div class="op-dia">
+ <div><b>8h</b>Supervisor acorda (a cada 30 min até 23h30) · ofertas começam (de hora em hora)</div>
+ <div><b>9h</b>Robô de vídeos: escreve, gera e agenda os 2 vídeos narrados</div>
+ <div><b>10h</b>Rotina: prévias dos jogos, "Você sabia?" da noite e post do blog</div>
+ <div><b>12h</b>1ª prévia (ou "Você sabia?" se não houver jogo)</div>
+ <div><b>13h30</b>Vídeo narrado 1</div>
+ <div><b>15h · 17h</b>Prévias 2 e 3 (≥ 40 min antes do jogo)</div>
+ <div><b>19h30</b>Vídeo narrado 2</div>
+ <div><b>21h45</b>"Você sabia?" fixo (horário recorde)</div>
+ <div><b>24h</b>Vigia: placares e notícias a cada 3 min · painel a cada 30 min</div>
+</div>
+
+<h3>Linhas de produção (o bastão vai da esquerda para a direita)</h3>
+
+<div class="lane"><h4>⚽ Resultado do jogo<small>vigia.js · 24h · até 4/dia</small></h4><div class="fluxo">
+ <div class="ag fonte"><b>Placar ESPN</b><i>jogo dos 21 clubes encerrou</i></div><span class="seta">→</span>
+ <div class="ag"><b>Vigia</b><i>detecta fim, final ou clássico</i></div><span class="seta">→</span>
+ <div class="ag"><b>Gerador de placar</b><i>carrossel 4:5, foto real no 1º slide</i></div><span class="seta">→</span>
+ <div class="ag rev"><b>Revisor</b><i>regras + IA olha as fotos e o texto</i></div><span class="seta">→</span>
+ <div class="ag pub"><b>Schedule &amp; Chill</b><i>TikTok público</i></div><span class="seta">→</span>
+ <div class="ag"><b>Planilha</b><i>controle/posts.csv</i></div>
+</div></div>
+
+<div class="lane"><h4>🚨 Notícia quente<small>quente.js · 8h–22h · até 4/dia</small></h4><div class="fluxo">
+ <div class="ag fonte"><b>Manchetes RSS</b><i>4 portais, guardadas 36 h</i></div><span class="seta">→</span>
+ <div class="ag"><b>Filtro de fato</b><i>só oficial, ≥ 2 veículos, nada de boato</i></div><span class="seta">→</span>
+ <div class="ag ia"><b>Redator</b><i>escreve do zero (mandamentos) + trava anti-cópia</i></div><span class="seta">→</span>
+ <div class="ag"><b>Gerador de placar</b><i>foto do jogador citado</i></div><span class="seta">→</span>
+ <div class="ag rev"><b>Revisor</b></div><span class="seta">→</span>
+ <div class="ag pub"><b>Schedule &amp; Chill</b></div>
+</div></div>
+
+<div class="lane"><h4>📅 Prévia e "Você sabia?"<small>rotina.ps1 · 10h</small></h4><div class="fluxo">
+ <div class="ag fonte"><b>Agenda ESPN</b><i>+ tabela/forma dos times</i></div><span class="seta">→</span>
+ <div class="ag fonte"><b>TikTok Trends</b><i>clube em alta (manual, na sessão)</i></div><span class="seta">→</span>
+ <div class="ag"><b>Prévias / Curiosidade</b><i>até 3 prévias + estoque de fatos conferidos</i></div><span class="seta">→</span>
+ <div class="ag rev"><b>Revisor</b></div><span class="seta">→</span>
+ <div class="ag pub"><b>S&amp;C agendado</b><i>12h · 15h · 17h · 21h45</i></div>
+</div></div>
+
+<div class="lane"><h4>🎬 Vídeo narrado (mapa)<small>video-curiosidade.js · 9h</small></h4><div class="fluxo">
+ <div class="ag ia"><b>Roteirista</b><i>Claude + pesquisa web, 2 fontes, gira formato/gancho/cenário</i></div><span class="seta">→</span>
+ <div class="ag rev"><b>Revisor do roteiro</b><i>validação + mandamentos (IA separada)</i></div><span class="seta">→</span>
+ <div class="ag ia"><b>Voz Orus</b><i>Gemini TTS</i></div><span class="seta">→</span>
+ <div class="ag rev"><b>Conferência do áudio</b><i>transcreve; vazou instrução = refaz</i></div><span class="seta">→</span>
+ <div class="ag"><b>Motor do mapa</b><i>satélite · 3D · globo · neon · peça+craque recortado · efeitos</i></div><span class="seta">→</span>
+ <div class="ag pub"><b>S&amp;C</b><i>13h30 · 19h30</i></div>
+</div></div>
+
+<div class="lane"><h4>📰 Blog (Google)<small>blog-pauta.js · 10h · 1/dia</small></h4><div class="fluxo">
+ <div class="ag fonte"><b>Pautas</b><i>manchetes do vigia, ≥ 2 veículos</i></div><span class="seta">→</span>
+ <div class="ag ia"><b>Jornalista</b><i>Claude apura na web e escreve do zero</i></div><span class="seta">→</span>
+ <div class="ag rev"><b>Validação</b><i>2 fontes, mandamentos, temas proibidos</i></div><span class="seta">→</span>
+ <div class="ag"><b>Gerador do site</b><i>SEO, schemas, sitemaps, foto WebP</i></div><span class="seta">→</span>
+ <div class="ag pub"><b>GitHub Pages</b><i>+ aviso ao Google/Bing (IndexNow)</i></div>
+</div></div>
+
+<div class="lane"><h4>🛒 Ofertas (dinheiro)<small>telegram.js · de hora em hora</small></h4><div class="fluxo">
+ <div class="ag fonte"><b>Busca semanal</b><i>Amazon + Shopee Mall, só oficial (seg 9h)</i></div><span class="seta">→</span>
+ <div class="ag"><b>Fila de ofertas</b><i>rodízio de categorias, reconfere preço</i></div><span class="seta">→</span>
+ <div class="ag pub"><b>Canal Telegram</b><i>link de afiliado</i></div><span class="seta">→</span>
+ <div class="ag pub"><b>X (Twitter)</b><i>espelho</i></div><span class="seta">→</span>
+ <div class="ag pub"><b>Vitrine /ofertas</b><i>site</i></div>
+ <div class="ag plan"><b>Mercado Livre API</b><i>aguardando aprovação</i></div>
+</div></div>
+
+<div class="lane"><h4>📣 Anúncios e funil<small>manual, com OK do dono</small></h4><div class="fluxo">
+ <div class="ag pub"><b>Post / vídeo promovido</b><i>TikTok Promover</i></div><span class="seta">→</span>
+ <div class="ag"><b>Landing /ofertas</b><i>GA4 · Clarity · Pixel TikTok (após aceite)</i></div><span class="seta">→</span>
+ <div class="ag pub"><b>Canal Telegram</b><i>evento clique_canal</i></div><span class="seta">→</span>
+ <div class="ag"><b>Compra com afiliado</b><i>comissão Amazon/Shopee/ML</i></div>
+</div></div>
+
+<div class="op-sup">🛡️ <b>Supervisor (por cima de tudo, a cada 30 min):</b> confere se cada horário saiu (vídeos, "Você sabia?", rotina), se algum post falhou ou foi barrado e se vigia, ofertas e painel estão vivos. Faltou e dá tempo → <b>manda o robô refazer</b>. Não deu → avisa o dono. &nbsp;·&nbsp; 📊 <b>Painel</b> (/painel, a cada 30 min): membros, seguidores, posts, comissões, gastos e saúde. &nbsp;·&nbsp; 📒 <b>Planilha</b> (controle/posts.csv): tudo que foi, vai e pode ir ao ar.</div>
+
+<h3>Próximos passos planejados</h3>
+<div class="op-plan">
+ <div><b>Instagram</b>replicar os posts do TikTok (a Schedule &amp; Chill aguarda liberação da Meta)</div>
+ <div><b>Placa de vídeo no render</b>usar a GTX 1050 Ti: vídeo de ~50 min para ~10–15 min</div>
+ <div><b>Cenário cartoon 2D / prancheta tática</b>novo visual para os vídeos narrados</div>
+ <div><b>Formato "craque por estado" no robô</b>peça 3D + jogador recortado, com foto escolhida a dedo</div>
+ <div><b>Views do TikTok automáticas</b>reautorizar o app com permissão de estatísticas</div>
+ <div><b>Mercado Livre na busca automática</b>quando o app de desenvolvedor for aprovado</div>
+ <div><b>Anúncios TikTok/Meta</b>campanha pausada, só liga com OK do dono e conteúdo validado</div>
+ <div><b>Lives interativas</b>a partir de 50 seguidores (jogo cabo de guerra refeito)</div>
+ <div><b>TikTok Shop afiliado</b>itens oficiais de clubes, a partir de ~1.000 seguidores</div>
+ <div><b>Canais de ofertas por categoria</b>como o concorrente de referência (camisas, chuteiras, games)</div>
+</div>
+<!--/OPERACAO-->
 
 <!--MANDAMENTOS-->
 <h2 id="mandamentos">0. Os 10 mandamentos (todo robô que escreve segue)</h2>
