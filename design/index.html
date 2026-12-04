@@ -48,11 +48,12 @@ th{color:var(--amarelo)}
 .tela .zona{position:absolute;left:0;right:0;background:#e5393533;border:1px dashed #ff8a80;font-size:11px;display:flex;align-items:center;justify-content:center;color:#ffcdd2}
 .leg{position:absolute;left:8%;right:20%;bottom:25%;background:#000000b0;border-radius:10px;padding:6px 8px;font-weight:800;font-size:13px;text-align:center}
 .leg b{color:var(--amarelo)}
+.mand{counter-reset:m;list-style:none;padding:0;display:grid;gap:10px}.mand li{counter-increment:m;background:#0b3d1f;color:#f3f7f4;border-left:6px solid #ffd54a;border-radius:10px;padding:12px 14px 12px 58px;position:relative;line-height:1.45}.mand li::before{content:counter(m);position:absolute;left:14px;top:10px;font:900 26px Montserrat,sans-serif;color:#ffd54a}.mand b{color:#ffd54a}.nota{opacity:.75;font-size:14px}
 </style>
 </head>
 <body>
 <nav>
-  <a href="#marca">Marca</a><a href="#cores">Cores</a><a href="#tipo">Tipografia</a><a href="#voz">Voz e copy</a>
+  <a href="#mandamentos">Mandamentos</a><a href="#marca">Marca</a><a href="#cores">Cores</a><a href="#tipo">Tipografia</a><a href="#voz">Voz e copy</a>
   <a href="#carrossel">Carrossel</a><a href="#video">Vídeo</a><a href="#cenarios">Cenários</a><a href="#som">Som</a>
   <a href="#fotos">Fotos</a><a href="#proibido">Proibido</a><a href="#site">Site</a><a href="#check">Checklist</a>
 </nav>
@@ -63,6 +64,23 @@ th{color:var(--amarelo)}
   <div><h1>Design System <em>Arena Futebol</em></h1>
   <p class="lead">O manual de tudo que sai com a nossa marca: posts, vídeos, site, ofertas e anúncios. Se não está aqui, pergunta antes. Página fora do Google.</p></div>
 </header>
+
+<!--MANDAMENTOS-->
+<h2 id="mandamentos">0. Os 10 mandamentos (todo robô que escreve segue)</h2>
+<p class="nota">Fonte única: regras/mandamentos.md. O redator lê antes de escrever e o revisor barra o que violar. Atualize com <code>node redator.js design</code>.</p>
+<ol class="mand">
+<li><b>Só fato conferido.</b> Número, data, nome e recorde só com pelo menos 2 fontes confiáveis. Fontes divergem? Não usa o número. Nada de boato, "pode", "negocia", "estaria".</li>
+<li><b>A informação é nossa.</b> Nunca citar veículo (ge, Globo, UOL, ESPN, Lance, Gazeta etc.) no texto, na arte ou na fala. Fontes ficam só no roteiro.</li>
+<li><b>Escrito do zero.</b> Nunca copiar nem parafrasear de perto frase de outro veículo. Aprende a estrutura, escreve com palavras nossas.</li>
+<li><b>Fala de gente, não de sistema.</b> Português do Brasil falado, frases curtas, um fato por frase. Começa pelo nome (time ou jogador) e verbo no presente. Proibido: "entra em campo", "confira", "E o X?", siglas tipo V/E/D, adjetivo vazio (incrível, espetacular, sensacional).</li>
+<li><b>Gancho forte, sem mentira.</b> Os primeiros 3 segundos (ou a 1ª linha) prendem com pergunta, número ou surpresa real. Clickbait que o conteúdo não entrega é proibido.</li>
+<li><b>Sempre um número ou contexto concreto.</b> Posição, pontos, ano, distância, "desde 1987", "primeira vez em 20 anos".</li>
+<li><b>Termina chamando o torcedor.</b> Pergunta curta de torcedor ("E aí, quem leva?", "Fica ou vai?"). Nunca "interaja nos comentários".</li>
+<li><b>Temas proibidos.</b> Nada de política, eleição, protesto, religião, LGBT/orgulho, apostas/bets, doping, polícia, violência ou morte de torcedor. Nem no texto, nem na foto.</li>
+<li><b>Só o que vai ao ar.</b> O texto entregue é exatamente o que aparece ou é falado: nenhuma instrução, rótulo, comentário de bastidor ("narrador", "voz jovem", "tom de mistério", "cena 1", "[pausa]") pode vazar para a fala, a legenda ou a arte.</li>
+<li><b>Ofertas com verdade.</b> Só produto oficial (nunca réplica). Nunca dizer quantidade ou frequência de ofertas ("16 por dia", "1 por hora"). "100% produto oficial" pode. Nunca prometer cupom, prazo ou o que não existe.</li>
+</ol>
+<!--/MANDAMENTOS-->
 
 <h2 id="marca">1. Marca</h2>
 <div class="grid">
