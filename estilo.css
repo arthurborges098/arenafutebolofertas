@@ -187,3 +187,11 @@ a.card{color:#fff;text-decoration:none;display:block}a.card:hover{border-color:v
 @media (max-width:520px){.v-grid{grid-template-columns:1fr 1fr;gap:10px}.v-card{padding:10px}.v-vis{height:80px}.v-vis img{max-height:62px}.v-card b{font-size:13px}.v-btn{font-size:12px;padding:8px}.v-preco{font-size:13px}}
 .v-vis img.v-foto{max-height:none;width:100%;height:100%;object-fit:cover;border-radius:10px;background:#fff}.v-vis:has(.v-foto){height:170px;padding:0}@media (max-width:520px){.v-vis:has(.v-foto){height:140px}}
 .v-vis:has(.v-foto) .v-ico{display:none}
+
+/* blog: vídeo do YouTube embutido + "Leia também" no meio do texto (04/12/2026) */
+.post figure.video{margin:26px 0}
+.post .yt{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
+.post .yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.post p.leia-tb{border-left:4px solid #ffd54a;background:#ffffff0a;padding:10px 14px;border-radius:8px;font-weight:600}
+.post p.leia-tb a{color:#ffd54a}
+.post article p a:not(.botao):not(.pill){color:#ffd54a;text-decoration:underline;text-underline-offset:3px}
