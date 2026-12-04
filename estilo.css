@@ -195,3 +195,5 @@ a.card{color:#fff;text-decoration:none;display:block}a.card:hover{border-color:v
 .post p.leia-tb{border-left:4px solid #ffd54a;background:#ffffff0a;padding:10px 14px;border-radius:8px;font-weight:600}
 .post p.leia-tb a{color:#ffd54a}
 .post article p a:not(.botao):not(.pill){color:#ffd54a;text-decoration:underline;text-underline-offset:3px}
+.post figure.social{margin:26px auto;max-width:550px}
+.post figure.social blockquote{border-left:4px solid #2AABEE;background:#ffffff0a;padding:12px 14px;border-radius:10px;margin:0}
