@@ -103,7 +103,7 @@ function mostrar(D) {
     k('Gasto X no mês (estim.)', D.x?.gasto ? 'US$ ' + D.x.gasto.usd_mes.toFixed(2) : null, D.x?.gasto ? `projeção US$ ${D.x.gasto.projecao_usd.toFixed(2)}` : ''),
     k('Comissão Shopee (30d)', brl(D.ganhos?.shopee_30d), `${D.ganhos?.shopee_pedidos_30d ?? 0} pedido(s)`),
     k('Gasto total', brl(D.gastos?.total), 'pago + ativo'),
-    k('Visitas no site (3 dias)', D.clarity?.sessoes, D.clarity ? `${D.clarity.usuarios} pessoa(s)` : ''),
+    k('Visitas no site (7 dias)', D.ga4?.sessoes ?? D.clarity?.sessoes, D.ga4 ? `${D.ga4.usuarios} pessoa(s) · ${D.ga4.cliques_canal} clique(s) p/ canal` : ''),
     k('Posts no blog', D.blog?.publicados, `${D.blog?.rascunhos ?? 0} rascunho(s)`),
   ].join('');
 
@@ -133,8 +133,12 @@ function mostrar(D) {
 <p class="mut" style="font-size:12px">Clarity, últimos 3 dias, atualiza a cada 4 h · <a href="https://clarity.microsoft.com" target="_blank">abrir gravações</a></p>` : '<p class="mut">Sem dados do Clarity ainda.</p>';
   const tkV = tabela(['Vídeo', 'Views', 'Curtidas', 'Coment.', 'Compart.'], (D.tk?.lista || []).map((v) => `<tr><td><a href="${esc(v.url)}" target="_blank">${esc(v.titulo || '(sem título)')}</a> <span class="mut">${quando(v.em)}</span></td><td class="n">${v.views ?? '—'}</td><td class="n">${v.curtidas ?? 0}</td><td class="n">${v.coment ?? 0}</td><td class="n">${v.compart ?? 0}</td></tr>`));
   const tkTop = tabela(['Mais vistos', 'Views'], [...(D.tk?.lista || [])].sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 8).map((v) => `<tr><td><a href="${esc(v.url)}" target="_blank">${esc(v.titulo)}</a></td><td class="n">${v.views}</td></tr>`));
+  const G = D.ga4, gaHtml = G ? `<p>${G.sessoes} visitas · ${G.usuarios} pessoas · ${G.paginas_vistas} páginas vistas · ${G.duracao}s por visita · <b>${G.cliques_canal} clique(s) saindo para o canal/loja</b></p>`
+    + tabela(['De onde veio', 'Visitas'], (G.fontes || []).map(([a, b]) => `<tr><td>${esc(a)}</td><td class="n">${b}</td></tr>`))
+    + tabela(['Página', 'Views'], (G.paginas || []).map(([a, b]) => `<tr><td><a href="${esc(a)}" target="_blank">${esc(a)}</a></td><td class="n">${b}</td></tr>`))
+    + barras(G.dias || [], 'sessoes') + '<p class="mut" style="font-size:12px">Google Analytics, últimos 7 dias.</p>' : '<p class="mut">Sem dados do GA4.</p>';
   const telas = {
-    geral: [sec('Site (visitantes)', site), sec('Membros do Telegram (por dia)', barras(h, 'telegram')), sec('Ofertas postadas (por dia)', barras(h, 'ofertas')), sec('Pendências', pend), sec('Avisos recentes', avisos)],
+    geral: [sec('Site — Google Analytics', gaHtml), sec('Site — Clarity (comportamento)', site), sec('Membros do Telegram (por dia)', barras(h, 'telegram')), sec('Ofertas postadas (por dia)', barras(h, 'ofertas')), sec('Pendências', pend), sec('Avisos recentes', avisos)],
     tiktok: [sec('Vídeos no perfil (views reais do TikTok)', tkV), sec('Mais vistos', tkTop), sec('Seguidores por dia', barras(h, 'tiktok_seg')), sec('Posts do TikTok (Schedule &amp; Chill)', tkPosts), sec('Posts por dia', barras(h, 'tiktok_posts')), sec('Blog', blog)],
     ofertas: [sec('Últimas ofertas', ofUlt), sec('Fila por loja', kv(D.ofertas?.por_loja)), sec('Fila por categoria', kv(D.ofertas?.por_cat)), sec('X — alcance dos últimos posts (atualiza 2x/dia)', xAlc), sec('X — posts por dia', barras((D.x?.dias || []), 'posts'))],
     dinheiro: [sec('Comissão Shopee 30 dias (por dia)', barras(h, 'shopee', brl)), sec('Gastos', gastos), sec('X (API) — gasto estimado no mês', D.x?.gasto ? `<p>US$ ${D.x.gasto.usd_mes.toFixed(2)} até agora · projeção US$ ${D.x.gasto.projecao_usd.toFixed(2)} no mês · ${D.x.gasto.posts_mes} posts (${D.x.gasto.links_mes} com link). <span class="mut">Saldo real: <a href="https://console.x.com" target="_blank">console.x.com</a></span></p>` : '—'), sec('Amazon e Mercado Livre', '<p class="mut">Sem API de relatório ainda. Painéis: <a href="https://associados.amazon.com.br" target="_blank">Amazon Associados</a> · <a href="https://www.mercadolivre.com.br/afiliados" target="_blank">ML Afiliados</a></p>')],
