@@ -101,6 +101,7 @@ function mostrar(D) {
     k('Gasto X no mês (estim.)', D.x?.gasto ? 'US$ ' + D.x.gasto.usd_mes.toFixed(2) : null, D.x?.gasto ? `projeção US$ ${D.x.gasto.projecao_usd.toFixed(2)}` : ''),
     k('Comissão Shopee (30d)', brl(D.ganhos?.shopee_30d), `${D.ganhos?.shopee_pedidos_30d ?? 0} pedido(s)`),
     k('Gasto total', brl(D.gastos?.total), 'pago + ativo'),
+    k('Visitas no site (3 dias)', D.clarity?.sessoes, D.clarity ? `${D.clarity.usuarios} pessoa(s)` : ''),
     k('Posts no blog', D.blog?.publicados, `${D.blog?.rascunhos ?? 0} rascunho(s)`),
   ].join('');
 
@@ -123,8 +124,13 @@ function mostrar(D) {
   const blog = tabela(['Blog', 'Quando'], (D.blog?.ultimos || []).map((p) => `<tr><td><a href="/blog/${esc(p.slug)}/" target="_blank">${esc(p.titulo)}</a></td><td class="n">${quando(p.data)}</td></tr>`));
 
   const xAlc = tabela(['Post no X', 'Views', 'Cliques', 'Curtidas'], (D.x?.alcance || []).map((t) => `<tr><td><a href="${esc(t.url)}" target="_blank">${esc(t.texto)}</a> <span class="mut">${quando(t.em)}</span></td><td class="n">${t.views ?? '—'}</td><td class="n">${t.cliques ?? '—'}</td><td class="n">${t.curtidas}</td></tr>`));
+  const C = D.clarity, li = (a) => (a || []).map((x) => `${esc(x.nome || x.url || '')} (${x.sessoes})`).join(' · ') || '—';
+  const site = C ? `<p>${C.sessoes} visitas · ${C.usuarios} pessoas · ${(+C.paginas_por_sessao || 0).toFixed(1)} páginas por visita · rolagem média ${Math.round(C.rolagem || 0)}% · ${C.tempo_ativo || 0}s ativos no total</p>
+<p>Clique "morto" (clicou e nada aconteceu): ${C.clique_morto ?? '—'}% das visitas · clique de raiva: ${C.raiva ?? '—'}% · voltou rápido: ${C.volta_rapida ?? '—'}%</p>
+<p class="mut">Aparelho: ${li(C.aparelho)}<br>Navegador: ${li(C.navegador)}<br>País: ${li(C.pais)}<br>Páginas: ${li(C.paginas)}</p>
+<p class="mut" style="font-size:12px">Clarity, últimos 3 dias, atualiza a cada 4 h · <a href="https://clarity.microsoft.com" target="_blank">abrir gravações</a></p>` : '<p class="mut">Sem dados do Clarity ainda.</p>';
   const telas = {
-    geral: [sec('Membros do Telegram (por dia)', barras(h, 'telegram')), sec('Ofertas postadas (por dia)', barras(h, 'ofertas')), sec('Pendências', pend), sec('Avisos recentes', avisos)],
+    geral: [sec('Site (visitantes)', site), sec('Membros do Telegram (por dia)', barras(h, 'telegram')), sec('Ofertas postadas (por dia)', barras(h, 'ofertas')), sec('Pendências', pend), sec('Avisos recentes', avisos)],
     tiktok: [sec('Posts do TikTok (Schedule &amp; Chill)', tkPosts), sec('Posts por dia', barras(h, 'tiktok_posts')), sec('Recordes de views', top + '<p class="mut" style="font-size:12px">Views vêm da planilha de controle (a S&amp;C não informa views).</p>'), sec('Blog', blog)],
     ofertas: [sec('Últimas ofertas', ofUlt), sec('Fila por loja', kv(D.ofertas?.por_loja)), sec('Fila por categoria', kv(D.ofertas?.por_cat)), sec('X — alcance dos últimos posts (atualiza 2x/dia)', xAlc), sec('X — posts por dia', barras((D.x?.dias || []), 'posts'))],
     dinheiro: [sec('Comissão Shopee 30 dias (por dia)', barras(h, 'shopee', brl)), sec('Gastos', gastos), sec('X (API) — gasto estimado no mês', D.x?.gasto ? `<p>US$ ${D.x.gasto.usd_mes.toFixed(2)} até agora · projeção US$ ${D.x.gasto.projecao_usd.toFixed(2)} no mês · ${D.x.gasto.posts_mes} posts (${D.x.gasto.links_mes} com link). <span class="mut">Saldo real: <a href="https://console.x.com" target="_blank">console.x.com</a></span></p>` : '—'), sec('Amazon e Mercado Livre', '<p class="mut">Sem API de relatório ainda. Painéis: <a href="https://associados.amazon.com.br" target="_blank">Amazon Associados</a> · <a href="https://www.mercadolivre.com.br/afiliados" target="_blank">ML Afiliados</a></p>')],
