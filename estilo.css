@@ -8,7 +8,7 @@ h1,h2{font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400;text-tr
 h1 em,h2 em,h1 b{font-style:normal;color:var(--amarelo)}
 
 /* ---------- cabeçalho / páginas internas ---------- */
-header{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);background:#04120acc;border-bottom:1px solid var(--borda)}
+body>header{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);background:#04120acc;border-bottom:1px solid var(--borda)}
 header .wrap{display:flex;align-items:center;gap:10px;max-width:980px;margin:0 auto;padding:10px 18px;flex-wrap:wrap}
 header .marca,.marca-topo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:Anton,Impact,sans-serif;font-size:20px;letter-spacing:1px;margin-right:auto}
 header .marca b,.marca-topo b{color:var(--amarelo);font-weight:400}
