@@ -113,6 +113,7 @@ th{color:var(--amarelo)}
  <div><b>15h · 17h</b>Prévias 2 e 3 (≥ 40 min antes do jogo)</div>
  <div><b>19h30</b>Vídeo narrado 2</div>
  <div><b>21h45</b>"Você sabia?" fixo (horário recorde)</div>
+ <div><b>22h</b>Auditoria: revisa tudo que foi ao ar no dia e avisa se tiver erro</div>
  <div><b>24h</b>Vigia: placares e notícias a cada 3 min · painel a cada 30 min</div>
 </div>
 
@@ -122,14 +123,14 @@ th{color:var(--amarelo)}
  <div class="ag fonte"><b>Placar ESPN</b><i>jogo dos 21 clubes encerrou</i></div><span class="seta">→</span>
  <div class="ag"><b>Vigia</b><i>detecta fim, final ou clássico</i></div><span class="seta">→</span>
  <div class="ag"><b>Gerador de placar</b><i>carrossel 4:5, foto real no 1º slide</i></div><span class="seta">→</span>
- <div class="ag rev"><b>Revisor</b><i>regras + IA olha as fotos e o texto</i></div><span class="seta">→</span>
+ <div class="ag rev"><b>Revisor "seguidor chato"</b><i>regras + IA olha a peça pronta: entrega o que promete? foto do assunto? + lista de erros já cometidos</i></div><span class="seta">→</span>
  <div class="ag pub"><b>Schedule &amp; Chill</b><i>TikTok público</i></div><span class="seta">→</span>
  <div class="ag"><b>Planilha</b><i>controle/posts.csv</i></div>
 </div></div>
 
 <div class="lane"><h4>🚨 Notícia quente<small>quente.js · 8h–22h · até 4/dia</small></h4><div class="fluxo">
  <div class="ag fonte"><b>Manchetes RSS</b><i>4 portais, guardadas 36 h</i></div><span class="seta">→</span>
- <div class="ag"><b>Filtro de fato</b><i>só oficial, ≥ 2 veículos, nada de boato</i></div><span class="seta">→</span>
+ <div class="ag"><b>Filtro de fato</b><i>só oficial, ≥ 2 veículos, nada de boato; desfalque só com os NOMES</i></div><span class="seta">→</span>
  <div class="ag ia"><b>Redator</b><i>escreve do zero (mandamentos) + trava anti-cópia</i></div><span class="seta">→</span>
  <div class="ag"><b>Gerador de placar</b><i>foto do jogador citado</i></div><span class="seta">→</span>
  <div class="ag rev"><b>Revisor</b></div><span class="seta">→</span>
@@ -149,7 +150,7 @@ th{color:var(--amarelo)}
  <div class="ag rev"><b>Revisor do roteiro</b><i>validação + mandamentos (IA separada)</i></div><span class="seta">→</span>
  <div class="ag ia"><b>Voz Orus</b><i>Gemini TTS</i></div><span class="seta">→</span>
  <div class="ag rev"><b>Conferência do áudio</b><i>transcreve; vazou instrução = refaz</i></div><span class="seta">→</span>
- <div class="ag"><b>Motor do mapa</b><i>satélite · 3D · globo · neon · peça+craque recortado · efeitos · render na GPU</i></div><span class="seta">→</span>
+ <div class="ag"><b>Motor do mapa / cena 3D</b><i>satélite · 3D · globo · neon · peça+craque recortado · estádio 3D "monta na frente" · legenda sincronizada · render na GPU</i></div><span class="seta">→</span>
  <div class="ag pub"><b>S&amp;C</b><i>13h30 · 19h30</i></div>
 </div></div>
 
@@ -157,7 +158,8 @@ th{color:var(--amarelo)}
  <div class="ag fonte"><b>Pautas</b><i>manchetes do vigia, ≥ 2 veículos</i></div><span class="seta">→</span>
  <div class="ag ia"><b>Jornalista</b><i>Claude apura na web e escreve do zero</i></div><span class="seta">→</span>
  <div class="ag rev"><b>Validação</b><i>2 fontes, mandamentos, temas proibidos</i></div><span class="seta">→</span>
- <div class="ag"><b>Gerador do site</b><i>SEO, schemas, sitemaps, foto WebP</i></div><span class="seta">→</span>
+ <div class="ag"><b>Gerador do site</b><i>SEO, schemas, capa própria (escudo + manchete), vídeo/post oficial do clube só do mesmo momento</i></div><span class="seta">→</span>
+ <div class="ag rev"><b>Revisor da página</b><i>print da página pronta + IA "seguidor chato"; barrou = volta a rascunho</i></div><span class="seta">→</span>
  <div class="ag pub"><b>GitHub Pages</b><i>+ aviso ao Google/Bing (IndexNow)</i></div>
 </div></div>
 
@@ -177,17 +179,16 @@ th{color:var(--amarelo)}
  <div class="ag"><b>Compra com afiliado</b><i>comissão Amazon/Shopee/ML</i></div>
 </div></div>
 
-<div class="op-sup">🛡️ <b>Supervisor (por cima de tudo, a cada 30 min):</b> confere se cada horário saiu (vídeos, "Você sabia?", rotina), se algum post falhou ou foi barrado e se vigia, ofertas e painel estão vivos. Faltou e dá tempo → <b>manda o robô refazer</b>. Não deu → avisa o dono. &nbsp;·&nbsp; 📊 <b>Painel</b> (/painel, a cada 30 min): membros, seguidores, posts, comissões, gastos e saúde. &nbsp;·&nbsp; 📒 <b>Planilha</b> (controle/posts.csv): tudo que foi, vai e pode ir ao ar.</div>
+<div class="op-sup">🛡️ <b>Supervisor (por cima de tudo, a cada 30 min):</b> confere se cada horário saiu (vídeos, "Você sabia?", rotina), se algum post falhou ou foi barrado e se vigia, ofertas e painel estão vivos. Faltou e dá tempo → <b>manda o robô refazer</b>. Não deu → avisa o dono. <b>22h: auditoria</b> de tudo que foi ao ar nas últimas 24 h (TikTok + blog) com a lista de erros já cometidos (controle/erros.json) → "NO AR COM ERRO" no celular. &nbsp;·&nbsp; 📊 <b>Painel</b> (/painel, a cada 30 min): membros, seguidores, posts, comissões, gastos e saúde. &nbsp;·&nbsp; 📒 <b>Planilha</b> (controle/posts.csv): tudo que foi, vai e pode ir ao ar.</div>
 
 <h3>Próximos passos planejados</h3>
 <div class="op-plan">
  <div><b>Instagram</b>replicar os posts do TikTok (a Schedule &amp; Chill aguarda liberação da Meta)</div>
  <div><b>Cenário cartoon 2D / prancheta tática</b>novo visual para os vídeos narrados</div>
  <div><b>Formato "craque por estado" no robô</b>peça 3D + jogador recortado, com foto escolhida a dedo</div>
- <div><b>Views do TikTok automáticas</b>reautorizar o app com permissão de estatísticas</div>
  <div><b>Mercado Livre na busca automática</b>quando o app de desenvolvedor for aprovado</div>
  <div><b>Anúncios TikTok/Meta</b>campanha pausada, só liga com OK do dono e conteúdo validado</div>
- <div><b>Lives interativas</b>a partir de 50 seguidores (jogo cabo de guerra refeito)</div>
+ <div><b>Lives "Pênaltis da Torcida"</b>live liberada (50 seguidores) e jogo pronto; falta a 1ª live real e rodar fora do PC</div>
  <div><b>TikTok Shop afiliado</b>itens oficiais de clubes, a partir de ~1.000 seguidores</div>
  <div><b>Canais de ofertas por categoria</b>como o concorrente de referência (camisas, chuteiras, games)</div>
 </div>
@@ -336,7 +337,7 @@ th{color:var(--amarelo)}
 <h2 id="fotos">9. Fotos</h2>
 <ul>
   <li>Só do Wikimedia Commons com licença livre (PD, CC0, CC BY, CC BY-SA), sempre com crédito na tela.</li>
-  <li>A foto tem que ser do que está sendo citado: o nome do arquivo precisa bater com a busca. Na dúvida, fica sem foto.</li>
+  <li>A foto tem que ser do que está sendo citado: o nome do arquivo precisa bater com a busca. Pessoa em outro clube/época, cortada ou sem cabeça = recusa. Na dúvida, fica sem foto. No blog a capa é arte própria (escudo + manchete).</li>
   <li>Só futebol: nada de outro esporte com nome parecido.</li>
   <li>Escudos oficiais podem (autorizado pelo dono). Em anúncio, nada de escudo, pessoa identificável ou marca de terceiros.</li>
 </ul>
@@ -366,7 +367,8 @@ th{color:var(--amarelo)}
   <li>Texto dentro da área segura e com contraste?</li>
   <li>Cenário e formato diferentes do vídeo anterior?</li>
   <li>Texto do post com até 90 caracteres, diferente do de ontem?</li>
-  <li>Fecha com pergunta e "segue o Arena"?</li>
+  <li>A manchete entrega o que promete (quem, quanto, quando, placar)?</li>
+<li>Fecha com pergunta e "segue o Arena"?</li>
 </ol></div>
 
 <p class="lead" style="margin-top:50px">Versão 1 · dezembro de 2026. Mudou alguma regra? Atualiza aqui primeiro.</p>
