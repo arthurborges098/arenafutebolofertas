@@ -150,8 +150,8 @@ body.post,body.post main,body.post p,body.post li,body.post h1,body.post h2,body
 .ic{width:1.1em;height:1.1em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.18em}
 .trilha .ic{width:14px;height:14px;opacity:.5}
 .post .meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.post .meta .sep{width:10px}
-.post h2 .ic,.resposta b .ic{color:var(--amarelo)}
-.resposta b,.cta-post>b,.fontes summary,.tags{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.post h2 .ic,.resposta>b .ic{color:var(--amarelo)}
+.resposta>b,.cta-post>b,.fontes summary,.tags{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
 .cta-post>b{font-size:20px}.cta-post>b .ic{color:#2AABEE}
 /* BLOG: hubs/pilares */
 .hub{margin-bottom:10px}.hub h1{font-family:Montserrat,sans-serif;font-weight:800;font-style:normal;font-size:clamp(28px,4.5vw,42px);line-height:1.1;text-transform:none;margin-top:10px}
