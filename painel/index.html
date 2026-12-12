@@ -48,7 +48,7 @@ label.lemb{display:block;color:var(--mut);font-size:13px;margin-top:8px}
 const $ = (s) => document.querySelector(s);
 const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const brl = (n) => 'R$ ' + Number(n || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const brl = (n) => (n < 0 ? '-' : '') + 'R$ ' + Math.abs(Number(n || 0)).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const quando = (s) => { if (!s) return '—'; const d = new Date(s); if (isNaN(d)) return esc(s); const m = (Date.now() - d) / 6e4;
   if (m < 0) return d.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
   return m < 60 ? `há ${m | 0} min` : m < 1440 ? `há ${(m / 60) | 0} h` : d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ' ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); };
@@ -90,6 +90,7 @@ function mostrar(D) {
   $('#alertas').innerHTML = al.map((a) => `<div class="alerta">⚠️ ${a}</div>`).join('');
 
   const k = (r, v, s = '') => `<div class="kpi"><span>${r}</span><b>${v ?? '—'}</b><i>${s}</i></div>`;
+  const ms = D.gastos?.meses || [], M = ms.at(-1);
   const h = D.historico || [], ont = h.at(-2) || {};
   const dif = (c) => { const a = h.at(-1)?.[c], b = ont[c]; return a != null && b != null && a !== b ? `${a - b > 0 ? '+' : ''}${a - b} desde ontem` : ''; };
   $('#kpis').innerHTML = [
@@ -101,8 +102,8 @@ function mostrar(D) {
     k('Ofertas hoje', D.ofertas?.hoje, `${D.ofertas?.d7 ?? 0} em 7 dias`),
     k('Posts no X hoje', D.x?.hoje, ''),
     k('Gasto X no mês (estim.)', D.x?.gasto ? 'US$ ' + D.x.gasto.usd_mes.toFixed(2) : null, D.x?.gasto ? `projeção US$ ${D.x.gasto.projecao_usd.toFixed(2)}` : ''),
-    k('Comissão Shopee (30d)', brl(D.ganhos?.shopee_30d), `${D.ganhos?.shopee_pedidos_30d ?? 0} pedido(s)`),
-    k('Gasto total', brl(D.gastos?.total), 'pago + ativo'),
+    k('Comissão no mês', brl(M?.voltou), `todas as lojas · ${brl(M?.pendente)} pendentes`),
+    k('Gasto no mês', brl(M?.total), `desde o começo: ${brl(D.gastos?.total)}`),
     k('Visitas no site (7 dias)', D.ga4?.sessoes ?? D.clarity?.sessoes, D.ga4 ? `${D.ga4.usuarios} pessoa(s) · ${D.ga4.cliques_canal} clique(s) p/ canal` : ''),
     k('Posts no blog', D.blog?.publicados, `${D.blog?.rascunhos ?? 0} rascunho(s)`),
   ].join('');
@@ -123,6 +124,10 @@ function mostrar(D) {
     `<tr><td>${esc(t.nome.replace('Arena Futebol - ', ''))}</td><td class="n">${esc(t.ultima)}</td><td class="n">${esc(t.proxima)}</td><td class="n ${/^(0|267009|267011)$/.test(t.resultado) ? 'ok' : 'bad'}">${t.resultado === '0' ? 'ok' : t.resultado === '267009' ? 'rodando' : esc(t.resultado)}</td></tr>`));
   const logs = tabela(['Robô', 'Última atividade'], Object.entries(D.saude?.logs || {}).map(([a, b]) => `<tr><td>${esc(a.replace('_', ' '))}</td><td class="n">${quando(b)}</td></tr>`));
   const gastos = tabela(['Gasto', 'Data', 'Valor'], (D.gastos?.itens || []).map((g) => `<tr><td>${esc(g.item)} <span class="mut">${esc(g.status)}</span></td><td class="n">${esc(g.data)}</td><td class="n">${brl(g.valor)}</td></tr>`));
+  const porMes = tabela(['Mês', 'Gastou', 'Voltou', 'Saldo'], ms.slice(-12).reverse().map((m) => `<tr><td>${m.mes.slice(5)}/${m.mes.slice(0, 4)}</td><td>${brl(m.total)}<br><small class="mut">fixo ${brl(m.fixo)}<br>avulso ${brl(m.avulso)}</small></td><td>${brl(m.voltou)}</td><td class="${m.saldo < 0 ? 'bad' : 'ok'}">${brl(m.saldo)}</td></tr>`));
+  const porLoja = tabela(['Loja', 'Confirmada', 'Pendente', 'Como entra'], (M?.lojas || []).map((l) => `<tr><td>${esc(l.nome)}</td>${l.confirmado === null ? '<td class="mut" colspan="2">não informado</td>' : `<td>${brl(l.confirmado)}</td><td>${brl(l.pendente)}</td>`}<td class="mut">${l.auto ? 'sozinha' : 'à mão'}</td></tr>`))
+    + '<p class="mut" style="font-size:12px">Painéis: <a href="https://associados.amazon.com.br" target="_blank">Amazon</a> · <a href="https://www.mercadolivre.com.br/afiliados" target="_blank">Mercado Livre</a></p>';
+  const X = D.gastos?.x, xCred = X ? `<p>Usado: US$ ${X.usado.toFixed(2)} de US$ ${X.credito.toFixed(2)} de crédito (estimativa) · resta US$ ${X.resta.toFixed(2)}.</p><p class="mut" style="font-size:12px">A compra do crédito já está nos gastos; o uso só vira gasto novo se passar dele. Saldo real: <a href="https://console.x.com" target="_blank">console.x.com</a></p>` : '—';
   const blog = tabela(['Blog', 'Quando'], (D.blog?.ultimos || []).map((p) => `<tr><td><a href="/blog/${esc(p.slug)}/" target="_blank">${esc(p.titulo)}</a></td><td class="n">${quando(p.data)}</td></tr>`));
 
   const xAlc = tabela(['Post no X', 'Views', 'Cliques', 'Curtidas'], (D.x?.alcance || []).map((t) => `<tr><td><a href="${esc(t.url)}" target="_blank">${esc(t.texto)}</a> <span class="mut">${quando(t.em)}</span></td><td class="n">${t.views ?? '—'}</td><td class="n">${t.cliques ?? '—'}</td><td class="n">${t.curtidas}</td></tr>`));
@@ -141,7 +146,7 @@ function mostrar(D) {
     geral: [sec('Site — Google Analytics', gaHtml), sec('Site — Clarity (comportamento)', site), sec('Membros do Telegram (por dia)', barras(h, 'telegram')), sec('Ofertas postadas (por dia)', barras(h, 'ofertas')), sec('Pendências', pend), sec('Avisos recentes', avisos)],
     tiktok: [sec('Vídeos no perfil (views reais do TikTok)', tkV), sec('Mais vistos', tkTop), sec('Seguidores por dia', barras(h, 'tiktok_seg')), sec('Posts do TikTok (Schedule &amp; Chill)', tkPosts), sec('Posts por dia', barras(h, 'tiktok_posts')), sec('Blog', blog)],
     ofertas: [sec('Últimas ofertas', ofUlt), sec('Fila por loja', kv(D.ofertas?.por_loja)), sec('Fila por categoria', kv(D.ofertas?.por_cat)), sec('X — alcance dos últimos posts (atualiza 2x/dia)', xAlc), sec('X — posts por dia', barras((D.x?.dias || []), 'posts'))],
-    dinheiro: [sec('Comissão Shopee 30 dias (por dia)', barras(h, 'shopee', brl)), sec('Gastos', gastos), sec('X (API) — gasto estimado no mês', D.x?.gasto ? `<p>US$ ${D.x.gasto.usd_mes.toFixed(2)} até agora · projeção US$ ${D.x.gasto.projecao_usd.toFixed(2)} no mês · ${D.x.gasto.posts_mes} posts (${D.x.gasto.links_mes} com link). <span class="mut">Saldo real: <a href="https://console.x.com" target="_blank">console.x.com</a></span></p>` : '—'), sec('Amazon e Mercado Livre', '<p class="mut">Sem API de relatório ainda. Painéis: <a href="https://associados.amazon.com.br" target="_blank">Amazon Associados</a> · <a href="https://www.mercadolivre.com.br/afiliados" target="_blank">ML Afiliados</a></p>')],
+    dinheiro: [sec('Mês a mês', porMes), sec('Comissão do mês por loja', porLoja), sec('Crédito do X', xCred), sec('Gastos', gastos)],
     sistema: [sec('Automações (Tarefas do Windows)', tarefas), sec('Robôs', logs)],
   };
   $('#conteudo').innerHTML = `<div class="grid">${(telas[aba] || telas.geral).join('')}</div>`;
