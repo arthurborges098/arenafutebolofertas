@@ -34,9 +34,9 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href*="t.me/"]');
     if (!a) return;
-    window.dataLayer.push({ event: 'clique_canal', pagina: location.pathname });
+    window.dataLayer.push({ event: 'clique_canal', pagina: location.pathname, posicao: a.getAttribute('data-pos') || '' });
     if (window.ttq) window.ttq.track('ClickButton', { content_name: 'entrar_canal_telegram' });
-    if (window.clarity) window.clarity('event', 'clique_canal');
+    if (window.clarity) { window.clarity('event', 'clique_canal'); if (a.getAttribute('data-pos')) window.clarity('set', 'posicao_canal', a.getAttribute('data-pos')); }
   });
   // clique num card da vitrine (link de afiliado) = conversão "clique_oferta" (03/12/2026)
   document.addEventListener('click', function (e) {

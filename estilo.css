@@ -135,7 +135,7 @@ header .marca::before,.marca-topo::before{content:"";position:absolute;left:-1px
 .lista small{display:block;font-size:12px;opacity:.7;text-transform:uppercase;letter-spacing:1px}
 .lista b{display:block;font-size:18px;margin:4px 0}.lista em{font-style:normal;font-size:14px;opacity:.8}
 @media(max-width:560px){.lista .item{grid-template-columns:1fr}.lista img{width:100%;height:160px}}
-.resposta{border-left:4px solid var(--amarelo);margin:18px 0}.resposta b{color:var(--amarelo);text-transform:uppercase;font-size:13px;letter-spacing:1px}.resposta p{margin-top:6px}
+.resposta{border-left:4px solid var(--amarelo);margin:18px 0}.resposta>b{color:var(--amarelo);text-transform:uppercase;font-size:13px;letter-spacing:1px}.resposta p{margin-top:6px}
 .faq details{background:#0008;border:1px solid #ffffff1f;border-radius:12px;padding:14px 16px;margin-top:10px}
 .faq summary{cursor:pointer;font-weight:800;font-size:17px}.faq p{margin-top:8px}
 .leia{margin-top:30px;border-top:1px solid #ffffff1f;padding-top:10px}
@@ -199,3 +199,10 @@ a.card{color:#fff;text-decoration:none;display:block}a.card:hover{border-color:v
 .post figure.social blockquote{border-left:4px solid #2AABEE;background:#ffffff0a;padding:12px 14px;border-radius:10px;margin:0}
 /* destaques do celular da /ofertas: agora são produtos reais com link (vitrine.cjs) */
 a.msg{position:relative;color:#fff;text-decoration:none;padding-right:84px;min-height:84px}a.msg:hover{background:#203246}a.msg img{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:64px;height:64px;object-fit:cover;border-radius:10px;background:#fff}
+/* ganchos do canal no blog + tabela dos guias (12/12/2026) */
+.post p.cta-linha{display:flex;gap:10px;align-items:flex-start;font-size:15px!important;line-height:1.5!important;background:#2AABEE1f;border-radius:10px;padding:10px 14px;margin:16px 0}
+.post p.cta-linha .ic{flex:none;margin-top:3px;color:#2AABEE}
+.post .cta-meio p.cta-2{font-size:14px;margin-top:10px;opacity:.9}
+.post .tab{overflow-x:auto;margin:18px 0}.post .tab table{border-collapse:collapse;width:100%;min-width:420px}
+.post .tab th,.post .tab td{text-align:left;padding:10px 12px;border-bottom:1px solid #ffffff24;font:500 16px/1.4 Montserrat,system-ui,sans-serif}
+.post .tab th{color:#ffd54a;font-weight:700}
