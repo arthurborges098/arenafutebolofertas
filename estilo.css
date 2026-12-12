@@ -197,3 +197,5 @@ a.card{color:#fff;text-decoration:none;display:block}a.card:hover{border-color:v
 .post article p a:not(.botao):not(.pill){color:#ffd54a;text-decoration:underline;text-underline-offset:3px}
 .post figure.social{margin:26px auto;max-width:550px}
 .post figure.social blockquote{border-left:4px solid #2AABEE;background:#ffffff0a;padding:12px 14px;border-radius:10px;margin:0}
+/* destaques do celular da /ofertas: agora são produtos reais com link (vitrine.cjs) */
+a.msg{position:relative;color:#fff;text-decoration:none;padding-right:84px;min-height:84px}a.msg:hover{background:#203246}a.msg img{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:64px;height:64px;object-fit:cover;border-radius:10px;background:#fff}
