@@ -53,7 +53,7 @@ th{color:var(--amarelo)}
 </head>
 <body>
 <nav>
-  <a href="#operacao">Operação</a><a href="#mandamentos">Mandamentos</a><a href="#marca">Marca</a><a href="#cores">Cores</a><a href="#tipo">Tipografia</a><a href="#voz">Voz e copy</a>
+  <a href="#operacao">Operação</a><a href="#mandamentos">Mandamentos</a><a href="#marca">Marca</a><a href="#cores">Cores</a><a href="#tipo">Tipografia</a><a href="#voz">Voz e copy</a><a href="#dor">Dor e ofertas</a>
   <a href="#carrossel">Carrossel</a><a href="#video">Vídeo</a><a href="#cenarios">Cenários</a><a href="#som">Som</a>
   <a href="#fotos">Fotos</a><a href="#proibido">Proibido</a><a href="#site">Site</a><a href="#check">Checklist</a>
 </nav>
@@ -207,7 +207,7 @@ th{color:var(--amarelo)}
 <li><b>Termina chamando o torcedor.</b> Pergunta curta de torcedor ("E aí, quem leva?", "Fica ou vai?"). Nunca "interaja nos comentários".</li>
 <li><b>Temas proibidos.</b> Nada de política, eleição, protesto, religião, LGBT/orgulho, apostas/bets, doping, polícia, violência ou morte de torcedor. Nem no texto, nem na foto.</li>
 <li><b>Só o que vai ao ar.</b> O texto entregue é exatamente o que aparece ou é falado: nenhuma instrução, rótulo, comentário de bastidor ("narrador", "voz jovem", "tom de mistério", "cena 1", "[pausa]") pode vazar para a fala, a legenda ou a arte.</li>
-<li><b>Ofertas com verdade.</b> Só produto oficial (nunca réplica). Nunca dizer quantidade ou frequência de ofertas ("16 por dia", "1 por hora"). "100% produto oficial" pode. O convite curto para o canal de ofertas ("o link tá na bio") no meio dos vídeos é PERMITIDO (dono, 11/12/2026); o texto fixo é inserido pelo gerar-mapa.js. Nunca prometer cupom, prazo ou o que não existe.</li>
+<li><b>Ofertas com verdade.</b> Só produto oficial (nunca réplica). Nunca dizer quantidade ou frequência de ofertas ("16 por dia", "1 por hora"). "100% produto oficial" pode. Original é prova, não manchete. Humano no jeito de falar, não na identidade. O convite curto para o canal de ofertas ("o link tá na bio") no meio dos vídeos é PERMITIDO (dono, 11/12/2026); o texto fixo é inserido pelo gerar-mapa.js. Nunca prometer cupom, prazo ou o que não existe.</li>
 </ol>
 <!--/MANDAMENTOS-->
 
@@ -216,6 +216,7 @@ th{color:var(--amarelo)}
   <div class="card"><h3>Quem somos</h3>Futebol explicado de um jeito rápido e curioso. É o "você sabia?" que a pessoa manda pro amigo.</div>
   <div class="card"><h3>Público</h3>Homem de 25 a 44 anos, brasileiro, torcedor. Chega pelo For You, então quase todo mundo ainda não nos segue.</div>
   <div class="card"><h3>Promessa</h3>"Aprenda algo novo de futebol todo dia." Fato conferido, sem fofoca e sem boato.</div>
+  <div class="card"><h3>Canal de ofertas</h3>Manto original, preço de torcedor.</div>
   <div class="card"><h3>Logo</h3>Monograma <b>A</b> amarelo com bola, sobre gramado listrado. Aparece sempre em círculo com borda amarela. Arquivos: <code>marca/logo_oficial_*.png</code></div>
 </div>
 
@@ -349,6 +350,7 @@ th{color:var(--amarelo)}
   <li>Réplica ou produto falsificado nas ofertas: só produto oficial.</li>
   <li>Fato com uma fonte só, ou fato em que as fontes divergem.</li>
   <li>Quantidade ou frequência de ofertas e urgência falsa ("outros lotados").</li>
+  <li>Inventar depoimento ou fingir que tem pessoa digitando.</li>
 </ul></div>
 
 <h2 id="site">11. Site e ofertas</h2>
@@ -356,7 +358,7 @@ th{color:var(--amarelo)}
   <li>Cabeçalho e rodapé vêm do modelo único (<code>gerar-site.cjs</code>) e de um CSS único (<code>estilo.css</code>).</li>
   <li><code>/ofertas</code> é a página do anúncio: sem cabeçalho, de propósito.</li>
   <li>Botão do canal em azul Telegram. Botões de ação em amarelo com texto preto.</li>
-  <li>Oferta no Telegram: [Loja] título · 📉 De (−%) · 🔥 Pix · 💳 parcelado · 🛒 link.</li>
+  <li>Oferta no Telegram: linha 1, time ou ocasião. Linha 2, de R$ X por R$ Y no Pix. Linha 3, original e quem vende. Depois parcela, link e pergunta curta (<a href="#dor" style="color:var(--amarelo)">seção 13</a>, exemplo 1).</li>
 </ul>
 
 <h2 id="check">12. Checklist antes de publicar</h2>
@@ -369,7 +371,174 @@ th{color:var(--amarelo)}
   <li>Texto do post com até 90 caracteres, diferente do de ontem?</li>
   <li>A manchete entrega o que promete (quem, quanto, quando, placar)?</li>
 <li>Fecha com pergunta e "segue o Arena"?</li>
-</ol></div>
+</ol>
+<h3>Para ofertas</h3>
+<ul>
+  <li>A primeira linha fala do time ou da ocasião, e não da loja?</li>
+  <li>Mostra preço de antes e de agora, e diz quem vende?</li>
+  <li>O horário é quebrado e o produto não saiu nos últimos 3 dias?</li>
+</ul></div>
+
+<!--DOR-->
+<h2 id="dor">13. Ofertas: a dor do torcedor</h2>
+<p class="lead"><b>A dor, escrita na pedra:</b> o torcedor quer vestir o manto original do time dele, mas R$ 450 não cabe no bolso, e ele não quer pagar mico com réplica.</p>
+<div class="card" style="margin-top:14px;border-left:4px solid var(--amarelo)"><b>A promessa do canal:</b> Manto original, preço de torcedor. A gente fica de olho no preço do seu time e avisa quando cai.</div>
+<p>Por que essa dor: a camisa de torcedor da Seleção custa R$ 449,99, a de jogador até R$ 749,99, e a tailandesa sai por R$ 85 a R$ 149 (<a href="https://moonbh.com.br/capital-m/2026/06/06/camisa-selecao-vende-milhoes-e-expoe-pirataria-nike/" style="color:var(--amarelo)">Moon BH, 06/06/2026</a>). Na nossa própria vitrine, a camisa do Palmeiras 2026 aparece a R$ 429,90. A pirataria nasce dessa distância, e o canal vive nela. "Produto oficial" sozinho não resolve: quem topa pagar o preço cheio vai direto na loja oficial.</p>
+
+<h3>Público do canal</h3>
+<p>O canal fala com três pessoas, nesta ordem. Toda oferta tem que servir pelo menos à primeira.</p>
+<div style="overflow-x:auto"><table>
+  <tr><th>Quem</th><th>O que quer</th><th>Frase que ele pensa</th></tr>
+  <tr><td>1. Torcedor que quer o manto da temporada</td><td>Vestir a camisa original do time sem pagar preço cheio</td><td>"Não vou pagar R$ 450 numa camisa."</td></tr>
+  <tr><td>2. Quem compra presente para um torcedor</td><td>Acertar o presente (time, modelo, tamanho) e receber a tempo</td><td>"Qual camisa eu compro? Chega antes do Natal?"</td></tr>
+  <tr><td>3. Quem joga pelada</td><td>Chuteira e bola boas que durem, pagando pouco</td><td>"Preciso de chuteira nova, mas sem gastar muito."</td></tr>
+</table></div>
+<p>O time vem antes de tudo. Ninguém procura "oferta de futebol": a pessoa procura a camisa do Flamengo, do Bahia, do Grêmio. Por isso todo post começa pelo time ou pela ocasião, nunca pela loja.</p>
+
+<h3>Dores e desejos, em ordem</h3>
+<p>A primeira linha é a dor que manda. As outras são as que fazem a pessoa confiar e ficar.</p>
+<div style="overflow-x:auto"><table>
+  <tr><th>#</th><th>Dor ou desejo</th><th>Como a gente responde em todo post</th></tr>
+  <tr><td>1</td><td>O manto original custa caro demais</td><td>Preço de antes e de agora, desconto em real, e o preço no Pix em destaque</td></tr>
+  <tr><td>2</td><td>Medo de comprar réplica achando que é original</td><td>Dizer quem vende e entrega: loja oficial na Shopee ou vendido pela Amazon</td></tr>
+  <tr><td>3</td><td>Precisa caber no mês</td><td>Mostrar a parcela sem juros sempre que a loja oferecer</td></tr>
+  <tr><td>4</td><td>Não sabe a hora certa de comprar</td><td>Avisar quando caiu, e dizer com franqueza quando ainda não vale</td></tr>
+  <tr><td>5</td><td>Quer acertar o presente</td><td>Dica de modelo, tamanho e prazo de entrega nas datas de presente</td></tr>
+  <tr><td>6</td><td>Quer achar o SEU time no meio de tudo</td><td>Nome do time na primeira linha e hashtag do clube no fim</td></tr>
+</table></div>
+
+<h3>Por que entrar e por que ficar</h3>
+<p><b>Entrar:</b> "Manto original, preço de torcedor." A pessoa entra porque quer pagar menos na camisa do time dela sem cair em réplica.</p>
+<p><b>Ficar:</b> quatro motivos, e todo post tem que entregar pelo menos um.</p>
+<ol>
+  <li><b>Alerta do seu time:</b> quando a camisa do seu clube cai, você fica sabendo aqui.</li>
+  <li><b>Franqueza:</b> a gente também diz quando o preço ainda não vale. Isso é o que separa um amigo de um robô de link.</li>
+  <li><b>Dica de quem entende:</b> torcedor ou jogador, tamanho, como reconhecer original, quando o modelo novo sai e o antigo cai.</li>
+  <li><b>Resenha:</b> a Capi comenta o jogo, faz enquete e brinca. O canal tem cara de arquibancada, não de vitrine.</li>
+</ol>
+<p><b>O que aprendemos com o Promobyte:</b> eles têm <a href="https://linktr.ee/promobyte" style="color:var(--amarelo)">16 canais</a>, um por desejo ("Ofertas do console PS5", "Ofertas e news GTA 6"), e o principal tem <a href="https://whatsapp.com/channel/0029VanlafvATRSxQUKf8L3d" style="color:var(--amarelo)">27 mil seguidores</a>. O nome do canal já é a promessa. Com 3 inscritos, não vale abrir um canal por time agora. O time vira o "canal dentro do canal": primeira linha e hashtag. Quando um clube sozinho puxar boa parte dos cliques, ele ganha canal próprio.</p>
+
+<h3>O original é prova, não manchete</h3>
+<p>A regra continua: só produto oficial, réplica nunca. O que muda é o lugar dela na copy. "Original" deixa de ser o título e vira a resposta ao medo de réplica, numa linha curta perto do preço.</p>
+<div style="overflow-x:auto"><table>
+  <tr><th>Antes (manchete)</th><th>Depois (prova)</th></tr>
+  <tr><td>Só trabalhamos com produtos oficiais, preço conferido.</td><td>Original Puma, vendida e entregue pela Amazon.</td></tr>
+  <tr><td>100% produto oficial.</td><td>Loja oficial do clube na Shopee.</td></tr>
+  <tr><td>Réplica aqui não entra.</td><td>Aqui só entra o que você veste sem medo de alguém perguntar se é tailandesa.</td></tr>
+</table></div>
+<p>Nunca humilhar quem compra réplica: a dor dele é o preço, não falta de caráter. A gente oferece a saída, não o sermão. Um post de dica por mês ensina a reconhecer original (exemplo 7).</p>
+
+<h3>Tom de voz do canal</h3>
+<p>O canal fala como o amigo do grupo da pelada que sempre acha promoção: torcedor, direto, um pouco zoeiro, e que não te deixa pagar caro. A voz é da Capi, a nossa capivara, a mesma dos vídeos.</p>
+<div style="overflow-x:auto"><table>
+  <tr><th>Em vez de</th><th>Escreva</th></tr>
+  <tr><td>[Amazon] Camisa Fluminense Torcedor Home Jersey Puma</td><td>Tricolor, a camisa 1 do Flu caiu pra menos da metade.</td></tr>
+  <tr><td>🔥 R$ 199,99 no Pix</td><td>De R$ 429,99 por R$ 199,99 no Pix.</td></tr>
+  <tr><td>Ideia de presente pro seu pai torcedor</td><td>Presente pra quem não tira a camisa do time nem pra dormir 🎁</td></tr>
+  <tr><td>Preço pode mudar</td><td>Esse preço é de agora. Se mudar, não fui eu 🦫</td></tr>
+  <tr><td>Ofertas de produtos OFICIAIS de futebol</td><td>Manto original, preço de torcedor.</td></tr>
+</table></div>
+<p>Regras de voz: time ou ocasião na primeira linha, uma ideia por linha, preço sempre em real, no máximo 2 emojis por post (🦫 é a assinatura da Capi). Os mandamentos valem aqui também: nada de "confira", nada de adjetivo vazio, fecha chamando o torcedor.</p>
+
+<h3>Fazemos e não fazemos no canal</h3>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+  <div class="card sim"><h3>Fazemos</h3><ul>
+  <li>Começar pelo time ou pela ocasião (Natal, clássico, lançamento de manto).</li>
+  <li>Mostrar preço de antes, preço de agora, Pix e parcela sem juros.</li>
+  <li>Dizer quem vende e entrega, em uma linha.</li>
+  <li>Avisar quando ainda não vale a pena comprar.</li>
+  <li>Fazer enquete, dica e resenha de jogo entre as ofertas.</li>
+  <li>Brincar com rivalidade de leve, do jeito da arquibancada, sem ofender ninguém.</li>
+</ul></div>
+  <div class="card nao"><h3>Não fazemos</h3><ul>
+  <li>Urgência falsa ("últimas unidades", "só hoje") sem a loja mostrar isso.</li>
+  <li>"Menor preço da história" sem histórico de preço guardado.</li>
+  <li>Inventar experiência ou depoimento ("comprei a minha e amei").</li>
+  <li>Dar à Capi nome ou rosto de pessoa real, ou dizer que tem alguém digitando ao vivo quando é o robô. A gente é humano no jeito de falar, não na identidade.</li>
+  <li>Prometer cupom, prazo de entrega ou estoque.</li>
+  <li>Dizer quantas ofertas mandamos ou de quanto em quanto tempo.</li>
+  <li>Humilhar quem compra réplica.</li>
+</ul></div>
+</div>
+<div style="overflow-x:auto"><table>
+  <tr><th>Peça</th><th>Limite</th><th>Exemplo</th></tr>
+  <tr><td>Oferta</td><td>5 a 7 linhas, até 2 emojis</td><td>Tricolor, a camisa 1 do Flu caiu pra menos da metade.</td></tr>
+  <tr><td>Radar do dia</td><td>3 a 5 produtos de times diferentes</td><td>Radar do dia 🦫 Bahia, Flamengo e Flu</td></tr>
+  <tr><td>Enquete</td><td>1 pergunta, até 6 opções</td><td>De qual time você quer alerta essa semana?</td></tr>
+  <tr><td>Dica</td><td>até 6 linhas, sem link</td><td>Torcedor ou jogador: qual camisa comprar?</td></tr>
+</table></div>
+
+<h3>Como o canal deixa de parecer robô</h3>
+<div style="overflow-x:auto"><table>
+  <tr><th>Regra</th><th>Como fica</th></tr>
+  <tr><td>Horário quebrado</td><td>Sorteia o minuto dentro de janelas (ex.: 8h40 a 9h20). Nunca no :00 nem no :59.</td></tr>
+  <tr><td>Madrugada em silêncio</td><td>Nada entre 0h e 8h. Torcedor dorme.</td></tr>
+  <tr><td>Ritmo de gente</td><td>Dia forte e dia fraco. Ter dia com menos post é normal.</td></tr>
+  <tr><td>Sem repetir</td><td>O mesmo produto só volta depois de 3 dias, ou se o preço cair de novo.</td></tr>
+  <tr><td>Agrupar</td><td>3 a 5 achados menores viram um "Radar do dia" em vez de 5 posts soltos.</td></tr>
+  <tr><td>Conversa no meio</td><td>De cada 4 posts, pelo menos 1 é enquete, dica ou resenha, sem link.</td></tr>
+  <tr><td>Enquete que manda</td><td>Toda segunda: "De qual time você quer alerta?". O resultado entra na busca semanal.</td></tr>
+  <tr><td>Calendário</td><td>Dezembro: presente de Natal. Janeiro a abril: manto 2027 saindo, modelo 2026 caindo. Dia dos Pais, início do Brasileirão, Black Friday.</td></tr>
+  <tr><td>Gancho de jogo</td><td>Time ganhou clássico ou título (placar conferido)? Oferta do manto daquele time no dia seguinte.</td></tr>
+  <tr><td>Figurinhas da Capi</td><td>Pacote no Telegram: "Capi aprovou" (achado bom), "Capi chorando" (preço subiu), "Capi na arquibancada" (dia de jogo). Precisa produzir a arte.</td></tr>
+  <tr><td>Mensagem fixada</td><td>Boas-vindas da Capi com a promessa e o aviso de afiliado (exemplo 9).</td></tr>
+</table></div>
+
+<h3>10 posts no novo jeito</h3>
+<p>Preços só como exemplo (12/12/2026). Entre colchetes fica o que o robô preenche. A parcela só aparece quando a loja mostrar.</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">
+  <div class="card"><h3>1. Oferta de camisa</h3><div style="white-space:pre-line;font-size:14px">Tricolor, a camisa 1 do Flu caiu pra menos da metade.
+De R$ 429,99 por R$ 199,99 no Pix.
+Original Puma, vendida e entregue pela Amazon.
+💳 [parcela sem juros]
+🛒 [link]
+Vai estrear ela no próximo jogo? #Fluminense</div></div>
+  <div class="card"><h3>2. Presente de Natal</h3><div style="white-space:pre-line;font-size:14px">Presente pra quem joga pelada todo fim de semana 🎁
+Chuteira de campo Umbro Techno II por R$ 229,99 no Pix.
+Original, vendida pela Amazon.
+Olha o prazo de entrega antes de fechar, pra chegar até o Natal.
+🛒 [link]
+Quem aí ainda tá sem presente?</div></div>
+  <div class="card"><h3>3. Radar do dia</h3><div style="white-space:pre-line;font-size:14px">Radar do dia 🦫
+Bahia: camisa 3 Puma por R$ 182,87 no Pix
+Flamengo: chaveiro de metal por R$ 24,90, bom pra amigo secreto
+Fluminense: camisa 1 por R$ 199,99 no Pix
+Tudo original. Links aqui embaixo 👇
+Faltou o seu time? Vota na enquete fixada.</div></div>
+  <div class="card"><h3>4. Enquete da semana</h3><div style="white-space:pre-line;font-size:14px">De qual time você quer alerta de preço essa semana?
+[Flamengo] [Palmeiras] [Corinthians] [São Paulo] [Grêmio] [Outro]</div></div>
+  <div class="card"><h3>5. Quando ainda não vale</h3><div style="white-space:pre-line;font-size:14px">Palmeirense, a camisa 2026 tá R$ 429,90 agora.
+Preço ainda alto. Eu seguraria.
+Quando cair de verdade, aviso aqui.
+Quanto você pagaria nela?</div></div>
+  <div class="card"><h3>6. Dica de compra</h3><div style="white-space:pre-line;font-size:14px">Torcedor ou jogador: qual camisa comprar?
+Torcedor: tecido mais firme, corte normal, mais barata.
+Jogador: mais leve, corte justo, bem mais cara.
+Pra usar no dia a dia ou dar de presente, a de torcedor resolve.
+Você prefere qual?</div></div>
+  <div class="card"><h3>7. Como reconhecer original</h3><div style="white-space:pre-line;font-size:14px">3 jeitos de não levar réplica achando que é original:
+1. Quem vende: loja oficial da marca ou do clube, ou vendido pela Amazon.
+2. Preço bom demais: camisa da temporada por menos de R$ 100 é sinal de alerta.
+3. Etiqueta e código do produto batendo com o site da marca.
+Aqui só entra o que passa nos 3.
+Você já caiu em alguma?</div></div>
+  <div class="card"><h3>8. Gancho de jogo (só com placar conferido)</h3><div style="white-space:pre-line;font-size:14px">[Time] venceu o clássico! Bora comemorar de manto.
+Camisa [modelo] por R$ [preço] no Pix.
+Original, vendida pela [loja].
+🛒 [link]
+Quem foi o melhor em campo?</div></div>
+  <div class="card"><h3>9. Mensagem fixada de boas-vindas</h3><div style="white-space:pre-line;font-size:14px">Chegou agora? Prazer, Capi aqui 🦫
+Eu caço camisa, chuteira e bola originais quando o preço cai.
+Manto original, preço de torcedor. Sem réplica e sem enrolação.
+1. Ativa as notificações pra não perder o preço do seu time.
+2. Vota na enquete: me diz de qual time você é.
+Os links são de afiliado: se você comprar, a gente ganha uma comissão e você não paga nada a mais.</div></div>
+  <div class="card"><h3>10. Dia fraco</h3><div style="white-space:pre-line;font-size:14px">Hoje a caçada foi fraca: nada que valesse o seu dinheiro.
+Prefiro não mandar do que mandar qualquer coisa.
+Amanhã eu volto 🦫</div></div>
+</div>
+<p class="nota">Fontes: <a href="/" style="color:var(--amarelo)">home</a>, <a href="/ofertas/" style="color:var(--amarelo)">ofertas</a>, <a href="/sobre/" style="color:var(--amarelo)">sobre</a> e esta página, lidas em 12/12/2026 · <a href="https://t.me/s/arenafutebolofertas" style="color:var(--amarelo)">canal no Telegram</a>, parte pública, lida em 12/12/2026 · <a href="https://moonbh.com.br/capital-m/2026/06/06/camisa-selecao-vende-milhoes-e-expoe-pirataria-nike/" style="color:var(--amarelo)">Moon BH: preço da camisa oficial e da pirata</a>, 06/06/2026 · Promobyte: <a href="https://promobyte.site/categorias/games-e-consoles" style="color:var(--amarelo)">site</a>, <a href="https://linktr.ee/promobyte" style="color:var(--amarelo)">lista de canais</a> e <a href="https://whatsapp.com/channel/0029VanlafvATRSxQUKf8L3d" style="color:var(--amarelo)">canal principal no WhatsApp</a>. Não existe emoji de capivara: o 🦫 é um castor e serve só até as figurinhas da Capi ficarem prontas.</p>
+<!--/DOR-->
 
 <p class="lead" style="margin-top:50px">Versão 1 · dezembro de 2026. Mudou alguma regra? Atualiza aqui primeiro.</p>
 </main>
