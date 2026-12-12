@@ -203,6 +203,8 @@ a.msg{position:relative;color:#fff;text-decoration:none;padding-right:84px;min-h
 .post p.cta-linha{display:flex;gap:10px;align-items:flex-start;font-size:15px!important;line-height:1.5!important;background:#2AABEE1f;border-radius:10px;padding:10px 14px;margin:16px 0}
 .post p.cta-linha .ic{flex:none;margin-top:3px;color:#2AABEE}
 .post .cta-meio p.cta-2{font-size:14px;margin-top:10px;opacity:.9}
-.post .tab{overflow-x:auto;margin:18px 0}.post .tab table{border-collapse:collapse;width:100%;min-width:420px}
+.post .tab{overflow-x:auto;margin:18px 0}.post .tab table{border-collapse:collapse;width:100%}
 .post .tab th,.post .tab td{text-align:left;padding:10px 12px;border-bottom:1px solid #ffffff24;font:500 16px/1.4 Montserrat,system-ui,sans-serif}
 .post .tab th{color:#ffd54a;font-weight:700}
+@media(max-width:600px){.post .tab th,.post .tab td{font-size:14px;padding:9px 6px;overflow-wrap:break-word}}
+.post .cta-post>b{display:block}.post .cta-post>b .ic{vertical-align:-.15em;margin-right:8px}
