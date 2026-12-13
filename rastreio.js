@@ -71,7 +71,7 @@
   function aviso() {
     if (document.getElementById('aviso-cookies')) return;
     var d = document.createElement('div'); d.id = 'aviso-cookies';
-    d.setAttribute('style', 'position:fixed;left:10px;right:10px;bottom:10px;z-index:99;max-width:520px;margin:0 auto;' +
+    d.setAttribute('style', 'position:fixed;left:10px;right:10px;bottom:' + ((document.querySelector('.rd') || {}).offsetHeight ? 92 : 10) + 'px;z-index:99;max-width:520px;margin:0 auto;' +
       'background:#111;color:#fff;border:1px solid #ffd54a55;border-radius:12px;padding:12px 14px;font:14px/1.4 system-ui,Arial,sans-serif;' +
       'box-shadow:0 8px 24px #000a;display:flex;gap:10px;align-items:center;flex-wrap:wrap');
     d.innerHTML = '<span style="flex:1;min-width:200px">Usamos cookies para medir visitas e melhorar os anúncios. ' +

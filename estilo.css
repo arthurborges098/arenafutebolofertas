@@ -115,9 +115,6 @@ body.home .hero{min-height:calc(100svh - 160px)!important;align-content:center}
 .cta::before,.botao:not(.tt)::before,.cta-fixo::before{content:'';display:inline-block;flex:none;width:1.15em;height:1.15em;margin-right:.45em;vertical-align:-.18em;background:#fff;
 -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm5.6 8.2-1.9 9c-.1.6-.5.8-1 .5l-2.9-2.2-1.4 1.4c-.2.2-.3.3-.6.3l.2-3 5.4-4.9c.2-.2 0-.3-.3-.1l-6.7 4.2-2.9-.9c-.6-.2-.6-.6.1-.9l11.3-4.4c.5-.2 1 .1.7 1z'/%3E%3C/svg%3E") center/contain no-repeat;
 mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm5.6 8.2-1.9 9c-.1.6-.5.8-1 .5l-2.9-2.2-1.4 1.4c-.2.2-.3.3-.6.3l.2-3 5.4-4.9c.2-.2 0-.3-.3-.1l-6.7 4.2-2.9-.9c-.6-.2-.6-.6.1-.9l11.3-4.4c.5-.2 1 .1.7 1z'/%3E%3C/svg%3E") center/contain no-repeat}
-/* NATAL (dez/2026): gorrinho na logo. Para tirar em janeiro: apagar este bloco. */
-header .marca,.marca-topo{position:relative}
-header .marca::before,.marca-topo::before{content:"";position:absolute;left:-1px;top:-16px;width:44px;height:33px;background:url(/img/gorro.svg) no-repeat center/contain;transform:none;pointer-events:none;filter:drop-shadow(0 2px 2px #0006)}
 /* BLOG */
 .post main{max-width:760px}
 .trilha{font-size:14px;opacity:.75;margin-bottom:14px}.trilha a{color:#fff}
@@ -236,7 +233,39 @@ h1.abre{font-family:Montserrat,MontReserva,sans-serif;font-weight:800;text-trans
 .lista .item.so-texto{grid-template-columns:1fr}
 .anuncio{display:none;margin:34px 0;padding:10px 0;min-height:300px;border-top:1px solid var(--borda);border-bottom:1px solid var(--borda)}.com-anuncio .anuncio{display:block}.anuncio small{display:block;text-align:center;font-size:11px;opacity:.6;margin-bottom:8px}
 .rod{justify-content:center;gap:4px 14px;margin-bottom:10px}footer .rod a,.rodape .rod a{padding:6px 2px;font-size:13px;background:none}footer .rod a:hover,.rodape .rod a:hover{background:none;color:var(--amarelo)}
-@media(max-width:640px){body>header nav{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}body>header nav::-webkit-scrollbar{display:none}body>header nav a{flex:none;padding:7px 10px}}
 .post main>ul{margin-left:20px}
 .tab td:last-child{white-space:nowrap}
-@media(max-width:640px){body>header nav a[href="/"]{display:none}body>header nav{justify-content:space-between}body>header nav a{padding:7px 9px}}
+
+/* ========== VISUAL NOVO (aprovado pelo dono em 13/12/2026; blog/visual.cjs e arena.js) ========== */
+body.av{background:#07130c;background-image:none}
+body>header.topo{backdrop-filter:none;background:#0b3d1f;border:0}
+.tp{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;max-width:720px;margin:0 auto;height:56px;padding:0 4px}
+.lg{justify-self:center;font:900 30px/1 Montserrat,MontReserva,sans-serif;letter-spacing:-1.200px;color:#fff;text-decoration:none;display:flex;align-items:baseline}.lg i{width:.37em;height:.37em;border-radius:50%;background:#ffd54a;margin-left:.07em}
+.ib,.tp summary{width:52px;height:52px;display:grid;place-items:center;color:#fff;cursor:pointer;list-style:none}.tp summary::-webkit-details-marker{display:none}
+.tp svg,.rd svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+header.topo .mn{position:absolute;left:0;right:0;top:56px;background:#0b2415;padding:4px 20px 24px;max-height:calc(100dvh - 56px);overflow:auto;box-shadow:0 24px 40px #000a;display:block}.mn p,.esq p{font:700 13px Montserrat,sans-serif;color:#ffd54a;margin:18px 0 2px}
+.mn ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 18px;max-width:680px;margin:0 auto}.mn div{max-width:680px;margin:0 auto}.mn li a{display:block;padding:12px 0;border-radius:0;color:#fff;text-decoration:none;font:600 16px Montserrat,MontReserva,sans-serif;border-bottom:1px solid #ffffff14}.mn li a:hover{background:none;color:#ffd54a}
+.jg{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:14px 18px 16px;background:#04100a}.jg::-webkit-scrollbar{display:none}
+.j{flex:none;width:164px;scroll-snap-align:start;scroll-margin-left:18px;background:#10251a;border-radius:10px;padding:11px 13px 12px;color:#fff;text-decoration:none;font:600 14px/1.200 Montserrat,MontReserva,sans-serif}
+.j em{display:block;font-style:normal;font-size:12px;color:var(--suave);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:9px}.j div{display:flex;align-items:center;gap:8px;height:27px}.j img{width:21px;height:21px;object-fit:contain}.j div span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.j div b{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}.j .perde{color:#b9c9bf}
+.j small{display:block;margin-top:8px;font:600 12px Montserrat,MontReserva,sans-serif;color:var(--suave)}.vivo{color:#ff6b5e!important}.vivo::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff4d3d;margin-right:6px;animation:pisca 1.200s infinite}@keyframes pisca{50%{opacity:.25}}
+.f{display:block;padding:22px 18px;border-bottom:1px solid #ffffff1f;color:#fff;text-decoration:none}.f b{display:block;font:700 20px/1.270 Montserrat,MontReserva,sans-serif;letter-spacing:-.2px}.f em{display:block;font-style:normal;font:500 16px/1.450 Montserrat,MontReserva,sans-serif;color:var(--suave);margin-top:9px}
+.f small{display:block;font:500 13px Montserrat,MontReserva,sans-serif;color:#a5b8ac;margin-top:12px}.f img{display:block;width:calc(100% + 36px);margin:16px -18px 0;height:auto;aspect-ratio:16/9;object-fit:cover}.f.um b{font-size:27px;font-weight:800;line-height:1.170;letter-spacing:-.5px;text-wrap:balance}.f:hover b{color:#ffd54a}
+.of{display:flex;align-items:center;gap:12px;background:#ffd54a;color:#111;text-decoration:none;padding:17px 18px;font:800 17px/1.250 Montserrat,MontReserva,sans-serif}.of span{flex:1}.of small{display:block;color:#3a3414;margin-top:3px;font:600 14px Montserrat,MontReserva,sans-serif}.of u{text-decoration:none;font-size:24px}
+.rd{position:fixed;left:0;right:0;bottom:0;z-index:25;background:#0b2415;border-top:1px solid #ffffff22;padding-bottom:env(safe-area-inset-bottom)}nav.rd{display:block}.rd div{display:grid;grid-template-columns:repeat(5,1fr);max-width:720px;margin:0 auto}
+.rd a,.rd button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 8px;border:0;background:none;border-radius:0;color:#c3d1c8;text-decoration:none;font:600 12px Montserrat,MontReserva,sans-serif;cursor:pointer}.rd .on{color:#ffd54a}.rd .vd{color:#fff}.rd .vd svg{box-sizing:content-box;width:26px;height:26px;padding:8px;margin:-24px 0 -1px;border-radius:50%;background:#ffd54a;color:#111;stroke-width:1}
+nav.ab{display:grid;grid-template-columns:1fr 1fr;background:#0b3d1f;max-width:none}.ab a{padding:13px 8px 11px;text-align:center;color:#d5e3da;text-decoration:none;border-bottom:3px solid transparent;font:700 15px Montserrat,MontReserva,sans-serif;border-radius:0;background:none!important}.ab a.on{color:#fff;border-color:#ffd54a}
+.tim{display:flex;align-items:center;gap:14px;padding:18px;background:#0b3d1f}.tim img{width:46px;height:46px;object-fit:contain}.tim h1{font:800 25px Montserrat,MontReserva,sans-serif;text-transform:none;letter-spacing:-.4px;flex:1}.tim button{border:1px solid #ffffff55;background:none;color:#fff;border-radius:8px;padding:10px 13px;font:600 14px Montserrat,MontReserva,sans-serif;cursor:pointer}
+.l{display:grid;grid-template-columns:1fr 74px 1fr;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid #ffffff1f;color:#fff;text-decoration:none;font:600 15px/1.250 Montserrat,MontReserva,sans-serif}.l>span{display:flex;align-items:center;gap:9px;min-width:0}.l>span:first-of-type{justify-content:flex-end;text-align:right}.l img{width:26px;height:26px;object-fit:contain}.l b{text-align:center;font-size:18px;font-weight:800}.l em{grid-column:1/4;font-style:normal;font-size:13px;color:#a5b8ac;text-align:center}
+.esq{margin:auto auto 0;width:100%;max-width:720px;border:0;border-radius:18px 18px 0 0;background:#0b2415;color:#fff;padding:20px 18px 28px}.esq::backdrop{background:#000a}.esq h2{margin:0 0 8px;font:800 21px Montserrat,MontReserva,sans-serif;text-transform:none;letter-spacing:-.2px}.esq a{display:flex;align-items:center;gap:13px;padding:13px 2px;border-bottom:1px solid #ffffff1a;color:#fff;text-decoration:none;font:600 17px Montserrat,MontReserva,sans-serif}.esq img{width:30px;height:30px;object-fit:contain}
+.av main{max-width:720px;padding:22px 18px 40px}.av footer{max-width:720px;padding-bottom:120px}.av footer img{border-radius:50%;margin-bottom:6px}
+.feed{margin:0 -18px}.av .jg{margin:-22px -18px 0}.tim,nav.ab{margin:0 -18px}.tim{margin-top:-22px}
+.av .hub h1,.av main>h1{font:800 clamp(27px,6vw,36px)/1.150 Montserrat,MontReserva,sans-serif;letter-spacing:-.5px;text-transform:none}.av .hub p{margin-top:8px}
+.av .hub .pill{display:none}.av #s-jogos h2{font:800 20px Montserrat,MontReserva,sans-serif;text-transform:none;margin:24px 0 4px}
+.av:not(.post) main h2{font:800 22px/1.250 Montserrat,MontReserva,sans-serif;text-transform:none;letter-spacing:-.2px;margin:26px 0 10px}
+.so-leitor{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.av .mais{text-align:center;margin:0 -18px;max-width:none}.av .mais a{display:block;padding:20px;font:700 16px Montserrat,MontReserva,sans-serif;border-bottom:1px solid #ffffff1f}
+.f p,.f small{max-width:none}a.j:hover{background:#163423}.tp .pc{display:none}
+.lg-of{position:absolute;top:20px;left:22px;z-index:5}
+:where(.tp,.rd,.esq,.jg,.feed,.tim,.ab) :is(a,button,summary):focus-visible{outline:3px solid #ffd54a;outline-offset:-3px}
+@media(min-width:821px){body.av .rd{display:none}.tp{grid-template-columns:52px auto 1fr 52px;max-width:980px}.tp .lg{justify-self:start}.tp .pc{display:flex;gap:4px;justify-self:end}.tp .pc a{font:600 15px Montserrat,MontReserva,sans-serif;color:#d5e3da;padding:9px 13px;border-radius:8px}.tp .pc a.on,.tp .pc a:hover{background:#ffffff1f;color:#fff}.av footer{padding-bottom:40px}.f img{border-radius:12px}.av .jg{border-radius:0 0 14px 14px}}
