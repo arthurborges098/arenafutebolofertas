@@ -11,6 +11,16 @@
     var s = document.createElement('script'); s.async = true;
     s.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM;
     document.head.appendChild(s);
+    anuncios();
+  }
+
+  // Google AdSense: só com espaço de anúncio na página e só depois do "Aceitar"
+  function anuncios() {
+    var l = document.querySelectorAll('ins.adsbygoogle'); if (!l.length) return;
+    var s = document.createElement('script'); s.async = true; s.crossOrigin = 'anonymous';
+    s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + l[0].getAttribute('data-ad-client');
+    document.head.appendChild(s); document.documentElement.className += ' com-anuncio';
+    for (var i = 0; i < l.length; i++) (window.adsbygoogle = window.adsbygoogle || []).push({});
   }
 
   // Pixel do TikTok (código oficial do Gerenciador de Eventos)
@@ -49,11 +59,18 @@
 
   var escolha = null;
   try { escolha = localStorage.getItem(CHAVE); } catch (e) {}
+
+  // "Preferências de cookies" (rodapé e política de privacidade): mostra o aviso de novo
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-cookies]'); if (!a) return;
+    e.preventDefault(); aviso();
+  });
   if (escolha === 'sim') return carregarGTM();
   if (escolha === 'nao') return;
 
   function aviso() {
-    var d = document.createElement('div');
+    if (document.getElementById('aviso-cookies')) return;
+    var d = document.createElement('div'); d.id = 'aviso-cookies';
     d.setAttribute('style', 'position:fixed;left:10px;right:10px;bottom:10px;z-index:99;max-width:520px;margin:0 auto;' +
       'background:#111;color:#fff;border:1px solid #ffd54a55;border-radius:12px;padding:12px 14px;font:14px/1.4 system-ui,Arial,sans-serif;' +
       'box-shadow:0 8px 24px #000a;display:flex;gap:10px;align-items:center;flex-wrap:wrap');
@@ -66,7 +83,7 @@
       if (!r) return;
       try { localStorage.setItem(CHAVE, r); } catch (x) {}
       d.remove();
-      if (r === 'sim') carregarGTM();
+      if (r === 'sim') carregarGTM(); else if (window.__gtm) location.reload(); // mudou para Recusar: recarrega sem os rastreadores
     });
     document.body.appendChild(d);
   }

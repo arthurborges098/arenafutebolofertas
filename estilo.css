@@ -1,7 +1,10 @@
+/* fonte reserva com a medida da Montserrat/Inter: a página não pula quando a fonte de verdade chega */
+@font-face{font-family:MontReserva;src:local('Arial'),local('Roboto'),local('Helvetica Neue');ascent-override:85.79%;descent-override:22.25%;line-gap-override:0%;size-adjust:112.83%}
+@font-face{font-family:InterReserva;src:local('Arial'),local('Roboto'),local('Helvetica Neue');ascent-override:90.49%;descent-override:22.56%;line-gap-override:0%;size-adjust:107.06%}
 :root{--verde:#16a34a;--verde2:#0b3d1f;--amarelo:#ffd54a;--tg:#2AABEE;--fundo:#04120a;--txt:#f3f7f4;--suave:#b9c9bf;--borda:#ffffff1f}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Inter,'Segoe UI',system-ui,-apple-system,Arial,sans-serif;color:var(--txt);background:var(--fundo);min-height:100vh;
+body{font-family:Inter,InterReserva,'Segoe UI',system-ui,-apple-system,Arial,sans-serif;color:var(--txt);background:var(--fundo);min-height:100vh;
 background-image:radial-gradient(80% 50% at 50% -10%,#1f7a3e66,transparent 70%),repeating-linear-gradient(90deg,#ffffff04 0 80px,transparent 80px 160px);background-attachment:fixed}
 a{color:var(--amarelo)}
 h1,h2{font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.5px;line-height:1.02}
@@ -143,10 +146,10 @@ header .marca::before,.marca-topo::before{content:"";position:absolute;left:-1px
 .trilha a{color:#fff;opacity:.75;text-decoration:none;padding:0;background:none}.trilha a:hover{opacity:1;text-decoration:underline}
 .trilha span{opacity:.5}.trilha b{color:var(--amarelo);font-weight:600}
 /* BLOG: Montserrat + ícones Lucide (dono, 02/12/2026) */
-body.post,body.post main,body.post p,body.post li,body.post h1,body.post h2,body.post summary,body.post .botao{font-family:Montserrat,system-ui,sans-serif}
-.post article h1{font-family:Montserrat,sans-serif;font-weight:800;letter-spacing:-.5px}
-.post article h2,.post h2{font-family:Montserrat,sans-serif;font-weight:700;font-size:24px;text-transform:none;display:flex;align-items:center;gap:10px}
-.post main>h1{font-family:Montserrat,sans-serif;font-weight:800;font-style:normal}
+body.post,body.post main,body.post p,body.post li,body.post h1,body.post h2,body.post summary,body.post .botao{font-family:Montserrat,MontReserva,system-ui,sans-serif}
+.post article h1{font-family:Montserrat,MontReserva,sans-serif;font-weight:800;letter-spacing:-.5px}
+.post article h2,.post h2{font-family:Montserrat,MontReserva,sans-serif;font-weight:700;font-size:24px;text-transform:none;display:flex;align-items:center;gap:10px}
+.post main>h1{font-family:Montserrat,MontReserva,sans-serif;font-weight:800;font-style:normal}
 .ic{width:1.1em;height:1.1em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.18em}
 .trilha .ic{width:14px;height:14px;opacity:.5}
 .post .meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.post .meta .sep{width:10px}
@@ -154,7 +157,7 @@ body.post,body.post main,body.post p,body.post li,body.post h1,body.post h2,body
 .resposta>b,.cta-post>b,.fontes summary,.tags{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
 .cta-post>b{font-size:20px}.cta-post>b .ic{color:#2AABEE}
 /* BLOG: hubs/pilares */
-.hub{margin-bottom:10px}.hub h1{font-family:Montserrat,sans-serif;font-weight:800;font-style:normal;font-size:clamp(28px,4.5vw,42px);line-height:1.1;text-transform:none;margin-top:10px}
+.hub{margin-bottom:10px}.hub h1{font-family:Montserrat,MontReserva,sans-serif;font-weight:800;font-style:normal;font-size:clamp(28px,4.5vw,42px);line-height:1.1;text-transform:none;margin-top:10px}
 .hub p{margin-top:10px;opacity:.9}
 .pill{display:inline-flex;align-items:center;gap:6px;text-decoration:none}
 .pilares{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
@@ -204,7 +207,36 @@ a.msg{position:relative;color:#fff;text-decoration:none;padding-right:84px;min-h
 .post p.cta-linha .ic{flex:none;margin-top:3px;color:#2AABEE}
 .post .cta-meio p.cta-2{font-size:14px;margin-top:10px;opacity:.9}
 .post .tab{overflow-x:auto;margin:18px 0}.post .tab table{border-collapse:collapse;width:100%}
-.post .tab th,.post .tab td{text-align:left;padding:10px 12px;border-bottom:1px solid #ffffff24;font:500 16px/1.4 Montserrat,system-ui,sans-serif}
+.post .tab th,.post .tab td{text-align:left;padding:10px 12px;border-bottom:1px solid #ffffff24;font:500 16px/1.4 Montserrat,MontReserva,system-ui,sans-serif}
 .post .tab th{color:#ffd54a;font-weight:700}
 @media(max-width:600px){.post .tab th,.post .tab td{font-size:14px;padding:9px 6px;overflow-wrap:break-word}}
 .post .cta-post>b{display:block}.post .cta-post>b .ic{vertical-align:-.15em;margin-right:8px}
+
+/* início, agenda, tabela, busca, anúncio e rodapé (13/12/2026) */
+.inicio main{max-width:980px}
+h1.abre{font-family:Montserrat,MontReserva,sans-serif;font-weight:800;text-transform:none;font-size:clamp(28px,5vw,44px);line-height:1.1;letter-spacing:-.5px}
+.inicio .sub{color:var(--suave);margin:8px 0 18px}
+.capa{display:block;position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--borda);color:#fff;text-decoration:none;background:#0008}
+.capa img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.capa span{display:block;padding:16px 18px 18px}.capa small{font-size:12px;opacity:.75;text-transform:uppercase;letter-spacing:1px}
+.capa b{display:block;font-size:clamp(21px,3.4vw,30px);line-height:1.2;margin:6px 0}.capa em{font-style:normal;opacity:.85;line-height:1.5}
+.capa:hover{border-color:var(--amarelo)}
+.mais{margin-top:14px;font-weight:600}
+@media(min-width:821px){.inicio .lista{grid-template-columns:1fr 1fr}}
+.nota{font-size:14px!important;opacity:.75;margin-top:8px}
+.hub .nota{opacity:.7}
+.post .tab td a{color:#fff;text-decoration:underline;text-decoration-color:#ffffff55;text-underline-offset:3px}
+.classif td:first-child,.classif th:first-child{width:2.2em}.classif .lider td:first-child{color:var(--amarelo);font-weight:800}.classif .cai td:first-child{color:#ff7b7b;font-weight:800}
+.classif td:nth-child(n+3),.classif th:nth-child(n+3){text-align:center!important}
+@media(max-width:600px){.classif td,.classif th{padding:9px 4px!important}}
+.vizinhos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}.vizinhos a{padding:14px 16px;border-radius:14px;border:1px solid var(--borda);color:#fff;text-decoration:none;font-weight:600;font-size:15px;line-height:1.35;background:#ffffff08}
+.vizinhos a:hover{border-color:var(--amarelo)}.vizinhos small{display:block;opacity:.65;font-weight:500;margin-bottom:4px}.vizinhos a[rel=next]{text-align:right}
+.busca{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.busca label{width:100%;font-weight:600}.busca input{flex:1;min-width:200px;font:500 17px Montserrat,MontReserva,sans-serif;padding:13px 16px;border-radius:12px;border:1px solid #ffffff44;background:#0008;color:#fff}
+.busca button{font:700 16px Montserrat,MontReserva,sans-serif;padding:13px 22px;border-radius:12px;border:0;background:var(--amarelo);color:#111;cursor:pointer}
+.lista .item.so-texto{grid-template-columns:1fr}
+.anuncio{display:none;margin:34px 0;padding:10px 0;min-height:300px;border-top:1px solid var(--borda);border-bottom:1px solid var(--borda)}.com-anuncio .anuncio{display:block}.anuncio small{display:block;text-align:center;font-size:11px;opacity:.6;margin-bottom:8px}
+.rod{justify-content:center;gap:4px 14px;margin-bottom:10px}footer .rod a,.rodape .rod a{padding:6px 2px;font-size:13px;background:none}footer .rod a:hover,.rodape .rod a:hover{background:none;color:var(--amarelo)}
+@media(max-width:640px){body>header nav{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}body>header nav::-webkit-scrollbar{display:none}body>header nav a{flex:none;padding:7px 10px}}
+.post main>ul{margin-left:20px}
+.tab td:last-child{white-space:nowrap}
+@media(max-width:640px){body>header nav a[href="/"]{display:none}body>header nav{justify-content:space-between}body>header nav a{padding:7px 9px}}

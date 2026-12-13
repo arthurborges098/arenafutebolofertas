@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Busca | Arena Futebol</title>
+<meta name="description" content="Procure uma notícia, um time ou um guia no blog da Arena Futebol.">
+<meta property="og:title" content="Busca | Arena Futebol">
+<meta property="og:description" content="Procure uma notícia, um time ou um guia no blog da Arena Futebol.">
+<meta property="og:image" content="https://arenafutebolofertas.com.br/logo.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://arenafutebolofertas.com.br/busca/">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arenafutebolofertas.com.br/busca/">
+<meta name="robots" content="noindex, follow">
+<link rel="alternate" type="application/rss+xml" title="Blog Arena Futebol" href="/blog/feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SearchResultsPage","@id":"https://arenafutebolofertas.com.br/busca/","url":"https://arenafutebolofertas.com.br/busca/","name":"Busca | Arena Futebol","description":"Procure uma notícia, um time ou um guia no blog da Arena Futebol.","inLanguage":"pt-BR","isPartOf":{"@id":"https://arenafutebolofertas.com.br/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://arenafutebolofertas.com.br/"},{"@type":"ListItem","position":2,"name":"Busca"}]}]}</script>
+<link rel="icon" href="/img/icone-48.png" sizes="48x48"><link rel="icon" href="/img/icone-192.png" sizes="192x192"><link rel="apple-touch-icon" href="/img/icone-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/estilo.css">
+<script src="/rastreio.js" defer></script>
+</head>
+<body class="post">
+<header><div class="wrap"><a class="marca" href="/"><img src="/img/logo-96.webp" alt="Logo Arena Futebol" width="40" height="40">ARENA <b>FUTEBOL</b></a><nav><a href="/">Início</a><a href="/blog/">Notícias</a><a href="/jogos/">Jogos</a><a href="/tabela-brasileirao/">Tabela</a><a href="/times/">Times</a><a href="/ofertas/">Ofertas</a></nav></div></header>
+<main>
+<div class="trilha" aria-label="Você está em"><a href="/">Início</a><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><b>Busca</b></div><header class="hub"><h1>Busca</h1></header><form class="busca" action="/busca/" role="search"><label for="q">O que você procura?</label><input id="q" name="q" type="search" placeholder="Ex.: Supercopa, Flamengo, presente" autocomplete="off"><button>Buscar</button></form><div id="achados" class="lista" aria-live="polite"></div>
+<script>(function(){var q=document.getElementById('q'),d=document.getElementById('achados'),n=function(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()};q.value=new URLSearchParams(location.search).get('q')||'';
+fetch('/blog/busca.json').then(function(r){return r.json()}).then(function(l){function f(){var p=n(q.value).split(/\s+/).filter(Boolean);d.textContent='';if(!p.length)return;var a=l.filter(function(x){var h=n(x.t+' '+x.r+' '+x.k);return p.every(function(w){return h.indexOf(w)>=0})});
+if(!a.length){var s=document.createElement('p');s.textContent='Nada encontrado. Tente só o nome do time ou do campeonato.';d.appendChild(s)}a.slice(0,30).forEach(function(x){var e=document.createElement('a');e.className='item so-texto';e.href=x.u;var s=document.createElement('span'),b=document.createElement('b'),m=document.createElement('em');b.textContent=x.t;m.textContent=x.r;s.append(b,m);e.appendChild(s);d.appendChild(e)})}q.addEventListener('input',f);f()})})()</script>
+</main>
+<footer>
+<nav class="rod" aria-label="Institucional"><a href="/sobre/">Sobre</a><a href="/como-fazemos/">Como fazemos</a><a href="/contato/">Contato</a><a href="/busca/">Busca</a><a href="/privacidade/">Privacidade</a><a href="/termos/">Termos de uso</a><a href="/privacidade/#cookies" data-cookies>Preferências de cookies</a></nav>© Arena Futebol. Projeto independente, sem vínculo com clubes ou lojas.
+</footer>
+</body>
+</html>
