@@ -15,14 +15,14 @@
   if (m) { document.addEventListener('click', function (e) { if (m.open && !m.contains(e.target)) m.open = false; }); document.addEventListener('keydown', function (e) { if (e.key === 'Escape') m.open = false; }); }
   // abas da página do time
   if ($('s-jogos')) { var aba = function () { var j = location.hash === '#jogos'; $('s-jogos').hidden = !j; $('s-ultimas').hidden = j; document.querySelectorAll('.ab a').forEach(function (a, i) { var on = (i === 1) === j; a.className = on ? 'on' : ''; if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); }; addEventListener('hashchange', aba); aba(); }
-  // faixa de jogos no computador: arrastar com o mouse, setas e roda. O toque do celular continua o do navegador.
+  // faixas de jogos e de filtros no computador: arrastar com o mouse, setas e roda. O toque do celular continua o do navegador.
   document.querySelectorAll('.jgs').forEach(function (cx) {
-    var f = cx.querySelector('.jg'), ant = cx.querySelector('.ant'), prox = cx.querySelector('.prox'), x0 = null, s0 = 0, puxou = false, rolou = 0;
+    var f = cx.firstElementChild, jg = f.className === 'jg', ant = cx.querySelector('.ant'), prox = cx.querySelector('.prox'), x0 = null, s0 = 0, puxou = false, rolou = 0;
     var fim = function () { return f.scrollWidth - f.clientWidth; }, suave = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-    var setas = function () { var a = document.activeElement, e = f.scrollLeft < 4, d = f.scrollLeft > fim() - 4; ant.hidden = e; prox.hidden = d; if (a === ant && e && !d) prox.focus(); if (a === prox && d && !e) ant.focus(); };
-    var anda = function (s) { f.scrollBy({ left: s * Math.max(174, Math.floor((f.clientWidth - 100) / 174) * 174), behavior: suave }); };
+    var setas = function () { var a = document.activeElement, e = f.scrollLeft < 4, d = f.scrollLeft > fim() - 4; ant.hidden = e; prox.hidden = d; f.classList.toggle('corre', fim() > 4); if (a === ant && e && !d) prox.focus(); if (a === prox && d && !e) ant.focus(); };
+    var anda = function (s) { f.scrollBy({ left: s * (jg ? Math.max(174, Math.floor((f.clientWidth - 100) / 174) * 174) : f.clientWidth * .7), behavior: suave }); };
     ant.onclick = function () { anda(-1); }; prox.onclick = function () { anda(1); };
-    f.addEventListener('scroll', setas, { passive: true }); addEventListener('resize', setas); setas();
+    f.addEventListener('scroll', setas, { passive: true }); addEventListener('resize', setas); addEventListener('load', setas); setas();
     f.addEventListener('dragstart', function (e) { e.preventDefault(); });
     f.addEventListener('pointerdown', function (e) { puxou = false; if (e.pointerType !== 'mouse' || e.button) return; x0 = e.clientX; s0 = f.scrollLeft; });
     f.addEventListener('pointermove', function (e) {
