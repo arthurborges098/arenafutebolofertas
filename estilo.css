@@ -142,7 +142,7 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
 .trilha{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;margin-bottom:14px}
 .trilha a{color:#fff;opacity:.75;text-decoration:none;padding:0;background:none}.trilha a:hover{opacity:1;text-decoration:underline}
 .trilha span{opacity:.5}.trilha b{color:var(--amarelo);font-weight:600}
-/* BLOG: Montserrat + ícones Lucide (dono, 02/12/2026) */
+/* BLOG: Montserrat (dono, 02/12/2026) */
 body.post,body.post main,body.post p,body.post li,body.post h1,body.post h2,body.post summary,body.post .botao{font-family:Montserrat,MontReserva,system-ui,sans-serif}
 .post article h1{font-family:Montserrat,MontReserva,sans-serif;font-weight:800;letter-spacing:-.5px}
 .post article h2,.post h2{font-family:Montserrat,MontReserva,sans-serif;font-weight:700;font-size:24px;text-transform:none;display:flex;align-items:center;gap:10px}
@@ -271,3 +271,7 @@ nav.ab{display:grid;grid-template-columns:1fr 1fr;background:#0b3d1f;max-width:n
 .lg-of{position:absolute;top:20px;left:22px;z-index:5}
 :where(.tp,.rd,.esq,.jg,.feed,.tim,.ab) :is(a,button,summary):focus-visible{outline:3px solid #ffd54a;outline-offset:-3px}
 @media(min-width:821px){body.av .rd{display:none}.tp{grid-template-columns:52px auto 1fr 52px;max-width:980px}.tp .lg{justify-self:start}.tp .pc{display:flex;gap:4px;justify-self:end}.tp .pc a{font:600 15px Montserrat,MontReserva,sans-serif;color:#d5e3da;padding:9px 13px;border-radius:8px}.tp .pc a.on,.tp .pc a:hover{background:#ffffff1f;color:#fff}.av footer{padding-bottom:40px}.f img{border-radius:12px}.av .jg{border-radius:0 0 14px 14px}}
+/* PACK DE ÍCONES da Arena (14/12/2026): pequenos em traço (.ia) com o ponto amarelo da logo (.pt) e ilustrados 3D (.d3). Desenhos em blog/icones.cjs e marca/gerar-icones.mjs */
+.ia{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.ia .pt{fill:var(--pt,#ffd54a);stroke:none}.ia .ch{fill:currentColor}.tp .ia{stroke-width:2.2}.rd .vd .ia{stroke-width:1.4}.jb.ant svg{transform:scaleX(-1)}
+.av img.d3{object-fit:contain;flex:none;margin:0;border-radius:0;background:none;box-shadow:none}.av .rd .d3{width:31px;height:31px;margin:-4px 0 -2px}.av .rd :not(.on)>.d3{opacity:.82}.mn li a:has(.d3){display:flex;align-items:center;gap:11px}.mn .d3{width:28px;height:28px}
+.av .hub h1:has(.d3){display:flex;align-items:center;gap:14px}.av .hub h1 .d3{width:58px;height:58px}.av .fil .d3{width:27px;height:27px}
