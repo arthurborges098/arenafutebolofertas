@@ -65,7 +65,15 @@ h2{font-size:13px;letter-spacing:.08em;margin:0 0 12px}
 .led{width:12px;height:12px;border-radius:50%;flex:none;background:var(--ok);box-shadow:0 0 8px var(--ok)}.led.bad{background:var(--bad);box-shadow:0 0 8px var(--bad)}.led.warn{background:var(--warn);box-shadow:0 0 8px var(--warn)}
 details.det{margin-top:12px}details.det summary{cursor:pointer;color:var(--mut);font-size:13px}
 .tabs{position:sticky;top:67px;z-index:4;background:#0d110ef0;padding:8px 0;margin-bottom:10px;overflow-x:auto;flex-wrap:nowrap}.tabs button{white-space:nowrap}
-.tam{grid-column:1/-1}.ico{vertical-align:middle;border-radius:6px;flex:none}.card>svg.ico{display:block;margin-bottom:2px}.ics{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:8px;font-size:12.5px;font-weight:700}.ics span{display:inline-flex;align-items:center;gap:4px}.meta .nm svg{vertical-align:-3px}.hb .t svg{vertical-align:-4px}.rk .nome svg{vertical-align:-7px}
+.tam{grid-column:1/-1}
+.turma{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.ag{background:#ffffff08;border:1px solid var(--line);border-radius:18px;padding:12px;display:grid;grid-template-columns:56px 1fr;gap:10px;align-items:start;position:relative}
+.ag .av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:29px;border:3px solid var(--c,#ffd54a);background:#0d110e}
+.ag .nm{font-weight:800;font-size:15px}.ag .pp{color:var(--mut);font-size:12px;margin-bottom:6px}
+.ag .bl{background:#ffffff10;border-radius:4px 14px 14px 14px;padding:7px 10px;font-size:13px;line-height:1.35}
+.ag .led{position:absolute;top:12px;right:12px}.ag .nm{padding-right:20px}
+.ag.bad{border-color:#ff6b6b88}.ag.warn{border-color:#ffb34777}
+.chefe{display:flex;gap:14px;align-items:center;margin-bottom:14px}.chefe img{width:64px;height:64px;border-radius:50%;border:3px solid var(--am)}.chefe .bl{background:#ffd54a14;border:1px solid #ffd54a44;border-radius:4px 16px 16px 16px;padding:10px 14px;font-size:14px}.ico{vertical-align:middle;border-radius:6px;flex:none}.card>svg.ico{display:block;margin-bottom:2px}.ics{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:8px;font-size:12.5px;font-weight:700}.ics span{display:inline-flex;align-items:center;gap:4px}.meta .nm svg{vertical-align:-3px}.hb .t svg{vertical-align:-4px}.rk .nome svg{vertical-align:-7px}
 @media(max-width:560px){.card b.v{font-size:28px}main{padding:12px}}
 </style></head><body>
 <div id="login">
@@ -208,8 +216,21 @@ function mostrar(D) {
   const dinCards = `<div class="cards">${card('💰', 'Voltou no mês', brl(MES.voltou), `<span class="chip">${brl(MES.pendente)} pendente</span>`, '#3ddc84')}${card('💸', 'Gastou no mês', brl(MES.total), `<span class="chip">fixo ${brl(MES.fixo)} · avulso ${brl(MES.avulso)}</span>`, '#ff6b6b')}${card(saldo < 0 ? '📉' : '📈', 'Saldo do mês', `<span class="${saldo < 0 ? 'bad' : 'ok'}">${brl(saldo)}</span>`, '', saldo < 0 ? '#ff6b6b' : '#3ddc84')}${card('🧮', 'Gasto desde o começo', brl(D.gastos?.total), '', '#8f9b92')}</div>`;
   const X = D.gastos?.x, xCred = X ? `<div class="hb"><div class="r"><span class="t">Crédito do X usado</span><span class="tr"><i style="width:${Math.min(100, (100 * X.usado) / X.credito)}%;background:${COR.x}"></i></span><b>US$ ${X.usado.toFixed(2)} / ${X.credito.toFixed(2)}</b></div></div>` : '';
   const gastosTab = tabela(['Gasto', 'Data', 'Valor'], (D.gastos?.itens || []).map((g) => `<tr><td>${esc(g.item)} <span class="mut">${esc(g.status)}</span></td><td class="n">${esc(g.data)}</td><td class="n">${brl(g.valor)}</td></tr>`));
-  const tarefas = (D.saude?.tarefas || []).map((t) => { const ok = /^(0|267009|267011)$/.test(t.resultado); return `<div class="st"><i class="led ${ok ? '' : 'bad'}"></i><div>${esc(t.nome.replace('Arena Futebol - ', ''))}<small>última: ${esc(t.ultima)} · próxima: ${esc(t.proxima)}</small></div></div>`; }).join('');
-  const robos = Object.entries(D.saude?.logs || {}).map(([a, b]) => { const m = (Date.now() - new Date(b)) / 6e4; return `<div class="st"><i class="led ${m > 360 ? 'warn' : ''}"></i><div>${esc(a.replace('_', ' '))}<small>${quando(b)}</small></div></div>`; }).join('');
+  // ---- a turma da Capi: cada robô é um personagem (só visual; os robôs não mudam)
+  const hora = (t) => { const d = new Date(String(t || '').replace(/^(\d+)-(\w+)-(\d+)/, '$1 $2 20$3')); if (isNaN(d)) return esc(t || '—'); const hm = d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }), dd = Math.round((new Date(d.toDateString()) - new Date(new Date().toDateString())) / 864e5);
+    return dd === 0 ? 'hoje ' + hm : dd === 1 ? 'amanhã ' + hm : dd === -1 ? 'ontem ' + hm : d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ' ' + hm; };
+  const TURMA = [[/vigia/i, 'Zeca Vigia', '🔭', '#25f4ee', 'Fica de olho nos jogos e nas manchetes', 'vigia', 'Tô de olho no placar'], [/ofertas telegram/i, 'Tita Ofertas', '🛍️', '#3aa8e8', 'Posta as ofertas oficiais no Telegram', 'ofertas_telegram', 'Mandei oferta quentinha'],
+    [/rotina/i, 'Dona Rotina', '☕', '#ffb347', 'Abre o dia: blog e pasta do Instagram', 'rotina', 'Café na mão, dia organizado'], [/busca de ofertas/i, 'Fido Farejador', '🐕', '#ff7ac6', 'Fareja ofertas novas na Amazon e na Shopee', 'busca_ofertas', 'Farejei tudo por aí'],
+    [/backup/i, 'Cadu Cofre', '🗄️', '#8f9b92', 'Guarda cópia de tudo, sem senha', null, 'Tudo guardado no cofre'], [/supervisor/i, 'Capitão Sérgio', '🧢', '#ffd54a', 'Cobra os outros robôs e refaz o que faltou', null, 'Passei a chamada, turma em ordem'],
+    [/analise/i, 'Profa. Ana Números', '🧮', '#b388ff', 'Lê a semana e ajusta copy, horário e volume', null, 'Fiz as contas da semana'], [/videos? curiosidade|video/i, 'Vitão Diretor', '🎬', '#ff5a5a', 'Faz os vídeos 3D de curiosidade', null, 'Câmera, luz, ação'],
+    [/painel/i, 'Pina Painel', '📈', '#3ddc84', 'Junta os números e atualiza esta tela', null, 'Atualizei os números']];
+  const logs = D.saude?.logs || {};
+  const tarefasOk = (D.saude?.tarefas || []).filter((t) => /^(0|267009|267011)$/.test(t.resultado)).length, nTar = (D.saude?.tarefas || []).length;
+  const turma = (D.saude?.tarefas || []).map((t) => { const n = t.nome.replace('Arena Futebol - ', ''), x = TURMA.find((a) => a[0].test(n)) || [0, n, '🤖', '#8f9b92', 'Robô da operação', null, 'Trabalhando'], ok = /^(0|267009|267011)$/.test(t.resultado), roda = t.resultado === '267009';
+    const lg = x[5] && logs[x[5]] ? ` Última atividade: ${quando(logs[x[5]])}.` : '', velho = ['vigia', 'ofertas_telegram'].includes(x[5]) && logs[x[5]] && (Date.now() - new Date(logs[x[5]])) / 6e4 > 360;
+    const fala = !ok ? `Ops, travei (código ${esc(t.resultado)}). Preciso de ajuda!` : roda ? `Rodando agora, já volto!` : `${x[6]}! Última rodada ${hora(t.ultima)}${/N\/A|^\s*$/.test(t.proxima || '') ? '' : ', próxima ' + hora(t.proxima)}.${lg}`;
+    return `<div class="ag ${!ok ? 'bad' : velho ? 'warn' : ''}" style="--c:${x[3]}"><div class="av">${x[2]}</div><div><div class="nm">${esc(x[1])}</div><div class="pp">${esc(x[4])}</div><div class="bl">${fala}</div></div><i class="led ${!ok ? 'bad' : velho ? 'warn' : ''}"></i></div>`; }).join('');
+  const chefe = `<div class="chefe"><img src="/img/icone-192.png?v=capi" alt="Capi"><div class="bl"><b>Capi, a chefe da turma:</b> ${nTar && tarefasOk === nTar ? `tudo certo! ${nTar} de ${nTar} robôs em dia. 🎉` : `atenção, ${nTar - tarefasOk} robô(s) com problema. Olha os cards em vermelho.`}</div></div>`;
   const pend = (D.pendencias || []).map((p) => `<div class="st"><i class="led warn"></i><div>${esc(p.item)}${p.onde ? `<small><a href="${esc(p.onde)}" target="_blank">abrir</a></small>` : ''}</div></div>`).join('') || '<div class="vazio">nada pendente 🎉</div>';
   const avisos = (D.avisos || []).slice(0, 12).map((a) => `<div class="st"><i class="led ${/erro|falha/i.test(a.tipo + a.texto) ? 'bad' : 'warn'}"></i><div>${esc(a.texto)}<small>${esc(a.tipo)} · ${quando(a.quando)}</small></div></div>`).join('') || '<div class="vazio">sem avisos</div>';
 
@@ -222,7 +243,7 @@ function mostrar(D) {
     tiktok: [`<div class="tam">${tkCards}</div>`, sec('Views por vídeo (mais novos à direita)', colunas(viewsVid, 'v', COR.tiktok)), sec('Seguidores por dia', linha(hs('tiktok_seg'), COR.tiktok, true)), sec('Mais vistos', hbar([...tkL].sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 8).map((v) => ({ n: v.titulo || '(sem título)', v: v.views })), COR.tiktok)), sec('Posts por dia', colunas(h, 'tiktok_posts', COR.tiktok)), `<div class="tam">${det('Lista de posts (Schedule & Chill)', tkPosts)}</div>`],
     ofertas: [`<div class="tam">${ofCards}</div>`, sec('Ofertas por dia', colunas(h, 'ofertas', COR.site)), sec('Fila por loja', kvb(D.ofertas?.por_loja, COR.site)), sec('Fila por categoria', kvb(D.ofertas?.por_cat, '#ffe48a')), sec('X: posts por dia', colunas(D.x?.dias || [], 'posts', COR.x)), `<div class="tam">${det('Últimas ofertas', ofUlt)}${det('X: alcance dos últimos posts', xAlc)}</div>`],
     dinheiro: [`<div class="tam">${dinCards}</div>`, sec('Gastou × voltou', gastoVolta), sec('Comissão do mês por loja', lojasC), sec('Crédito do X', xCred || '<div class="vazio">sem dado</div>'), `<div class="tam">${det('Todos os gastos', gastosTab)}</div>`],
-    sistema: [sec('Automações', `<div class="sts">${tarefas}</div>`, 'tam'), sec('Robôs (última atividade)', `<div class="sts">${robos}</div>`, 'tam'), sec('O que falta o Arthur fazer', `<div class="sts">${pend}</div>`, 'tam'), sec('Avisos recentes', `<div class="sts">${avisos}</div>`, 'tam')],
+    sistema: [sec('🐾 A turma da Capi', chefe + `<div class="turma">${turma}</div>`, 'tam'), sec('O que falta o Arthur fazer', `<div class="sts">${pend}</div>`, 'tam'), sec('Avisos recentes', `<div class="sts">${avisos}</div>`, 'tam')],
   };
   $('#conteudo').innerHTML = `<div class="grid">${(telas[aba] || telas.resumo).join('')}</div>`;
 }
