@@ -108,7 +108,7 @@ function mostrar(D) {
     k('Posts no blog', D.blog?.publicados, `${D.blog?.rascunhos ?? 0} rascunho(s)`),
   ].join('');
 
-  const abas = { geral: 'Geral', tiktok: 'TikTok', ofertas: 'Ofertas', dinheiro: 'Dinheiro', sistema: 'Sistema' };
+  const abas = { geral: 'Geral', redes: 'Redes e metas', tiktok: 'TikTok', ofertas: 'Ofertas', dinheiro: 'Dinheiro', sistema: 'Sistema' };
   $('#tabs').innerHTML = Object.entries(abas).map(([id, t]) => `<button class="${id === aba ? 'on' : ''}" data-a="${id}">${t}</button>`).join('');
   $('#tabs').onclick = (e) => { const a = e.target.dataset.a; if (!a) return; aba = a; localStorage.setItem('painel_aba', a); mostrar(D); };
 
@@ -142,7 +142,36 @@ function mostrar(D) {
     + tabela(['De onde veio', 'Visitas'], (G.fontes || []).map(([a, b]) => `<tr><td>${esc(a)}</td><td class="n">${b}</td></tr>`))
     + tabela(['Página', 'Views'], (G.paginas || []).map(([a, b]) => `<tr><td><a href="${esc(a)}" target="_blank">${esc(a)}</a></td><td class="n">${b}</td></tr>`))
     + barras(G.dias || [], 'sessoes') + '<p class="mut" style="font-size:12px">Google Analytics, últimos 7 dias.</p>' : '<p class="mut">Sem dados do GA4.</p>';
+  // ---- Redes e metas (redes.js + controle/metas.json)
+  const R = D.redes, M2 = D.metas, nf = (n) => (n == null ? '—' : Number(n).toLocaleString('pt-BR'));
+  const redesHtml = (() => {
+    if (!R || R.erro) return '<p class="mut">Sem dados das redes ainda (' + esc(R?.erro || 'espere a próxima atualização') + ').</p>';
+    const por = Object.fromEntries(R.redes.map((r) => [r.id, r])), ordem = [...R.ranking, ...R.redes.map((r) => r.id).filter((i) => !R.ranking.includes(i))];
+    const lin = ordem.map((id, i) => { const r = por[id], pos = R.ranking.includes(id) ? `${R.ranking.indexOf(id) + 1}º` : '—';
+      return `<tr><td><b>${pos}</b> ${esc(r.nome)}${r.faltando ? `<br><small class="mut">${r.faltando.map(esc).join('<br>')}</small>` : ''}</td><td class="n">${nf(r.curtidas_por_post)}${r.base_media ? `<br><small class="mut">de ${r.base_media} post(s)</small>` : ''}</td><td class="n">${nf(r.seguidores)}</td><td class="n">${nf(r.views_7d)}</td><td class="n">${nf(r.visitas_site_7d)}</td><td class="n">${r.gasto ? brl(r.gasto) : 'R$ 0,00'}</td></tr>`; });
+    const rank = tabela(['Rede (ranking)', 'Curtidas por post', 'Seguidores', 'Views (7 dias)', 'Visitas ao site (7 dias)', 'Gasto'], lin)
+      + `<p class="mut" style="font-size:12px">Ranking: ${esc(R.criterio_ranking)}. Poucos posts = número ainda instável. Gasto geral (assinatura da IA, domínio, memória, chip): ${brl(R.gasto_geral)}, não é de uma rede só. Visitas ao site: de onde o Google Analytics diz que a pessoa veio.</p>`;
+    const dst = R.destino, destino = tabela(['Destino', 'Número'], [
+      `<tr><td>Telegram (membros do canal)</td><td class="n">${nf(dst.telegram.membros)}</td></tr>`,
+      `<tr><td>Site: visitas por semana</td><td class="n">${nf(dst.site?.visitas_7d)}</td></tr>`,
+      `<tr><td>Site: pessoas por semana</td><td class="n">${nf(dst.site?.pessoas_7d)}</td></tr>`,
+      `<tr><td>Site: cliques para o canal ou loja por semana</td><td class="n">${nf(dst.site?.cliques_canal_7d)}</td></tr>`,
+      `<tr><td>WhatsApp</td><td class="mut">${esc(dst.whatsapp.situacao)}</td></tr>`]);
+    return rank + '<h3 style="margin:14px 0 4px;font-size:14px">Para onde a gente leva as pessoas</h3>' + destino;
+  })();
+  const metasHtml = (() => {
+    if (!M2 || !R || R.erro) return '<p class="mut">Sem arquivo de metas.</p>';
+    const aprov = M2.aprovado === true, hojeD = new Date();
+    return `<p class="${aprov ? 'ok' : 'warn'}"><b>${aprov ? 'Metas aprovadas.' : 'Metas ainda NÃO aprovadas.'}</b> ${aprov ? '' : 'Os campos de meta estão vazios; a coluna "Proposta" é só uma sugestão para o Arthur aprovar.'}</p>`
+      + M2.prazos.map((pz) => { const dias = Math.ceil((new Date(pz.id + 'T23:59:59-03:00') - hojeD) / 864e5), mt = (aprov ? M2.metas?.[pz.id] : null) || {}, pr = M2.proposta?.[pz.id] || {};
+        const linhas = M2.itens.map((it) => { const atual = R.atuais[it.k], meta = mt[it.k], p = pr[it.k], pct = meta ? Math.max(0, Math.min(100, Math.round(100 * (atual || 0) / meta))) : null;
+          return `<tr><td>${esc(it.nome)}</td><td class="n">${nf(atual)}</td><td class="n">${meta != null ? nf(meta) : '<span class="mut">sem meta</span>'}</td><td style="min-width:110px">${pct != null ? `<div style="background:#ffffff14;border-radius:99px;height:10px"><div style="width:${pct}%;background:var(--am);height:10px;border-radius:99px"></div></div><small class="mut">${pct}%</small>` : ''}</td><td class="mut"><b>${p ? nf(p.valor) : ''}</b> <small>${p ? esc(p.porque) : ''}</small></td></tr>`; });
+        return `<h3 style="margin:14px 0 4px;font-size:14px">${esc(pz.nome)} <span class="mut">(${dias > 0 ? 'faltam ' + dias + ' dias' : 'prazo passou'})</span></h3>` + tabela(['Número', 'Hoje', 'Meta', 'Progresso', 'Proposta (não aprovada)'], linhas); }).join('');
+  })();
+  const evol = R && !R.erro ? ['seguidores.tiktok', 'seguidores.youtube', 'seguidores.instagram', 'seguidores.telegram'].map((k) => sec('Evolução: ' + (M2?.itens.find((i) => i.k === k)?.nome || k), barras(R.historico, k))) : [];
+
   const telas = {
+    redes: [sec('Qual rede traz mais resultado', redesHtml), sec('Metas', metasHtml), ...evol],
     geral: [sec('Site — Google Analytics', gaHtml), sec('Site — Clarity (comportamento)', site), sec('Membros do Telegram (por dia)', barras(h, 'telegram')), sec('Ofertas postadas (por dia)', barras(h, 'ofertas')), sec('Pendências', pend), sec('Avisos recentes', avisos)],
     tiktok: [sec('Vídeos no perfil (views reais do TikTok)', tkV), sec('Mais vistos', tkTop), sec('Seguidores por dia', barras(h, 'tiktok_seg')), sec('Posts do TikTok (Schedule &amp; Chill)', tkPosts), sec('Posts por dia', barras(h, 'tiktok_posts')), sec('Blog', blog)],
     ofertas: [sec('Últimas ofertas', ofUlt), sec('Fila por loja', kv(D.ofertas?.por_loja)), sec('Fila por categoria', kv(D.ofertas?.por_cat)), sec('X — alcance dos últimos posts (atualiza 2x/dia)', xAlc), sec('X — posts por dia', barras((D.x?.dias || []), 'posts'))],
