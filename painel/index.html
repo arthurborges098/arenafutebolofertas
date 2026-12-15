@@ -29,6 +29,44 @@ label.lemb{display:block;color:var(--mut);font-size:13px;margin-top:8px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.tabs button{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:99px;padding:7px 14px;cursor:pointer;font-weight:600}
 .tabs button.on{background:var(--am);color:#111;border-color:var(--am)}
 .alerta{background:#ff6b6b18;border:1px solid #ff6b6b55;border-radius:12px;padding:10px 14px;margin-bottom:14px}
+/* ---- visual novo (15/12/2026): cards, anéis, linhas e barras; pouca tabela ---- */
+main{max-width:1240px}
+h2{font-size:13px;letter-spacing:.08em;margin:0 0 12px}
+.sub{color:var(--mut);font-size:12.5px;margin:-6px 0 12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px;margin-bottom:16px}
+.card{background:linear-gradient(160deg,#1b2320,#141a16);border:1px solid var(--line);border-radius:18px;padding:14px 16px;position:relative;overflow:hidden;min-width:0}
+.card .ic{font-size:20px}.card span.l{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+.card b.v{display:block;font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.02em;margin-top:4px}
+.card b.v small{font-size:15px;font-weight:600;color:var(--mut)}
+.chip{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:#ffffff14;color:var(--mut);margin-top:6px}
+.chip.up{background:#3ddc8426;color:var(--ok)}.chip.dn{background:#ff6b6b26;color:var(--bad)}.chip.am{background:#ffd54a26;color:var(--am)}
+.linha{display:block;width:100%;height:46px;margin-top:8px}.linha.g{height:90px}
+.vazio{color:var(--mut);font-size:12px;margin-top:10px;padding:10px;border:1px dashed var(--line);border-radius:10px;text-align:center}
+.faixa{background:#ffd54a14;border:1px solid #ffd54a55;border-radius:14px;padding:11px 14px;margin-bottom:14px;font-size:14px}
+.rank{display:flex;flex-direction:column;gap:12px}
+.rk{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center}
+.rk .md{font-size:26px;text-align:center}
+.rk .nome{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:700}
+.rk .nome em{font-style:normal;font-size:26px;font-weight:800}.rk .nome em small{font-size:12px;color:var(--mut);font-weight:500}
+.trilho{height:14px;background:#ffffff12;border-radius:99px;overflow:hidden;margin:5px 0}.trilho i{display:block;height:100%;border-radius:99px;min-width:3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font-size:12px;background:#ffffff10;border-radius:99px;padding:2px 9px;color:var(--mut)}.chips span b{color:var(--tx)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.neu{opacity:.55}
+.metas{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.meta{background:#ffffff08;border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
+.meta svg{width:96px;height:96px}.meta .nm{font-size:12.5px;color:var(--mut);min-height:32px}
+.meta .hj{font-size:22px;font-weight:800}.meta .al{font-size:12px;color:var(--mut)}.meta .al b{color:var(--am)}
+.hb{display:flex;flex-direction:column;gap:9px}.hb div.r{display:grid;grid-template-columns:minmax(80px,32%) 1fr auto;gap:8px;align-items:center;font-size:13px}
+.hb .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hb .tr{height:12px;background:#ffffff12;border-radius:99px;overflow:hidden}.hb .tr i{display:block;height:100%;border-radius:99px;background:var(--am)}.hb b{font-variant-numeric:tabular-nums}
+.par{display:flex;align-items:flex-end;gap:10px;height:130px;margin-top:6px}.par .m{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}.par .bb{display:flex;align-items:flex-end;gap:3px;height:100%;width:100%;justify-content:center}.par .bb i{width:42%;border-radius:5px 5px 0 0;min-height:2px}.par small{color:var(--mut);font-size:11px}
+.leg{display:flex;gap:14px;font-size:12px;color:var(--mut);margin-top:6px}
+.funil{display:flex;flex-direction:column;gap:6px;align-items:center}.funil div{border-radius:10px;padding:9px 12px;text-align:center;font-weight:700;color:#111;min-width:30%}.funil small{display:block;font-weight:600;opacity:.75;font-size:11.5px}
+.sts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}.st{background:#ffffff08;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:13px;display:flex;gap:9px;align-items:center}.st small{display:block;color:var(--mut);font-size:11.5px}
+.led{width:12px;height:12px;border-radius:50%;flex:none;background:var(--ok);box-shadow:0 0 8px var(--ok)}.led.bad{background:var(--bad);box-shadow:0 0 8px var(--bad)}.led.warn{background:var(--warn);box-shadow:0 0 8px var(--warn)}
+details.det{margin-top:12px}details.det summary{cursor:pointer;color:var(--mut);font-size:13px}
+.tabs{position:sticky;top:67px;z-index:4;background:#0d110ef0;padding:8px 0;margin-bottom:10px;overflow-x:auto;flex-wrap:nowrap}.tabs button{white-space:nowrap}
+.tam{grid-column:1/-1}
+@media(max-width:560px){.card b.v{font-size:28px}main{padding:12px}}
 </style></head><body>
 <div id="login">
   <img src="/img/logo.png" alt=""><h1 style="font-size:20px">Painel da operação</h1>
@@ -68,18 +106,29 @@ async function entrar(senha, lembrar) {
 $('#f').onsubmit = (e) => { e.preventDefault(); entrar($('#s').value, $('#lemb').checked); };
 if (localStorage.getItem('painel_s')) entrar(localStorage.getItem('painel_s'), true);
 
-const barras = (lista, campo, fmt = (v) => v) => { const vs = lista.map((x) => x[campo] ?? 0), mx = Math.max(1, ...vs);
-  return `<div class="bars">${lista.map((x) => `<div style="height:${(100 * (x[campo] ?? 0)) / mx}%" data-t="${x.d.slice(5)}: ${fmt(x[campo] ?? 0)}"></div>`).join('')}</div>
-  <div class="blbl"><span>${lista[0]?.d.slice(5) || ''}</span><span>${lista.at(-1)?.d.slice(5) || ''}</span></div>`; };
+// ===================== VISUAL (15/12/2026): números grandes, cards, anéis, linhas e barras =====================
+const nf = (n) => (n == null ? '—' : Number(n).toLocaleString('pt-BR'));
+const COR = { tiktok: '#25f4ee', youtube: '#ff5a5a', instagram: '#ff7ac6', facebook: '#5b9bff', x: '#c3cac5', telegram: '#3aa8e8', site: '#ffd54a' };
+const sec = (t, h, cls = '', sub = '') => `<section class="${cls}"><h2>${t}</h2>${sub ? `<p class="sub">${sub}</p>` : ''}${h}</section>`;
+const det = (t, h) => `<details class="det"><summary>${t}</summary>${h}</details>`;
 const tabela = (cab, linhas) => `<table><tr>${cab.map((c) => `<th>${c}</th>`).join('')}</tr>${linhas.join('') || `<tr><td colspan="${cab.length}" class="mut">nada ainda</td></tr>`}</table>`;
-const sec = (t, h) => `<section><h2>${t}</h2>${h}</section>`;
-let aba = localStorage.getItem('painel_aba') || 'geral';
+/** linha: pts = [{v}] */
+const linha = (pts, cor = '#ffd54a', grande = false) => { pts = pts.filter((p) => p.v != null);
+  if (pts.length < 2) return '<div class="vazio">o gráfico começa a aparecer com os dias</div>';
+  const W = 300, H = grande ? 90 : 46, mx = Math.max(...pts.map((p) => p.v)), mn = Math.min(...pts.map((p) => p.v)), rg = mx - mn || 1;
+  const xy = pts.map((p, i) => [(i * W) / (pts.length - 1), H - 5 - (H - 12) * ((p.v - mn) / rg)]), d = xy.map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' ');
+  return `<svg class="linha ${grande ? 'g' : ''}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path d="${d} L${W} ${H} L0 ${H}Z" fill="${cor}" opacity=".16"/><path d="${d}" fill="none" stroke="${cor}" stroke-width="2.6" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg>`; };
+const delta = (pts) => { const v = pts.filter((p) => p.v != null); if (v.length < 2) return ''; const a = v.at(-1).v - v[0].v; return a === 0 ? '<span class="chip">estável</span>' : `<span class="chip ${a > 0 ? 'up' : 'dn'}">${a > 0 ? '▲ +' : '▼ '}${nf(a)} no período</span>`; };
+const card = (ic, rot, val, extra = '', cor) => `<div class="card"${cor ? ` style="border-top:3px solid ${cor}"` : ''}><span class="ic">${ic}</span><span class="l">${rot}</span><b class="v">${val}</b>${extra}</div>`;
+const anel = (pct, cor, txt) => { const r = 40, c = 2 * Math.PI * r, p = Math.max(0, Math.min(100, pct || 0)); return `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="${r}" fill="none" stroke="#ffffff14" stroke-width="10"/><circle cx="50" cy="50" r="${r}" fill="none" stroke="${cor}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(c * p) / 100} ${c}" transform="rotate(-90 50 50)"/><text x="50" y="57" text-anchor="middle" font-size="20" font-weight="800" fill="#eef2ee">${txt}</text></svg>`; };
+const hbar = (itens, cor = '#ffd54a', fmt = nf) => { const mx = Math.max(1, ...itens.map((i) => i.v || 0)); return `<div class="hb">${itens.length ? itens.map((i) => `<div class="r"><span class="t" title="${esc(i.n)}">${esc(i.n)}</span><span class="tr"><i style="width:${Math.max(2, (100 * (i.v || 0)) / mx)}%;background:${i.cor || cor}"></i></span><b>${fmt(i.v)}</b></div>`).join('') : '<div class="vazio">nada ainda</div>'}</div>`; };
+const colunas = (lista, campo, cor = '#ffd54a') => { const vs = lista.map((x) => x[campo] ?? 0), mx = Math.max(1, ...vs); return `<div class="bars">${lista.map((x) => `<div style="height:${(100 * (x[campo] ?? 0)) / mx}%;background:${cor}" data-t="${(x.d || '').slice(5)}: ${nf(x[campo] ?? 0)}"></div>`).join('')}</div><div class="blbl"><span>${(lista[0]?.d || '').slice(5)}</span><span>${(lista.at(-1)?.d || '').slice(5)}</span></div>`; };
+let aba = localStorage.getItem('painel_aba2') || 'resumo';
 
 function mostrar(D) {
   window.D = D;
   const idade = (Date.now() - new Date(D.gerado_em)) / 6e4;
   $('#atu').innerHTML = `atualizado ${quando(D.gerado_em)}${idade > 75 ? ' <span class="bad">· PC desligado?</span>' : ''}<br><span class="mut">renova sozinho a cada 30 min</span>`;
-  // alertas automáticos
   const al = [];
   if (idade > 75) al.push('O painel não atualiza há mais de 1 h: o PC pode estar desligado ou sem internet.');
   const lg = D.saude?.logs || {};
@@ -88,96 +137,82 @@ function mostrar(D) {
   for (const t of D.saude?.tarefas || []) if (t.resultado && !/^(0|267009|267011|267008)$/.test(t.resultado)) al.push(`Tarefa "${esc(t.nome)}" terminou com erro (código ${esc(t.resultado)}).`);
   if (D.tiktok?.falhas) al.push(`${D.tiktok.falhas} post(s) do TikTok com falha na Schedule & Chill.`);
   $('#alertas').innerHTML = al.map((a) => `<div class="alerta">⚠️ ${a}</div>`).join('');
+  $('#kpis').innerHTML = '';
 
-  const k = (r, v, s = '') => `<div class="kpi"><span>${r}</span><b>${v ?? '—'}</b><i>${s}</i></div>`;
-  const ms = D.gastos?.meses || [], M = ms.at(-1);
-  const h = D.historico || [], ont = h.at(-2) || {};
-  const dif = (c) => { const a = h.at(-1)?.[c], b = ont[c]; return a != null && b != null && a !== b ? `${a - b > 0 ? '+' : ''}${a - b} desde ontem` : ''; };
-  $('#kpis').innerHTML = [
-    k('Seguidores TikTok', D.tk?.seguidores, dif('tiktok_seg') || `${D.tk?.curtidas ?? 0} curtidas`),
-    k('Views TikTok (7 dias)', D.tk?.views_7d, `${D.tk?.videos ?? 0} vídeos no perfil`),
-    k('Membros Telegram', D.telegram?.membros, dif('telegram')),
-    k('Seguidores X', D.x?.seguidores, '@' + (D.x?.conta || '')),
-    k('Posts TikTok (7 dias)', D.tiktok?.publicados_7d, `${D.tiktok?.agendados ?? 0} agendado(s)`),
-    k('Ofertas hoje', D.ofertas?.hoje, `${D.ofertas?.d7 ?? 0} em 7 dias`),
-    k('Posts no X hoje', D.x?.hoje, ''),
-    k('Gasto X no mês (estim.)', D.x?.gasto ? 'US$ ' + D.x.gasto.usd_mes.toFixed(2) : null, D.x?.gasto ? `projeção US$ ${D.x.gasto.projecao_usd.toFixed(2)}` : ''),
-    k('Comissão no mês', brl(M?.voltou), `todas as lojas · ${brl(M?.pendente)} pendentes`),
-    k('Gasto no mês', brl(M?.total), `desde o começo: ${brl(D.gastos?.total)}`),
-    k('Visitas no site (7 dias)', D.ga4?.sessoes ?? D.clarity?.sessoes, D.ga4 ? `${D.ga4.usuarios} pessoa(s) · ${D.ga4.cliques_canal} clique(s) p/ canal` : ''),
-    k('Posts no blog', D.blog?.publicados, `${D.blog?.rascunhos ?? 0} rascunho(s)`),
-  ].join('');
+  const R = D.redes && !D.redes.erro ? D.redes : null, M2 = D.metas, h = D.historico || [], ms = D.gastos?.meses || [], MES = ms.at(-1) || {}, G = D.ga4;
+  const por = Object.fromEntries((R?.redes || []).map((r) => [r.id, r])), rh = (k) => (R?.historico || []).map((x) => ({ d: x.d, v: x[k] }));
+  const hs = (c) => h.map((x) => ({ d: x.d, v: x[c] }));
+  const segTotal = ['tiktok', 'youtube', 'instagram', 'facebook', 'x'].reduce((s, i) => s + (por[i]?.seguidores || 0), 0);
+  const views7 = (por.tiktok?.views_7d || 0) + (por.youtube?.views_7d || 0), gdias = (G?.dias || []).map((x) => ({ d: x.d, v: x.sessoes }));
+  const saldo = MES.saldo ?? 0;
 
-  const abas = { geral: 'Geral', redes: 'Redes e metas', tiktok: 'TikTok', ofertas: 'Ofertas', dinheiro: 'Dinheiro', sistema: 'Sistema' };
-  $('#tabs').innerHTML = Object.entries(abas).map(([id, t]) => `<button class="${id === aba ? 'on' : ''}" data-a="${id}">${t}</button>`).join('');
-  $('#tabs').onclick = (e) => { const a = e.target.dataset.a; if (!a) return; aba = a; localStorage.setItem('painel_aba', a); mostrar(D); };
+  // ------------------------------------------------ RESUMO
+  const cartoes = `<div class="cards">${[
+    card('👥', 'Seguidores nas redes', nf(segTotal), `<span class="chip">${['tiktok', 'youtube', 'instagram', 'facebook', 'x'].filter((i) => por[i]).map((i) => `${por[i].nome} ${nf(por[i].seguidores)}`).join(' · ')}</span>`, '#ffd54a'),
+    card('👁️', 'Views em 7 dias', nf(views7), `<span class="chip">TikTok ${nf(por.tiktok?.views_7d)} · YouTube ${nf(por.youtube?.views_7d)}</span>`, COR.youtube),
+    card('🌐', 'Visitas no site (7 dias)', nf(G?.sessoes ?? D.clarity?.sessoes), linha(gdias, COR.site), COR.site),
+    card('🖱️', 'Cliques p/ canal ou loja', nf(G?.cliques_canal), `<span class="chip">${nf(G?.usuarios)} pessoa(s) no site</span>`, COR.telegram),
+    card('💬', 'Membros do Telegram', nf(D.telegram?.membros), delta(hs('telegram')) + linha(hs('telegram'), COR.telegram), COR.telegram),
+    card('💰', 'Comissão no mês', brl(MES.voltou), `<span class="chip">${brl(MES.pendente)} pendente</span>`, '#3ddc84'),
+    card('💸', 'Gasto no mês', brl(MES.total), `<span class="chip ${saldo < 0 ? 'dn' : 'up'}">saldo ${brl(saldo)}</span>`, '#ff6b6b'),
+  ].join('')}</div>`;
 
+  const ordem = R ? [...R.ranking, ...R.redes.map((r) => r.id).filter((i) => !R.ranking.includes(i))] : [], mxc = Math.max(1, ...ordem.map((i) => por[i]?.curtidas_por_post || 0));
+  const medalha = ['🥇', '🥈', '🥉', '4️⃣', '5️⃣'];
+  const rank = R ? `<div class="rank">${ordem.map((id) => { const r = por[id], pos = R.ranking.indexOf(id), tem = pos >= 0 && r.curtidas_por_post != null;
+    return `<div class="rk ${tem ? '' : 'neu'}"><div class="md">${tem ? medalha[pos] || pos + 1 : '➖'}</div><div><div class="nome"><span><i class="dot" style="background:${COR[id]}"></i>${esc(r.nome)}</span><em>${tem ? nf(r.curtidas_por_post) : '—'}<small> curtidas/post</small></em></div>
+      <div class="trilho"><i style="width:${tem ? Math.max(3, (100 * r.curtidas_por_post) / mxc) : 0}%;background:${COR[id]}"></i></div>
+      <div class="chips"><span>👥 <b>${nf(r.seguidores)}</b></span><span>👁️ <b>${nf(r.views_7d)}</b> views/7d</span><span>🌐 <b>${nf(r.visitas_site_7d)}</b> visitas ao site</span>${r.gasto ? `<span>💸 <b>${brl(r.gasto)}</b></span>` : ''}${tem && r.base_media && r.base_media < 5 ? `<span>⚠️ só ${r.base_media} post(s)</span>` : ''}${!tem ? '<span>sem dado ainda (falta permissão da Meta)</span>' : ''}</div></div></div>`; }).join('')}</div>` : '<div class="vazio">sem dados das redes ainda</div>';
+
+  const metasHtml = (() => { if (!M2 || !R) return '<div class="vazio">sem arquivo de metas</div>'; const aprov = M2.aprovado === true, hoje = new Date();
+    const faixa = aprov ? '' : '<div class="faixa">🟡 <b>Metas aguardando o OK do Arthur.</b> Os anéis mostram o quanto já temos da <b>proposta</b>; quando aprovar, viram metas de verdade.</div>';
+    return faixa + M2.prazos.map((pz) => { const dias = Math.ceil((new Date(pz.id + 'T23:59:59-03:00') - hoje) / 864e5), mt = (aprov ? M2.metas?.[pz.id] : null) || {}, pr = M2.proposta?.[pz.id] || {};
+      return `<h3 style="margin:16px 0 8px;font-size:15px">🎯 ${esc(pz.nome)} <span class="mut" style="font-weight:500">· ${dias > 0 ? 'faltam ' + dias + ' dias' : 'prazo passou'}</span></h3><div class="metas">${M2.itens.map((it) => {
+        const atual = R.atuais[it.k], meta = mt[it.k], p = pr[it.k], alvo = meta ?? p?.valor ?? p, pct = alvo ? Math.round((100 * (atual || 0)) / alvo) : 0, cor = COR[it.k.split('.')[1]] || COR.site;
+        return `<div class="meta">${anel(pct, cor, pct + '%')}<div class="nm">${esc(it.nome)}</div><div class="hj">${nf(atual)}</div><div class="al">${meta != null ? 'meta' : 'proposta'}: <b>${nf(alvo)}</b></div></div>`; }).join('')}</div>`; }).join(''); })();
+
+  const evo = [['Seguidores TikTok', hs('tiktok_seg'), COR.tiktok, por.tiktok?.seguidores], ['Views TikTok (7 dias)', hs('tiktok_views7'), COR.tiktok, por.tiktok?.views_7d], ['Inscritos YouTube', rh('seguidores.youtube'), COR.youtube, por.youtube?.seguidores],
+    ['Views YouTube (7 dias)', rh('views_7d.youtube'), COR.youtube, por.youtube?.views_7d], ['Seguidores Instagram', rh('seguidores.instagram'), COR.instagram, por.instagram?.seguidores], ['Visitas no site por dia', gdias, COR.site, G?.sessoes]]
+    .map(([t, pts, cor, v]) => `<div class="card"><span class="l">${t}</span><b class="v">${nf(v)}</b>${delta(pts)}${linha(pts, cor)}</div>`).join('');
+
+  const gastoCanal = R ? [...R.redes.filter((r) => r.gasto).map((r) => ({ n: r.nome, v: r.gasto, cor: COR[r.id] })), { n: 'Geral (IA, domínio, memória, chip)', v: R.gasto_geral, cor: '#8f9b92' }].sort((a, b) => b.v - a.v) : [];
+  const mesesH = ms.slice(-6), mxm = Math.max(1, ...mesesH.flatMap((m) => [m.total, m.voltou]));
+  const gastoVolta = `<div class="par">${mesesH.map((m) => `<div class="m"><div class="bb"><i style="height:${(100 * m.total) / mxm}%;background:#ff6b6b" title="gastou ${brl(m.total)}"></i><i style="height:${(100 * m.voltou) / mxm}%;background:#3ddc84" title="voltou ${brl(m.voltou)}"></i></div><small>${m.mes.slice(5)}/${m.mes.slice(2, 4)}</small></div>`).join('')}</div><div class="leg"><span><i class="dot" style="background:#ff6b6b"></i>gastou</span><span><i class="dot" style="background:#3ddc84"></i>voltou em comissão</span></div>`;
+  const dst = R?.destino, topo = Math.max(1, G?.sessoes || 0, dst?.site?.cliques_canal_7d || 0);
+  const funil = R ? `<div class="funil"><div style="background:${COR.site};width:100%">${nf(views7)} views<small>TikTok + YouTube, 7 dias</small></div><div style="background:#ffe48a;width:70%">${nf(G?.sessoes)} visitas no site<small>de onde veio: ${(G?.fontes || []).slice(0, 3).map(([a, b]) => `${esc(a)} ${b}`).join(' · ') || '—'}</small></div><div style="background:#9bd6f5;width:45%">${nf(dst.site?.cliques_canal_7d)} cliques<small>para o canal ou a loja</small></div><div style="background:${COR.telegram};width:35%">${nf(dst.telegram?.membros)} no Telegram<small>WhatsApp: ${esc(dst.whatsapp?.situacao || '—')}</small></div></div>` : '';
+
+  // ------------------------------------------------ outras abas
+  const gaTiles = G ? `<div class="cards">${card('🌐', 'Visitas', nf(G.sessoes), '', COR.site)}${card('🙋', 'Pessoas', nf(G.usuarios), '', COR.site)}${card('📄', 'Páginas vistas', nf(G.paginas_vistas), '', COR.site)}${card('⏱️', 'Tempo por visita', nf(G.duracao) + '<small> s</small>', '', COR.site)}${card('🖱️', 'Cliques p/ canal ou loja', nf(G.cliques_canal), '', COR.telegram)}</div>` : '<div class="vazio">sem dados do Google Analytics</div>';
+  const C = D.clarity, clTiles = C ? `<div class="cards">${card('📜', 'Rolagem média', Math.round(C.rolagem || 0) + '<small> %</small>')}${card('🚫', 'Clique morto', (C.clique_morto ?? '—') + '<small> %</small>')}${card('😡', 'Clique de raiva', (C.raiva ?? '—') + '<small> %</small>')}${card('↩️', 'Voltou rápido', (C.volta_rapida ?? '—') + '<small> %</small>')}</div>` : '';
+  const li = (a) => (a || []).map((x) => ({ n: x.nome || x.url || '', v: x.sessoes }));
+  const tkL = D.tk?.lista || [], tkCards = `<div class="cards">${card('👥', 'Seguidores', nf(D.tk?.seguidores), delta(hs('tiktok_seg')), COR.tiktok)}${card('👁️', 'Views em 7 dias', nf(D.tk?.views_7d), '', COR.tiktok)}${card('❤️', 'Curtidas no total', nf(D.tk?.curtidas), '', COR.tiktok)}${card('🎬', 'Vídeos no perfil', nf(D.tk?.videos), `<span class="chip">${nf(D.tiktok?.agendados)} agendado(s)</span>`, COR.tiktok)}</div>`;
+  const viewsVid = [...tkL].slice(0, 20).reverse().map((v) => ({ d: (v.em || '').slice(0, 10), v: v.views }));
   const st = (s) => `<span class="pill ${/publish/.test(s) ? 'ok' : /fail|error/.test(s) ? 'bad' : 'warn'}">${esc({ published: 'publicado', scheduled: 'agendado', failed: 'falhou' }[s] || s)}</span>`;
-  const tkPosts = tabela(['Post', 'Status', 'Quando', 'Views'], (D.tiktok?.posts || []).slice(0, 25).map((p) =>
-    `<tr><td>${p.url ? `<a href="${esc(p.url)}" target="_blank">${esc(p.texto)}</a>` : esc(p.texto)}${p.erro ? `<br><small class="bad">${esc(p.erro).slice(0, 90)}</small>` : ''}</td><td>${st(p.status)}</td><td class="n">${quando(p.quando)}</td><td class="n">${p.views ?? '<span class="mut">—</span>'}</td></tr>`));
-  const top = tabela(['Recordes', 'Views'], (D.controle?.top || []).map((t) => `<tr><td>${t.url ? `<a href="${esc(t.url)}" target="_blank">${esc(t.assunto)}</a>` : esc(t.assunto)}</td><td class="n">${t.views}</td></tr>`));
+  const tkPosts = tabela(['Post', 'Status', 'Quando', 'Views'], (D.tiktok?.posts || []).slice(0, 25).map((p) => `<tr><td>${p.url ? `<a href="${esc(p.url)}" target="_blank">${esc(p.texto)}</a>` : esc(p.texto)}${p.erro ? `<br><small class="bad">${esc(p.erro).slice(0, 90)}</small>` : ''}</td><td>${st(p.status)}</td><td class="n">${quando(p.quando)}</td><td class="n">${p.views ?? '<span class="mut">—</span>'}</td></tr>`));
+  const kvb = (o, cor) => hbar(Object.entries(o || {}).sort((a, b) => b[1] - a[1]).map(([a, b]) => ({ n: a === 'undefined' ? 'sem categoria' : a, v: b })), cor);
   const ofUlt = tabela(['Última oferta', 'Loja', 'Preço', 'Quando'], (D.ofertas?.ultimas || []).map((o) => `<tr><td><a href="${esc(o.link)}" target="_blank">${esc(o.titulo)}</a></td><td>${esc(o.loja)}</td><td class="n">R$ ${esc(o.preco)}</td><td class="n">${quando(o.quando)}</td></tr>`));
-  const kv = (o) => tabela(['', 'Qtd'], Object.entries(o || {}).sort((a, b) => b[1] - a[1]).map(([a, b]) => `<tr><td>${esc(a === 'undefined' ? 'sem categoria' : a)}</td><td class="n">${b}</td></tr>`));
-  const avisos = tabela(['Aviso', 'Quando'], (D.avisos || []).map((a) => `<tr><td><span class="pill">${esc(a.tipo)}</span> ${esc(a.texto)}</td><td class="n">${quando(a.quando)}</td></tr>`));
-  const pend = tabela(['O que falta você fazer'], (D.pendencias || []).map((p) => `<tr><td>${esc(p.item)}${p.onde ? ` · <a href="${esc(p.onde)}" target="_blank">abrir</a>` : ''}</td></tr>`));
-  const tarefas = tabela(['Automação', 'Última vez', 'Próxima', 'Resultado'], (D.saude?.tarefas || []).map((t) =>
-    `<tr><td>${esc(t.nome.replace('Arena Futebol - ', ''))}</td><td class="n">${esc(t.ultima)}</td><td class="n">${esc(t.proxima)}</td><td class="n ${/^(0|267009|267011)$/.test(t.resultado) ? 'ok' : 'bad'}">${t.resultado === '0' ? 'ok' : t.resultado === '267009' ? 'rodando' : esc(t.resultado)}</td></tr>`));
-  const logs = tabela(['Robô', 'Última atividade'], Object.entries(D.saude?.logs || {}).map(([a, b]) => `<tr><td>${esc(a.replace('_', ' '))}</td><td class="n">${quando(b)}</td></tr>`));
-  const gastos = tabela(['Gasto', 'Data', 'Valor'], (D.gastos?.itens || []).map((g) => `<tr><td>${esc(g.item)} <span class="mut">${esc(g.status)}</span></td><td class="n">${esc(g.data)}</td><td class="n">${brl(g.valor)}</td></tr>`));
-  const porMes = tabela(['Mês', 'Gastou', 'Voltou', 'Saldo'], ms.slice(-12).reverse().map((m) => `<tr><td>${m.mes.slice(5)}/${m.mes.slice(0, 4)}</td><td>${brl(m.total)}<br><small class="mut">fixo ${brl(m.fixo)}<br>avulso ${brl(m.avulso)}</small></td><td>${brl(m.voltou)}</td><td class="${m.saldo < 0 ? 'bad' : 'ok'}">${brl(m.saldo)}</td></tr>`));
-  const porLoja = tabela(['Loja', 'Confirmada', 'Pendente', 'Como entra'], (M?.lojas || []).map((l) => `<tr><td>${esc(l.nome)}</td>${l.confirmado === null ? '<td class="mut" colspan="2">não informado</td>' : `<td>${brl(l.confirmado)}</td><td>${brl(l.pendente)}</td>`}<td class="mut">${l.auto ? 'sozinha' : 'à mão'}</td></tr>`))
-    + '<p class="mut" style="font-size:12px">Painéis: <a href="https://associados.amazon.com.br" target="_blank">Amazon</a> · <a href="https://www.mercadolivre.com.br/afiliados" target="_blank">Mercado Livre</a></p>';
-  const X = D.gastos?.x, xCred = X ? `<p>Usado: US$ ${X.usado.toFixed(2)} de US$ ${X.credito.toFixed(2)} de crédito (estimativa) · resta US$ ${X.resta.toFixed(2)}.</p><p class="mut" style="font-size:12px">A compra do crédito já está nos gastos; o uso só vira gasto novo se passar dele. Saldo real: <a href="https://console.x.com" target="_blank">console.x.com</a></p>` : '—';
-  const blog = tabela(['Blog', 'Quando'], (D.blog?.ultimos || []).map((p) => `<tr><td><a href="/blog/${esc(p.slug)}/" target="_blank">${esc(p.titulo)}</a></td><td class="n">${quando(p.data)}</td></tr>`));
-
   const xAlc = tabela(['Post no X', 'Views', 'Cliques', 'Curtidas'], (D.x?.alcance || []).map((t) => `<tr><td><a href="${esc(t.url)}" target="_blank">${esc(t.texto)}</a> <span class="mut">${quando(t.em)}</span></td><td class="n">${t.views ?? '—'}</td><td class="n">${t.cliques ?? '—'}</td><td class="n">${t.curtidas}</td></tr>`));
-  const C = D.clarity, li = (a) => (a || []).map((x) => `${esc(x.nome || x.url || '')} (${x.sessoes})`).join(' · ') || '—';
-  const site = C ? `<p>${C.sessoes} visitas · ${C.usuarios} pessoas · ${(+C.paginas_por_sessao || 0).toFixed(1)} páginas por visita · rolagem média ${Math.round(C.rolagem || 0)}% · ${C.tempo_ativo || 0}s ativos no total</p>
-<p>Clique "morto" (clicou e nada aconteceu): ${C.clique_morto ?? '—'}% das visitas · clique de raiva: ${C.raiva ?? '—'}% · voltou rápido: ${C.volta_rapida ?? '—'}%</p>
-<p class="mut">Aparelho: ${li(C.aparelho)}<br>Navegador: ${li(C.navegador)}<br>País: ${li(C.pais)}<br>Páginas: ${li(C.paginas)}</p>
-<p class="mut" style="font-size:12px">Clarity, últimos 3 dias, atualiza a cada 4 h · <a href="https://clarity.microsoft.com" target="_blank">abrir gravações</a></p>` : '<p class="mut">Sem dados do Clarity ainda.</p>';
-  const tkV = tabela(['Vídeo', 'Views', 'Curtidas', 'Coment.', 'Compart.'], (D.tk?.lista || []).map((v) => `<tr><td><a href="${esc(v.url)}" target="_blank">${esc(v.titulo || '(sem título)')}</a> <span class="mut">${quando(v.em)}</span></td><td class="n">${v.views ?? '—'}</td><td class="n">${v.curtidas ?? 0}</td><td class="n">${v.coment ?? 0}</td><td class="n">${v.compart ?? 0}</td></tr>`));
-  const tkTop = tabela(['Mais vistos', 'Views'], [...(D.tk?.lista || [])].sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 8).map((v) => `<tr><td><a href="${esc(v.url)}" target="_blank">${esc(v.titulo)}</a></td><td class="n">${v.views}</td></tr>`));
-  const G = D.ga4, gaHtml = G ? `<p>${G.sessoes} visitas · ${G.usuarios} pessoas · ${G.paginas_vistas} páginas vistas · ${G.duracao}s por visita · <b>${G.cliques_canal} clique(s) saindo para o canal/loja</b></p>`
-    + tabela(['De onde veio', 'Visitas'], (G.fontes || []).map(([a, b]) => `<tr><td>${esc(a)}</td><td class="n">${b}</td></tr>`))
-    + tabela(['Página', 'Views'], (G.paginas || []).map(([a, b]) => `<tr><td><a href="${esc(a)}" target="_blank">${esc(a)}</a></td><td class="n">${b}</td></tr>`))
-    + barras(G.dias || [], 'sessoes') + '<p class="mut" style="font-size:12px">Google Analytics, últimos 7 dias.</p>' : '<p class="mut">Sem dados do GA4.</p>';
-  // ---- Redes e metas (redes.js + controle/metas.json)
-  const R = D.redes, M2 = D.metas, nf = (n) => (n == null ? '—' : Number(n).toLocaleString('pt-BR'));
-  const redesHtml = (() => {
-    if (!R || R.erro) return '<p class="mut">Sem dados das redes ainda (' + esc(R?.erro || 'espere a próxima atualização') + ').</p>';
-    const por = Object.fromEntries(R.redes.map((r) => [r.id, r])), ordem = [...R.ranking, ...R.redes.map((r) => r.id).filter((i) => !R.ranking.includes(i))];
-    const lin = ordem.map((id, i) => { const r = por[id], pos = R.ranking.includes(id) ? `${R.ranking.indexOf(id) + 1}º` : '—';
-      return `<tr><td><b>${pos}</b> ${esc(r.nome)}${r.faltando ? `<br><small class="mut">${r.faltando.map(esc).join('<br>')}</small>` : ''}</td><td class="n">${nf(r.curtidas_por_post)}${r.base_media ? `<br><small class="mut">de ${r.base_media} post(s)</small>` : ''}</td><td class="n">${nf(r.seguidores)}</td><td class="n">${nf(r.views_7d)}</td><td class="n">${nf(r.visitas_site_7d)}</td><td class="n">${r.gasto ? brl(r.gasto) : 'R$ 0,00'}</td></tr>`; });
-    const rank = tabela(['Rede (ranking)', 'Curtidas por post', 'Seguidores', 'Views (7 dias)', 'Visitas ao site (7 dias)', 'Gasto'], lin)
-      + `<p class="mut" style="font-size:12px">Ranking: ${esc(R.criterio_ranking)}. Poucos posts = número ainda instável. Gasto geral (assinatura da IA, domínio, memória, chip): ${brl(R.gasto_geral)}, não é de uma rede só. Visitas ao site: de onde o Google Analytics diz que a pessoa veio.</p>`;
-    const dst = R.destino, destino = tabela(['Destino', 'Número'], [
-      `<tr><td>Telegram (membros do canal)</td><td class="n">${nf(dst.telegram.membros)}</td></tr>`,
-      `<tr><td>Site: visitas por semana</td><td class="n">${nf(dst.site?.visitas_7d)}</td></tr>`,
-      `<tr><td>Site: pessoas por semana</td><td class="n">${nf(dst.site?.pessoas_7d)}</td></tr>`,
-      `<tr><td>Site: cliques para o canal ou loja por semana</td><td class="n">${nf(dst.site?.cliques_canal_7d)}</td></tr>`,
-      `<tr><td>WhatsApp</td><td class="mut">${esc(dst.whatsapp.situacao)}</td></tr>`]);
-    return rank + '<h3 style="margin:14px 0 4px;font-size:14px">Para onde a gente leva as pessoas</h3>' + destino;
-  })();
-  const metasHtml = (() => {
-    if (!M2 || !R || R.erro) return '<p class="mut">Sem arquivo de metas.</p>';
-    const aprov = M2.aprovado === true, hojeD = new Date();
-    return `<p class="${aprov ? 'ok' : 'warn'}"><b>${aprov ? 'Metas aprovadas.' : 'Metas ainda NÃO aprovadas.'}</b> ${aprov ? '' : 'Os campos de meta estão vazios; a coluna "Proposta" é só uma sugestão para o Arthur aprovar.'}</p>`
-      + M2.prazos.map((pz) => { const dias = Math.ceil((new Date(pz.id + 'T23:59:59-03:00') - hojeD) / 864e5), mt = (aprov ? M2.metas?.[pz.id] : null) || {}, pr = M2.proposta?.[pz.id] || {};
-        const linhas = M2.itens.map((it) => { const atual = R.atuais[it.k], meta = mt[it.k], p = pr[it.k], pct = meta ? Math.max(0, Math.min(100, Math.round(100 * (atual || 0) / meta))) : null;
-          return `<tr><td>${esc(it.nome)}</td><td class="n">${nf(atual)}</td><td class="n">${meta != null ? nf(meta) : '<span class="mut">sem meta</span>'}</td><td style="min-width:110px">${pct != null ? `<div style="background:#ffffff14;border-radius:99px;height:10px"><div style="width:${pct}%;background:var(--am);height:10px;border-radius:99px"></div></div><small class="mut">${pct}%</small>` : ''}</td><td class="mut"><b>${p ? nf(p.valor) : ''}</b> <small>${p ? esc(p.porque) : ''}</small></td></tr>`; });
-        return `<h3 style="margin:14px 0 4px;font-size:14px">${esc(pz.nome)} <span class="mut">(${dias > 0 ? 'faltam ' + dias + ' dias' : 'prazo passou'})</span></h3>` + tabela(['Número', 'Hoje', 'Meta', 'Progresso', 'Proposta (não aprovada)'], linhas); }).join('');
-  })();
-  const evol = R && !R.erro ? ['seguidores.tiktok', 'seguidores.youtube', 'seguidores.instagram', 'seguidores.telegram'].map((k) => sec('Evolução: ' + (M2?.itens.find((i) => i.k === k)?.nome || k), barras(R.historico, k))) : [];
+  const ofCards = `<div class="cards">${card('🛒', 'Ofertas hoje', nf(D.ofertas?.hoje), `<span class="chip">${nf(D.ofertas?.d7)} em 7 dias</span>`, COR.site)}${card('📝', 'Posts no blog', nf(D.blog?.publicados), `<span class="chip">${nf(D.blog?.rascunhos)} rascunho(s)</span>`)}${card('𝕏', 'Posts no X hoje', nf(D.x?.hoje), '', COR.x)}${card('🧾', 'Gasto X no mês', D.x?.gasto ? 'US$ ' + D.x.gasto.usd_mes.toFixed(2) : '—', D.x?.gasto ? `<span class="chip">projeção US$ ${D.x.gasto.projecao_usd.toFixed(2)}</span>` : '', COR.x)}</div>`;
+  const lojasC = hbar((MES.lojas || []).filter((l) => l.confirmado != null).map((l) => ({ n: l.nome, v: (l.confirmado || 0) + (l.pendente || 0) })), '#3ddc84', brl);
+  const dinCards = `<div class="cards">${card('💰', 'Voltou no mês', brl(MES.voltou), `<span class="chip">${brl(MES.pendente)} pendente</span>`, '#3ddc84')}${card('💸', 'Gastou no mês', brl(MES.total), `<span class="chip">fixo ${brl(MES.fixo)} · avulso ${brl(MES.avulso)}</span>`, '#ff6b6b')}${card(saldo < 0 ? '📉' : '📈', 'Saldo do mês', `<span class="${saldo < 0 ? 'bad' : 'ok'}">${brl(saldo)}</span>`, '', saldo < 0 ? '#ff6b6b' : '#3ddc84')}${card('🧮', 'Gasto desde o começo', brl(D.gastos?.total), '', '#8f9b92')}</div>`;
+  const X = D.gastos?.x, xCred = X ? `<div class="hb"><div class="r"><span class="t">Crédito do X usado</span><span class="tr"><i style="width:${Math.min(100, (100 * X.usado) / X.credito)}%;background:${COR.x}"></i></span><b>US$ ${X.usado.toFixed(2)} / ${X.credito.toFixed(2)}</b></div></div>` : '';
+  const gastosTab = tabela(['Gasto', 'Data', 'Valor'], (D.gastos?.itens || []).map((g) => `<tr><td>${esc(g.item)} <span class="mut">${esc(g.status)}</span></td><td class="n">${esc(g.data)}</td><td class="n">${brl(g.valor)}</td></tr>`));
+  const tarefas = (D.saude?.tarefas || []).map((t) => { const ok = /^(0|267009|267011)$/.test(t.resultado); return `<div class="st"><i class="led ${ok ? '' : 'bad'}"></i><div>${esc(t.nome.replace('Arena Futebol - ', ''))}<small>última: ${esc(t.ultima)} · próxima: ${esc(t.proxima)}</small></div></div>`; }).join('');
+  const robos = Object.entries(D.saude?.logs || {}).map(([a, b]) => { const m = (Date.now() - new Date(b)) / 6e4; return `<div class="st"><i class="led ${m > 360 ? 'warn' : ''}"></i><div>${esc(a.replace('_', ' '))}<small>${quando(b)}</small></div></div>`; }).join('');
+  const pend = (D.pendencias || []).map((p) => `<div class="st"><i class="led warn"></i><div>${esc(p.item)}${p.onde ? `<small><a href="${esc(p.onde)}" target="_blank">abrir</a></small>` : ''}</div></div>`).join('') || '<div class="vazio">nada pendente 🎉</div>';
+  const avisos = (D.avisos || []).slice(0, 12).map((a) => `<div class="st"><i class="led ${/erro|falha/i.test(a.tipo + a.texto) ? 'bad' : 'warn'}"></i><div>${esc(a.texto)}<small>${esc(a.tipo)} · ${quando(a.quando)}</small></div></div>`).join('') || '<div class="vazio">sem avisos</div>';
 
+  const abas = { resumo: 'Resumo', site: 'Site', tiktok: 'TikTok', ofertas: 'Ofertas', dinheiro: 'Dinheiro', sistema: 'Sistema' };
+  $('#tabs').innerHTML = Object.entries(abas).map(([id, t]) => `<button class="${id === aba ? 'on' : ''}" data-a="${id}">${t}</button>`).join('');
+  $('#tabs').onclick = (e) => { const a = e.target.dataset.a; if (!a) return; aba = a; localStorage.setItem('painel_aba2', a); mostrar(D); };
   const telas = {
-    redes: [sec('Qual rede traz mais resultado', redesHtml), sec('Metas', metasHtml), ...evol],
-    geral: [sec('Site — Google Analytics', gaHtml), sec('Site — Clarity (comportamento)', site), sec('Membros do Telegram (por dia)', barras(h, 'telegram')), sec('Ofertas postadas (por dia)', barras(h, 'ofertas')), sec('Pendências', pend), sec('Avisos recentes', avisos)],
-    tiktok: [sec('Vídeos no perfil (views reais do TikTok)', tkV), sec('Mais vistos', tkTop), sec('Seguidores por dia', barras(h, 'tiktok_seg')), sec('Posts do TikTok (Schedule &amp; Chill)', tkPosts), sec('Posts por dia', barras(h, 'tiktok_posts')), sec('Blog', blog)],
-    ofertas: [sec('Últimas ofertas', ofUlt), sec('Fila por loja', kv(D.ofertas?.por_loja)), sec('Fila por categoria', kv(D.ofertas?.por_cat)), sec('X — alcance dos últimos posts (atualiza 2x/dia)', xAlc), sec('X — posts por dia', barras((D.x?.dias || []), 'posts'))],
-    dinheiro: [sec('Mês a mês', porMes), sec('Comissão do mês por loja', porLoja), sec('Crédito do X', xCred), sec('Gastos', gastos)],
-    sistema: [sec('Automações (Tarefas do Windows)', tarefas), sec('Robôs', logs)],
+    resumo: [`<div class="tam">${cartoes}</div>`, sec('🏆 Qual rede traz mais resultado', rank, '', 'Curtidas por post nos últimos 14 dias. Poucos posts = número ainda instável.'), sec('🎯 Metas', metasHtml), sec('🧭 Do vídeo ao canal', funil, '', 'O caminho: quem vê, quem entra no site, quem clica e quem vira membro.'), `<div class="tam"><div class="cards">${evo}</div></div>`, sec('💸 Gasto por canal', hbar(gastoCanal, '#ff6b6b', brl)), sec('📊 Gastou × voltou, mês a mês', gastoVolta)],
+    site: [`<div class="tam">${gaTiles}${clTiles}</div>`, sec('Visitas por dia', linha(gdias, COR.site, true)), sec('De onde vêm as visitas', hbar((G?.fontes || []).map(([a, b]) => ({ n: a, v: b })), COR.site)), sec('Páginas mais vistas', hbar((G?.paginas || []).map(([a, b]) => ({ n: a, v: b })), '#ffe48a')), sec('Aparelho', hbar(li(C?.aparelho), '#9bd6f5')), sec('País', hbar(li(C?.pais), '#9bd6f5')), C ? `<p class="mut tam" style="font-size:12px">Clarity, últimos 3 dias · <a href="https://clarity.microsoft.com" target="_blank">abrir gravações</a></p>` : ''],
+    tiktok: [`<div class="tam">${tkCards}</div>`, sec('Views por vídeo (mais novos à direita)', colunas(viewsVid, 'v', COR.tiktok)), sec('Seguidores por dia', linha(hs('tiktok_seg'), COR.tiktok, true)), sec('Mais vistos', hbar([...tkL].sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 8).map((v) => ({ n: v.titulo || '(sem título)', v: v.views })), COR.tiktok)), sec('Posts por dia', colunas(h, 'tiktok_posts', COR.tiktok)), `<div class="tam">${det('Lista de posts (Schedule & Chill)', tkPosts)}</div>`],
+    ofertas: [`<div class="tam">${ofCards}</div>`, sec('Ofertas por dia', colunas(h, 'ofertas', COR.site)), sec('Fila por loja', kvb(D.ofertas?.por_loja, COR.site)), sec('Fila por categoria', kvb(D.ofertas?.por_cat, '#ffe48a')), sec('X: posts por dia', colunas(D.x?.dias || [], 'posts', COR.x)), `<div class="tam">${det('Últimas ofertas', ofUlt)}${det('X: alcance dos últimos posts', xAlc)}</div>`],
+    dinheiro: [`<div class="tam">${dinCards}</div>`, sec('Gastou × voltou', gastoVolta), sec('Comissão do mês por loja', lojasC), sec('Crédito do X', xCred || '<div class="vazio">sem dado</div>'), `<div class="tam">${det('Todos os gastos', gastosTab)}</div>`],
+    sistema: [sec('Automações', `<div class="sts">${tarefas}</div>`, 'tam'), sec('Robôs (última atividade)', `<div class="sts">${robos}</div>`, 'tam'), sec('O que falta o Arthur fazer', `<div class="sts">${pend}</div>`, 'tam'), sec('Avisos recentes', `<div class="sts">${avisos}</div>`, 'tam')],
   };
-  $('#conteudo').innerHTML = `<div class="grid">${(telas[aba] || telas.geral).join('')}</div>`;
+  $('#conteudo').innerHTML = `<div class="grid">${(telas[aba] || telas.resumo).join('')}</div>`;
 }
 </script></body></html>
