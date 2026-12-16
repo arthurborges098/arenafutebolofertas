@@ -275,3 +275,6 @@ nav.ab{display:grid;grid-template-columns:1fr 1fr;background:#0b3d1f;max-width:n
 .ia{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.ia .pt{fill:var(--pt,#ffd54a);stroke:none}.ia .ch{fill:currentColor}.tp .ia{stroke-width:2.2}.rd .vd .ia{stroke-width:1.4}.jb.ant svg{transform:scaleX(-1)}
 .av img.d3{object-fit:contain;flex:none;margin:0;border-radius:0;background:none;box-shadow:none}.av .rd .d3{width:31px;height:31px;margin:-4px 0 -2px}.av .rd :not(.on)>.d3{opacity:.82}.mn li a:has(.d3){display:flex;align-items:center;gap:11px}.mn .d3{width:28px;height:28px}
 .av .hub h1:has(.d3){display:flex;align-items:center;gap:14px}.av .hub h1 .d3{width:58px;height:58px}.av .fil .d3{width:27px;height:27px}
+/* data do post: cada parte numa peça só; no celular o autor ocupa a linha de cima */
+.post .meta .au,.post .meta .dt{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+@media(max-width:560px){.post .meta .au{flex-basis:100%}.post .meta .sep{display:none}.post .meta{row-gap:4px;column-gap:14px}}
