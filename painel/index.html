@@ -101,7 +101,10 @@ const quando = (s) => { if (!s) return '—'; const d = new Date(s); if (isNaN(d
   return m < 60 ? `há ${m | 0} min` : m < 1440 ? `há ${(m / 60) | 0} h` : d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ' ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); };
 
 async function abrir(senha) {
-  const r = await fetch('dados.json?t=' + Date.now(), { cache: 'no-store' }); const p = await r.json();
+  // Fonte dos dados (21/12/2026): fonte.txt traz o endereço do Worker da Cloudflare; vazio = dados.json do próprio site (modo antigo).
+  const fonte = (await fetch('fonte.txt?t=' + Date.now(), { cache: 'no-store' }).then((x) => (x.ok ? x.text() : ''), () => '')).trim();
+  let p; if (fonte) { try { const x = await fetch(fonte.replace(/\/$/, '') + '/dados', { cache: 'no-store' }); if (x.ok) p = await x.json(); } catch {} }
+  if (!p) p = await (await fetch('dados.json?t=' + Date.now(), { cache: 'no-store' })).json();
   const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(senha), 'PBKDF2', false, ['deriveKey']);
   const k = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(p.salt), iterations: 200000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
   const txt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(p.iv) }, k, b64(p.dados));
@@ -149,6 +152,10 @@ function mostrar(D) {
   window.D = D;
   const idade = (Date.now() - new Date(D.gerado_em)) / 6e4;
   $('#atu').innerHTML = `atualizado ${quando(D.gerado_em)}${idade > 75 ? ' <span class="bad">· PC desligado?</span>' : ''}<br><span class="mut">renova sozinho a cada 30 min</span>`;
+  { const N = { telegram: 'Telegram', tk: 'TikTok (números)', tiktok: 'TikTok (agenda)', ga4: 'Visitas do site (GA4)', clarity: 'Clarity', x: 'X', x_alcance: 'X (alcance)', controle: 'Planilha de posts', ofertas: 'Ofertas', canal_hoje: 'Ofertas do dia', ganhos: 'Comissões (Shopee)', gastos: 'Dinheiro e gastos', blog: 'Blog', saude: 'Robôs', avisos: 'Avisos', redes: 'Vídeos e seguidores por rede', pendencias: 'Pendências', metas: 'Metas' }, B = D.blocos_em || {};
+    const hh = (iso) => { const d = new Date(iso), m = (Date.now() - d) / 6e4; return `${d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}${m > 300 ? ` <span class="bad">(${(m / 60) | 0} h atrás)</span>` : ''}`; };
+    const L = Object.entries(N).filter(([k]) => B[k]).map(([k, n]) => `<li>${n}: ${hh(B[k])}${D[k]?.erro ? ' <span class="bad">· erro: ' + esc(D[k].erro) + '</span>' : ''}</li>`).join('');
+    if (L) $('#atu').innerHTML += `<details class="mut" style="margin-top:6px"><summary>hora da última coleta de cada bloco</summary><ul style="margin:6px 0 0 16px;padding:0">${L}</ul></details>`; }
   const al = [];
   if (idade > 75) al.push('O painel não atualiza há mais de 1 h: o PC pode estar desligado ou sem internet.');
   const lg = D.saude?.logs || {};
