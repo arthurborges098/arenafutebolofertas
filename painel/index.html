@@ -245,7 +245,8 @@ function mostrar(D) {
 
   const CH = D.canal_hoje && !D.canal_hoje.erro ? D.canal_hoje.itens : null; window.__of = CH || [];
   const canalHoje = !CH ? '<div class="vazio">não consegui ler as ofertas de hoje</div>' : !CH.length ? '<div class="vazio">nenhuma oferta foi para o Telegram hoje ainda</div>' : `<div class="ofl">${CH.map((o, i) => `${i === 0 || CH[i - 1].dia !== o.dia ? `<h3 style="margin:8px 0 0;font-size:14px">${o.dia === D.canal_hoje.dia ? 'Hoje' : 'Ontem'}</h3>` : ''}<div class="ofi"><div class="ofh">${o.img ? `<img src="${esc(o.img)}" alt="" loading="lazy">` : '<div class="ofx">sem foto</div>'}<div class="oft"><b>${esc(o.titulo)}</b><span class="mut">${esc(o.loja)} · R$ ${esc(o.preco)} · ${quando(o.quando)}</span></div></div><div class="ofb"><button data-cp="t" data-i="${i}">Copiar texto</button><button data-cp="i" data-i="${i}"${o.img ? '' : ' disabled'}>Copiar imagem</button><button data-cp="s" data-i="${i}" class="pri">Enviar…</button></div><details><summary>ver texto</summary><pre>${esc(o.texto)}</pre></details></div>`).join('')}</div>`;
-  const abas = { resumo: 'Resumo', site: 'Site', tiktok: 'TikTok', ofertas: 'Ofertas', canal: '📲 Telegram hoje', dinheiro: 'Dinheiro', sistema: 'Sistema' };
+  const abas = { resumo: 'Resumo', site: 'Site', tiktok: 'TikTok', ofertas: 'Ofertas', /* aba escondida em 21/12/2026 (dono): canal: '📲 Telegram hoje', */ dinheiro: 'Dinheiro', sistema: 'Sistema' };
+  if (!abas[aba]) aba = 'resumo'; // quem tinha a aba escondida salva volta para o Resumo
   $('#tabs').innerHTML = Object.entries(abas).map(([id, t]) => `<button class="${id === aba ? 'on' : ''}" data-a="${id}">${{ tiktok: icone('tiktok', 16) + ' ' }[id] || ''}${t}</button>`).join('');
   $('#tabs').onclick = (e) => { const a = e.target.dataset.a; if (!a) return; aba = a; localStorage.setItem('painel_aba2', a); mostrar(D); };
   const telas = {
