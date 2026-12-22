@@ -170,13 +170,13 @@ function mostrar(D) {
   const por = Object.fromEntries((R?.redes || []).map((r) => [r.id, r])), rh = (k) => (R?.historico || []).map((x) => ({ d: x.d, v: x[k] }));
   const hs = (c) => h.map((x) => ({ d: x.d, v: x[c] }));
   const segTotal = ['tiktok', 'youtube', 'instagram', 'facebook', 'x'].reduce((s, i) => s + (por[i]?.seguidores || 0), 0);
-  const views7 = (por.tiktok?.views_7d || 0) + (por.youtube?.views_7d || 0) + (por.facebook?.views_7d || 0), gdias = (G?.dias || []).map((x) => ({ d: x.d, v: x.sessoes }));
+  const views7 = ['tiktok', 'youtube', 'instagram', 'facebook'].reduce((s, i) => s + (por[i]?.views_7d || 0), 0), gdias = (G?.dias || []).map((x) => ({ d: x.d, v: x.sessoes }));
   const saldo = MES.saldo ?? 0;
 
   // ------------------------------------------------ RESUMO
   const cartoes = `<div class="cards">${[
     card('👥', 'Seguidores nas redes (soma)', nf(segTotal), `<div class="ics">${['tiktok', 'youtube', 'instagram', 'facebook', 'x'].filter((i) => por[i]).map((i) => `<span>${icone(i, 18)}${nf(por[i].seguidores)}</span>`).join('')}</div>`, '#ffd54a'),
-    card('👁️', 'Views em 7 dias', nf(views7), `<div class="ics">${['tiktok', 'youtube', 'facebook'].map((i) => `<span>${icone(i, 18)}${nf(por[i]?.views_7d)}</span>`).join('')}</div>`, COR.youtube),
+    card('👁️', 'Views em 7 dias', nf(views7), `<div class="ics">${['tiktok', 'youtube', 'instagram', 'facebook'].map((i) => `<span>${icone(i, 18)}${nf(por[i]?.views_7d)}</span>`).join('')}</div>`, COR.youtube),
     card('🌐', 'Visitas no site (7 dias)', nf(G?.sessoes ?? D.clarity?.sessoes), linha(gdias, COR.site), COR.site),
     card('🖱️', 'Cliques p/ canal ou loja', nf(G?.cliques_canal), `<span class="chip">${nf(G?.usuarios)} pessoa(s) no site</span>`, COR.telegram),
     card(icone('telegram', 24), 'Membros do Telegram', nf(D.telegram?.membros), delta(hs('telegram')) + linha(hs('telegram'), COR.telegram), COR.telegram),
@@ -206,7 +206,7 @@ function mostrar(D) {
   const mesesH = ms.slice(-6), mxm = Math.max(1, ...mesesH.flatMap((m) => [m.total, m.voltou]));
   const gastoVolta = `<div class="par">${mesesH.map((m) => `<div class="m"><div class="bb"><i style="height:${(100 * m.total) / mxm}%;background:#ff6b6b" title="gastou ${brl(m.total)}"></i><i style="height:${(100 * m.voltou) / mxm}%;background:#3ddc84" title="voltou ${brl(m.voltou)}"></i></div><small>${m.mes.slice(5)}/${m.mes.slice(2, 4)}</small></div>`).join('')}</div><div class="leg"><span><i class="dot" style="background:#ff6b6b"></i>gastou</span><span><i class="dot" style="background:#3ddc84"></i>voltou em comissão</span></div>`;
   const dst = R?.destino, topo = Math.max(1, G?.sessoes || 0, dst?.site?.cliques_canal_7d || 0);
-  const funil = R ? `<div class="funil"><div style="background:${COR.site};width:100%">${nf(views7)} views<small>TikTok + YouTube + Facebook, 7 dias</small></div><div style="background:#ffe48a;width:70%">${nf(G?.sessoes)} visitas no site<small>de onde veio: ${(G?.fontes || []).slice(0, 3).map(([a, b]) => `${esc(a)} ${b}`).join(' · ') || '—'}</small></div><div style="background:#9bd6f5;width:45%">${nf(dst.site?.cliques_canal_7d)} cliques<small>para o canal ou a loja</small></div><div style="background:${COR.telegram};width:35%">${icone('telegram', 18)} ${nf(dst.telegram?.membros)} no Telegram<small>${icone('whatsapp', 14)} WhatsApp: ${esc(dst.whatsapp?.situacao || '—')}</small></div></div>` : '';
+  const funil = R ? `<div class="funil"><div style="background:${COR.site};width:100%">${nf(views7)} views<small>TikTok, YouTube, Instagram e Facebook, 7 dias</small></div><div style="background:#ffe48a;width:70%">${nf(G?.sessoes)} visitas no site<small>de onde veio: ${(G?.fontes || []).slice(0, 3).map(([a, b]) => `${esc(a)} ${b}`).join(' · ') || '—'}</small></div><div style="background:#9bd6f5;width:45%">${nf(dst.site?.cliques_canal_7d)} cliques<small>para o canal ou a loja</small></div><div style="background:${COR.telegram};width:35%">${icone('telegram', 18)} ${nf(dst.telegram?.membros)} no Telegram<small>${icone('whatsapp', 14)} WhatsApp: ${esc(dst.whatsapp?.situacao || '—')}</small></div></div>` : '';
 
   // ------------------------------------------------ outras abas
   const gaTiles = G ? `<div class="cards">${card('🌐', 'Visitas', nf(G.sessoes), '', COR.site)}${card('🙋', 'Pessoas', nf(G.usuarios), '', COR.site)}${card('📄', 'Páginas vistas', nf(G.paginas_vistas), '', COR.site)}${card('⏱️', 'Tempo por visita', nf(G.duracao) + '<small> s</small>', '', COR.site)}${card('🖱️', 'Cliques p/ canal ou loja', nf(G.cliques_canal), '', COR.telegram)}</div>` : '<div class="vazio">sem dados do Google Analytics</div>';
@@ -269,13 +269,17 @@ function mostrar(D) {
 
   const rede = (id) => { const r = por[id], L = r?.lista || [], aviso = falhou(r);
     const curt = cv('❤️', 'Curtidas nos posts lidos', r?.curtidas ?? null, '', COR[id]), coment = cv('💬', 'Comentários nos posts lidos', r?.coment ?? null, '', COR[id]);
-    const ret = cv('⏳', 'Retenção', null, '', COR[id]);
-    if (id === 'youtube') return [aviso, `<div class="tam"><div class="cards">${seg(id, 'Inscritos')}${cv('👁️', 'Views dos vídeos dos últimos 7 dias', r?.views_7d ?? null, '', COR[id])}${cv('📈', 'Views nos vídeos lidos', r?.views_total ?? null, '', COR[id])}${curt}${coment}${ret}${cqCards(id)}</div></div>`,
-      sec('Views por vídeo (mais novos à direita)', barras(L, 'views', COR[id])), graf(id, 'Inscritos por dia'), lista('Últimos vídeos', posts(L, [['views', 'Views'], ['curtidas', 'Curtidas'], ['coment', 'Coment.']])), NOTA_CQ];
-    if (id === 'instagram') return [aviso, `<div class="tam"><div class="cards">${seg(id, 'Seguidores')}${curt}${coment}${cv('👁️', 'Views', null, '', COR[id])}${ret}${cqCards(id)}</div></div>`,
-      sec('Curtidas por post (mais novos à direita)', barras(L, 'curtidas', COR[id])), graf(id, 'Seguidores por dia'), lista('Últimos posts', posts(L, [['curtidas', 'Curtidas'], ['coment', 'Coment.']])), NOTA_CQ];
-    return [aviso, `<div class="tam"><div class="cards">${seg(id, 'Seguidores')}${cv('👁️', 'Views dos Reels dos últimos 7 dias', r?.views_7d ?? null, '', COR[id])}${cv('📈', 'Views nos Reels lidos', r?.views_total ?? null, '', COR[id])}${curt}${coment}${ret}${cqCards(id)}</div></div>`,
-      sec('Views por Reel (mais novos à direita)', barras(L, 'views', COR[id])), graf(id, 'Seguidores por dia'), lista('Últimos Reels', posts(L, [['views', 'Views'], ['curtidas', 'Curtidas'], ['coment', 'Coment.']])), NOTA_CQ]; };
+    const T = r?.retencao, lidoEm = T?.lido_em ? `lido em ${new Date(T.lido_em).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}` : '';
+    const seg_ = (v) => (v == null ? SD : v.toLocaleString('pt-BR') + '<small> s</small>'), pc = (v) => (v == null ? SD : Math.round(v) + '<small> %</small>');
+    const rc = (rot, html, extra = lidoEm) => card('⏳', rot, html, chip(extra), COR[id]);
+    const ret = rc('Tempo médio assistido (vídeo típico)', seg_(T?.tempo_medio_s ?? null), T ? `${lidoEm} · ${T.videos} vídeos, 14 dias` : '');
+    const tab = (cols) => posts(L.map((p) => ({ ...p, pct: p.assistido == null ? null : Math.round(p.assistido * 100) })), cols);
+    if (id === 'youtube') return [aviso, `<div class="tam"><div class="cards">${seg(id, 'Inscritos')}${cv('👁️', 'Views dos vídeos dos últimos 7 dias', r?.views_7d ?? null, '', COR[id])}${cv('📈', 'Views nos vídeos lidos', r?.views_total ?? null, '', COR[id])}${curt}${coment}${ret}${rc('Quanto do vídeo assistem', pc(T?.pct_assistido == null ? null : 100 * T.pct_assistido))}${rc('Viram de verdade (não deslizaram)', pc(T?.pct_viu == null ? null : 100 * T.pct_viu))}${cqCards(id)}</div></div>`,
+      sec('Views por vídeo (mais novos à direita)', barras(L, 'views', COR[id])), graf(id, 'Inscritos por dia'), lista('Últimos vídeos', tab([['views', 'Views'], ['tempo_s', 'Tempo (s)'], ['pct', '% visto'], ['curtidas', 'Curtidas'], ['coment', 'Coment.']])), NOTA_CQ];
+    if (id === 'instagram') return [aviso, `<div class="tam"><div class="cards">${seg(id, 'Seguidores')}${cv('👁️', 'Views dos Reels dos últimos 7 dias', r?.views_7d ?? null, chip(lidoEm), COR[id])}${cv('📈', 'Views dos Reels dos últimos 14 dias', r?.views_total ?? null, chip(lidoEm), COR[id])}${curt}${coment}${ret}${cqCards(id)}</div></div>`,
+      sec('Views por Reel (mais novos à direita)', barras(L, 'views', COR[id])), sec('Curtidas por post (mais novos à direita)', barras(L, 'curtidas', COR[id])), graf(id, 'Seguidores por dia'), lista('Últimos posts', tab([['views', 'Views'], ['tempo_s', 'Tempo (s)'], ['curtidas', 'Curtidas'], ['coment', 'Coment.']])), NOTA_CQ];
+    return [aviso, `<div class="tam"><div class="cards">${seg(id, 'Seguidores')}${cv('👁️', 'Views dos Reels dos últimos 7 dias', r?.views_7d ?? null, '', COR[id])}${cv('📈', 'Views nos Reels lidos', r?.views_total ?? null, '', COR[id])}${curt}${coment}${ret}${rc('Ainda vendo aos 3 segundos', pc(T?.s3 ?? null))}${rc('Ainda vendo aos 10 segundos', pc(T?.s10 ?? null))}${rc('Ainda vendo aos 30 segundos', pc(T?.s30 ?? null))}${cqCards(id)}</div></div>`,
+      sec('Views por Reel (mais novos à direita)', barras(L, 'views', COR[id])), graf(id, 'Seguidores por dia'), lista('Últimos Reels', tab([['views', 'Views'], ['tempo_s', 'Tempo (s)'], ['s3', 'Aos 3 s %'], ['s10', 'Aos 10 s %'], ['curtidas', 'Curtidas'], ['coment', 'Coment.']])), NOTA_CQ]; };
 
   const telaX = () => { const x = D.x && !D.x.erro ? D.x : null, L = (x?.alcance || []).map((t) => ({ titulo: t.texto, url: t.url, em: t.em, views: t.views, curtidas: t.curtidas, cliques: t.cliques }));
     const lido = (t) => chip(t ? 'lido em ' + new Date(t).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) : '');
