@@ -41,7 +41,89 @@
       if (d < 0 ? f.scrollLeft < 2 : f.scrollLeft > fim() - 2) return; e.preventDefault(); f.scrollLeft += d;
     }, { passive: false });
   });
+  // tema claro/escuro: a escolha fica só no aparelho (quem aplica ao abrir é o script do <head>, em blog/layout.cjs)
+  var raiz = document.documentElement, claro = function () { return raiz.getAttribute('data-tema') === 'claro'; };
+  var tweets = function () { if (claro()) document.querySelectorAll('blockquote.twitter-tweet').forEach(function (q) { q.setAttribute('data-theme', 'light'); }); };
+  tweets();
+  if ($('tema')) $('tema').onclick = function () {
+    var c = !claro(); if (c) raiz.setAttribute('data-tema', 'claro'); else raiz.removeAttribute('data-tema');
+    try { localStorage.setItem('arena_tema', c ? 'claro' : 'escuro'); } catch (e) {}
+  };
+  addEventListener('storage', function (e) { if (e.key === 'arena_tema') { if (e.newValue === 'claro') raiz.setAttribute('data-tema', 'claro'); else raiz.removeAttribute('data-tema'); } });
   document.querySelectorAll('time[data-q]').forEach(function (t) { var n = (Date.now() - Date.parse(t.dateTime)) / 6e4, h = Math.floor(n / 60); if (n < 0) return; t.textContent = n < 60 ? 'Há ' + Math.max(1, Math.round(n)) + ' min' : h < 24 ? 'Há ' + h + (h > 1 ? ' horas' : ' hora') : t.textContent; });
   // jogo que já começou e ainda não tem resultado: diz só o que sabemos
   document.querySelectorAll('[data-h]').forEach(function (s) { if (Date.now() > Date.parse(s.dataset.h)) s.textContent = 'Começou às ' + s.textContent.split(', ').pop(); });
+})();
+
+// Canal de ofertas (dono, 22/12/2026): botão do WhatsApp, apito, faixa de rolagem e pop-up de saída. HTML em blog/layout.cjs.
+// REGRA DO DONO: um aviso por visita. O que vier primeiro (apito, faixa ou saída) cancela os outros. Quem já tocou num link do canal não recebe nenhum.
+// "Visita" = a aba aberta (sessionStorage): o tempo do apito soma entre as páginas.
+(function () {
+  var zap = document.querySelector('.zapf'); if (!zap) return;
+  var TEMPO_APITO = 25000, ROLAGEM = 0.35; // apito depois de 25 s de navegação; faixa depois de rolar 35% da página
+  var faixa = document.querySelector('.pf'), saida = document.querySelector('.ps'), bola = zap.querySelector('b'), balao = zap.querySelector('span');
+  var mem = {}, le = function (k) { try { return sessionStorage.getItem(k); } catch (e) { return mem[k] || null; } }, grava = function (k, v) { mem[k] = v; try { sessionStorage.setItem(k, v); } catch (e) {} };
+  var chegou = Date.now(), inicio = +le('arena_ini') || chegou; grava('arena_ini', String(inicio));
+  var estreito = function () { return matchMedia('(max-width:700px)').matches; }, cookies = function () { return !!document.getElementById('aviso-cookies'); };
+  var aberto = function () { return !!document.querySelector('dialog[open], .tp details[open]'); };
+  var usa = function (tipo) { if (le('arena_aviso')) return false; grava('arena_aviso', tipo); return true; };
+
+  // ---- apito: bolinha "1" + som feito na hora (sem arquivo). O navegador só libera som depois de um clique, toque ou tecla.
+  var ctx = null, EV = ['click', 'touchend', 'keydown'];
+  var falta = function () { return !le('arena_som') && !le('arena_zap') && (!le('arena_aviso') || le('arena_aviso') === 'apito'); };
+  var apita = function () {
+    if (!ctx || ctx.state !== 'running' || le('arena_aviso') !== 'apito' || !falta()) return;
+    grava('arena_som', '1'); solta();
+    [[880, 0], [1318, 0.13]].forEach(function (n) {
+      var o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + n[1];
+      o.type = 'sine'; o.frequency.value = n[0];
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.18, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+      o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.24);
+    });
+  };
+  var libera = function (e) {
+    if (!falta()) return solta();
+    if (e.target.closest && e.target.closest('a[href]')) return; // vai sair da página: o som fica para o próximo toque
+    var A = window.AudioContext || window.webkitAudioContext; if (!A) return solta();
+    if (!ctx) ctx = new A();
+    if (ctx.state === 'running') apita(); else ctx.resume().then(apita, function () {});
+  };
+  var solta = function () { EV.forEach(function (n) { removeEventListener(n, libera, true); }); };
+  if (falta()) EV.forEach(function (n) { addEventListener(n, libera, true); });
+  if (le('arena_aviso') === 'apito' && !le('arena_zap')) bola.hidden = false;
+  var toca = function () {
+    if (le('arena_aviso') || le('arena_zap')) return;
+    if (document.hidden || aberto() || (cookies() && estreito())) return void setTimeout(toca, 4000);
+    usa('apito'); bola.hidden = false; balao.hidden = false; setTimeout(function () { balao.hidden = true; }, 8000); apita();
+  };
+  if (!le('arena_aviso')) setTimeout(toca, Math.max(5000, TEMPO_APITO - (chegou - inicio)));
+
+  // ---- faixa de rolagem (não entra onde já existe a barra fixa de canais, como em /ofertas)
+  var fecha = function () { faixa.hidden = true; document.body.classList.remove('com-pf'); };
+  if (faixa && !document.querySelector('.zb')) {
+    var rola = function () {
+      if (le('arena_aviso') || le('arena_zap')) return removeEventListener('scroll', rola);
+      var tudo = document.documentElement.scrollHeight - innerHeight;
+      if (Date.now() - chegou < 4000 || scrollY < 300 || scrollY < tudo * ROLAGEM || cookies() || aberto()) return;
+      removeEventListener('scroll', rola); usa('faixa'); faixa.hidden = false; document.body.classList.add('com-pf');
+    };
+    addEventListener('scroll', rola, { passive: true });
+    faixa.querySelector('button').onclick = fecha;
+  }
+
+  // ---- pop-up de saída: só com mouse (computador), quando o ponteiro sai pelo alto da página
+  if (saida && saida.showModal && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    document.addEventListener('mouseout', function (e) {
+      if (e.relatedTarget || e.clientY > 0 || Date.now() - chegou < 5000 || le('arena_zap') || aberto() || !usa('saida')) return;
+      saida.showModal();
+    });
+    saida.addEventListener('click', function (e) { if (e.target === saida || e.target.closest('button')) saida.close(); });
+  }
+
+  // ---- tocou em qualquer link do canal: some a bolinha e não avisa mais nesta visita
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="whatsapp.com/channel"], .ps a, .pf a'); if (!a) return;
+    grava('arena_zap', '1'); bola.hidden = true; balao.hidden = true; if (faixa) fecha(); if (saida && saida.open) saida.close();
+    if (a.href.indexOf('whatsapp.com') > 0) { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'clique_canal_whatsapp', pagina: location.pathname, posicao: a.getAttribute('data-pos') || '' }); }
+  });
 })();

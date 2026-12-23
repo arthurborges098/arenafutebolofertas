@@ -282,3 +282,86 @@ nav.ab{display:grid;grid-template-columns:1fr 1fr;background:#0b3d1f;max-width:n
 /* WhatsApp (18/12/2026): botão com a cor e o ícone do WhatsApp, não os do Telegram */
 .botao.zap{background:linear-gradient(180deg,#3be37c,#25D366);box-shadow:0 10px 30px #25d36655,inset 0 1px 0 #ffffff55}
 .botao.zap::before{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.8 1.1c-.1.2-.2.3 0 .6.9 1.5 2 2.2 3.2 2.8.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.6z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.8 1.1c-.1.2-.2.3 0 .6.9 1.5 2 2.2 3.2 2.8.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.6z'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* ========== CANAL DE OFERTAS: botão do WhatsApp, faixa e pop-up de saída (dono, 22/12/2026). Cliques em arena.js ========== */
+.tp{grid-template-columns:96px 1fr 96px}.tp>details{justify-self:start}.tp .dir{display:flex;justify-content:flex-end}.tp .dir .ib{width:48px;border:0;background:none;padding:0}
+#tema .i-lua,html[data-tema=claro] #tema .i-sol{display:none}html[data-tema=claro] #tema .i-lua{display:block}
+@media(min-width:821px){.tp{grid-template-columns:52px auto 1fr auto}}
+.zapf{position:fixed;right:14px;bottom:14px;z-index:28;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 8px 22px #0007}
+.zapf svg{width:34px;height:34px}.zapf:hover{filter:brightness(1.08)}
+.zapf b{position:absolute;top:-3px;right:-3px;min-width:22px;height:22px;border-radius:50%;background:#e5202b;color:#fff;font:800 13px/22px Montserrat,MontReserva,sans-serif;text-align:center;border:0}
+.zapf span{position:absolute;right:68px;top:50%;transform:translateY(-50%);width:max-content;max-width:min(240px,calc(100vw - 100px));background:#fff;color:#14201a;border-radius:12px 12px 2px 12px;padding:9px 12px;font:600 14px/1.3 Montserrat,MontReserva,sans-serif;box-shadow:0 6px 18px #0006}
+.zapf [hidden],.pf[hidden]{display:none}
+body:has(.tp details[open]) .zapf{display:none}.ps h2:focus{outline:0}
+body:has(.rd) .zapf{bottom:calc(80px + env(safe-area-inset-bottom))}body.vtp .zapf{bottom:calc(88px + env(safe-area-inset-bottom))}
+.pf{position:fixed;left:10px;right:10px;bottom:10px;z-index:29;max-width:540px;margin:0 auto;display:flex;align-items:center;gap:10px;background:#0f5a2c;color:#fff;border:1px solid #ffffff2e;border-radius:14px;padding:10px 6px 10px 14px;box-shadow:0 10px 28px #0008;font-family:Montserrat,MontReserva,sans-serif;animation:chega .3s}
+body:has(.rd) .pf{bottom:calc(76px + env(safe-area-inset-bottom))}
+.pf p{flex:1;margin:0;font:500 13px/1.35 Montserrat,MontReserva,sans-serif}.pf p strong{display:block;font-size:14px}
+.pf .pz{flex:none;background:#25D366;color:#06210f;text-decoration:none;border-radius:999px;padding:11px 14px;font:800 14px/1 Montserrat,MontReserva,sans-serif}
+.pf .px-f,.ps .px-f{border:0;background:none;color:inherit;font:400 24px/1 sans-serif;cursor:pointer;width:34px;height:40px;opacity:.8}
+.ps{margin:auto;width:min(420px,calc(100vw - 32px));border:1px solid #ffffff2e;border-radius:18px;background:#0b2415;color:#fff;padding:28px 24px 22px;text-align:center;font-family:Montserrat,MontReserva,sans-serif}.ps::backdrop{background:#000a}
+.ps h2,.av:not(.post) .ps h2,body.post .ps h2{display:block;margin:0 0 8px;font:800 22px/1.25 Montserrat,MontReserva,sans-serif;text-transform:none;letter-spacing:-.3px;color:inherit}.ps p{font:500 15px/1.5 Montserrat,MontReserva,sans-serif;margin:0 0 16px}
+.ps a{display:block;margin-top:10px;padding:14px;border-radius:11px;text-decoration:none;font:800 16px/1.2 Montserrat,MontReserva,sans-serif}.ps .pz{background:#25D366;color:#06210f}.ps .pt-g{background:#187fb5;color:#fff}
+.ps .px-f{position:absolute;top:6px;right:8px}
+:where(.zapf,.pf,.ps) :focus-visible,.zapf:focus-visible{outline:3px solid #ffd54a;outline-offset:2px}
+@media(max-width:700px){body:has(#aviso-cookies) .zapf,body.com-pf .zapf{display:none}}
+
+/* ========== TEMA CLARO (dono, 22/12/2026): branco puxado para o cinza. O escuro é tudo o que está acima; aqui só o que muda. ========== */
+/* A barra verde do topo, a aba do time e os botões amarelos continuam iguais nos dois: são a marca. */
+html[data-tema=claro]{color-scheme:light;--fundo:#eef1ef;--txt:#17221c;--suave:#4a5a51;--borda:#0000001a;--cartao:#fbfcfb;--cinza:#56655c;--destaque:#0b6b30}
+html[data-tema=claro] body,html[data-tema=claro] body.av{background:var(--fundo);color:var(--txt)}
+:where(html[data-tema=claro]) a{color:var(--destaque)}
+:where(html[data-tema=claro]) :is(h1 em,h2 em,h1 b){color:var(--destaque)}
+html[data-tema=claro] :is(.trilha b,.resposta>b,.post h2 .ic,.resposta>b .ic,.classif .lider td:first-child,.guia>.ic){color:var(--destaque)}
+html[data-tema=claro] .ia{--pt:#e0a800}
+html[data-tema=claro] :is(footer,.rodape){color:var(--cinza)}
+html[data-tema=claro] :is(footer,.rodape) a{color:#1d4f31}
+html[data-tema=claro] :is(.caixa,.card,.faq details,.lista .item,.vizinhos a,.pilares a,.capa,.busca input,.post figure.social blockquote,.post p.leia-tb){background:var(--cartao);color:var(--txt);border-color:var(--borda)}
+html[data-tema=claro] .card{color:var(--txt)}
+html[data-tema=claro] :is(.trilha a,.post .meta a,.post .tab td a){color:var(--txt)}
+html[data-tema=claro] .tags a{background:#0000000f;color:var(--txt)}
+html[data-tema=claro] .post :is(article p a:not(.botao):not(.pill),p.leia-tb a){color:var(--destaque)}
+html[data-tema=claro] .post p.leia-tb{border-left-color:#e0a800}
+html[data-tema=claro] .post .tab th{color:var(--destaque)}
+html[data-tema=claro] .post .tab :is(th,td){border-bottom-color:var(--borda)}
+html[data-tema=claro] .post p.cta-linha{background:#2AABEE22}
+html[data-tema=claro] .pill{background:#ffd54a55;border-color:#c99a00;color:#4d3b00}
+html[data-tema=claro] .classif .cai td:first-child{color:#b3261e}
+html[data-tema=claro] .leia{border-top-color:var(--borda)}
+html[data-tema=claro] .botao.tt{color:#fff}
+/* menu, jogos, lista de notícias, barra de baixo e "Meu time" */
+html[data-tema=claro] header.topo .mn{background:var(--cartao);box-shadow:0 24px 40px #0003}
+html[data-tema=claro] .mn p{color:var(--destaque)}
+html[data-tema=claro] .mn li a{color:var(--txt);border-bottom-color:var(--borda)}html[data-tema=claro] .mn li a:hover{color:var(--destaque)}
+html[data-tema=claro] .jg{background:#e2e7e4}
+html[data-tema=claro] .j{background:#fff;color:var(--txt);box-shadow:0 1px 3px #0000001f}html[data-tema=claro] a.j:hover{background:#f2f7f3}
+html[data-tema=claro] .j .perde{color:var(--cinza)}
+html[data-tema=claro] .vivo{color:#c62a1c!important}
+html[data-tema=claro] .f{color:var(--txt);border-bottom-color:var(--borda)}html[data-tema=claro] .f:hover b{color:var(--destaque)}
+html[data-tema=claro] :is(.f small,.l em){color:var(--cinza)}
+html[data-tema=claro] .l{color:var(--txt);border-bottom-color:var(--borda)}
+html[data-tema=claro] .av .mais a{border-bottom-color:var(--borda)}
+html[data-tema=claro] .rd{background:#fbfcfb;border-top-color:var(--borda)}
+html[data-tema=claro] .rd :is(a,button){color:#47574e}html[data-tema=claro] .rd .on{color:var(--destaque)}html[data-tema=claro] .rd .vd{color:var(--txt)}
+html[data-tema=claro] .esq{background:var(--cartao);color:var(--txt)}html[data-tema=claro] .esq a{color:var(--txt);border-bottom-color:var(--borda)}
+html[data-tema=claro] .tim{color:#fff}
+html[data-tema=claro] .av .fx .jb{box-shadow:0 0 0 5px var(--fundo)}
+html[data-tema=claro] :is(.tp,.rd,.esq,.jg,.feed,.tim,.ab) :is(a,button,summary):focus-visible{outline-color:#111}
+html[data-tema=claro] :is(.jg,.feed,.rd,.esq) :is(a,button):focus-visible{outline-color:var(--destaque)}
+/* agenda de jogos (/jogos/): o cartão do próximo jogo segue verde, o resto clareia */
+html[data-tema=claro] .agd h1{color:var(--txt)}
+html[data-tema=claro] :is(.agd .at,.dt span,.ho small,.agd .vz){color:var(--cinza)}
+html[data-tema=claro] .cp{background:#fff;box-shadow:0 1px 3px #0000001f}html[data-tema=claro] .cp>h3{background:#e2ebe5;color:var(--txt)}
+html[data-tema=claro] .cp .pt+.pt{border-top-color:var(--borda)}
+html[data-tema=claro] .cp :is(.tm,.ho){color:var(--txt)}html[data-tema=claro] .cp .ho.ad{color:var(--cinza)}html[data-tema=claro] .cp a.tm:hover{color:var(--destaque)}
+html[data-tema=claro] .px :is(.tm){color:#fff}html[data-tema=claro] .px .ho{color:#ffd54a}html[data-tema=claro] .px a.tm:hover{color:#ffd54a}
+html[data-tema=claro] :is(.ag-fil button,.fil button,.ag-mais,.mais1){background:#fff;color:var(--txt);border-color:#00000026}
+html[data-tema=claro] :is(.ag-fil,.fil) button[aria-pressed=true]{background:#ffd54a;border-color:#c99a00;color:#111}
+/* /ofertas e página de uma oferta */
+html[data-tema=claro] .vt .v-card{background:#fff;color:var(--txt);box-shadow:0 1px 4px #00000021}html[data-tema=claro] .vt .v-card:hover{background:#f4f8f5}
+html[data-tema=claro] :is(.pr strong,.vt .pq h2){color:var(--txt)}
+html[data-tema=claro] :is(.pr s,.vt .v-loja,.vt .av1,.vt .pq dd){color:var(--cinza)}
+html[data-tema=claro] .vt .cn{color:#fff}
+html[data-tema=claro] .vt .cb,html[data-tema=claro] .zb .cb{color:#fff}
+html[data-tema=claro] .zb{background:#fbfcfb;border-top-color:var(--borda)}
+html[data-tema=claro] .ab1{color:#fff}html[data-tema=claro] .ab1 h1 em{color:#ffd54a}
