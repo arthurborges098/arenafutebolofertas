@@ -101,10 +101,10 @@ const quando = (s) => { if (!s) return '—'; const d = new Date(s); if (isNaN(d
   return m < 60 ? `há ${m | 0} min` : m < 1440 ? `há ${(m / 60) | 0} h` : d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ' ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); };
 
 async function abrir(senha) {
-  // Fonte dos dados (21/12/2026): fonte.txt traz o endereço do Worker da Cloudflare; vazio = dados.json do próprio site (modo antigo).
+  // Fonte dos dados: fonte.txt traz o endereço do Worker da Cloudflare. Só ele (23/12/2026: o dados.json saiu do site).
   const fonte = (await fetch('fonte.txt?t=' + Date.now(), { cache: 'no-store' }).then((x) => (x.ok ? x.text() : ''), () => '')).trim();
   let p; if (fonte) { try { const x = await fetch(fonte.replace(/\/$/, '') + '/dados', { cache: 'no-store' }); if (x.ok) p = await x.json(); } catch {} }
-  if (!p) p = await (await fetch('dados.json?t=' + Date.now(), { cache: 'no-store' })).json();
+  if (!p) throw Object.assign(new Error('sem dados'), { semDados: true });
   const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(senha), 'PBKDF2', false, ['deriveKey']);
   const k = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(p.salt), iterations: 200000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
   const txt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(p.iv) }, k, b64(p.dados));
@@ -113,7 +113,7 @@ async function abrir(senha) {
 async function entrar(senha, lembrar) {
   try { const D = await abrir(senha); if (lembrar) localStorage.setItem('painel_s', senha); $('#login').hidden = true; $('#app').hidden = false; mostrar(D);
     setInterval(async () => { try { mostrar(await abrir(senha)); } catch {} }, 5 * 60e3);
-  } catch { $('#err').textContent = 'Senha errada.'; localStorage.removeItem('painel_s'); }
+  } catch (e) { if (e.semDados || e instanceof TypeError) { $('#err').textContent = 'Sem os dados agora. Tente de novo em alguns minutos.'; return; } $('#err').textContent = 'Senha errada.'; localStorage.removeItem('painel_s'); }
 }
 $('#f').onsubmit = (e) => { e.preventDefault(); entrar($('#s').value, $('#lemb').checked); };
 if (localStorage.getItem('painel_s')) entrar(localStorage.getItem('painel_s'), true);
