@@ -45,11 +45,14 @@
   var raiz = document.documentElement, claro = function () { return raiz.getAttribute('data-tema') === 'claro'; };
   var tweets = function () { if (claro()) document.querySelectorAll('blockquote.twitter-tweet').forEach(function (q) { q.setAttribute('data-theme', 'light'); }); };
   tweets();
+  var chave = function () { if ($('tema')) $('tema').setAttribute('aria-checked', claro() ? 'true' : 'false'); };
+  chave();
   if ($('tema')) $('tema').onclick = function () {
     var c = !claro(); if (c) raiz.setAttribute('data-tema', 'claro'); else raiz.removeAttribute('data-tema');
     try { localStorage.setItem('arena_tema', c ? 'claro' : 'escuro'); } catch (e) {}
+    chave();
   };
-  addEventListener('storage', function (e) { if (e.key === 'arena_tema') { if (e.newValue === 'claro') raiz.setAttribute('data-tema', 'claro'); else raiz.removeAttribute('data-tema'); } });
+  addEventListener('storage', function (e) { if (e.key === 'arena_tema') { if (e.newValue === 'claro') raiz.setAttribute('data-tema', 'claro'); else raiz.removeAttribute('data-tema'); chave(); } });
   document.querySelectorAll('time[data-q]').forEach(function (t) { var n = (Date.now() - Date.parse(t.dateTime)) / 6e4, h = Math.floor(n / 60); if (n < 0) return; t.textContent = n < 60 ? 'Há ' + Math.max(1, Math.round(n)) + ' min' : h < 24 ? 'Há ' + h + (h > 1 ? ' horas' : ' hora') : t.textContent; });
   // jogo que já começou e ainda não tem resultado: diz só o que sabemos
   document.querySelectorAll('[data-h]').forEach(function (s) { if (Date.now() > Date.parse(s.dataset.h)) s.textContent = 'Começou às ' + s.textContent.split(', ').pop(); });
