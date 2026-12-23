@@ -380,3 +380,19 @@ html[data-tema=claro] .vt .cn{color:#fff}
 html[data-tema=claro] .vt .cb,html[data-tema=claro] .zb .cb{color:#fff}
 html[data-tema=claro] .zb{background:#fbfcfb;border-top-color:var(--borda)}
 html[data-tema=claro] .ab1{color:#fff}html[data-tema=claro] .ab1 h1 em{color:#ffd54a}
+
+/* ========== FAVORITAR, MAIS LIDAS, CHEGADAS E SAÍDAS, ONDE ASSISTIR (dono, 23/12/2026) ========== */
+.fav{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 16px;border:1px solid #ffffff40;border-radius:999px;font:700 14px/1.2 Montserrat,MontReserva,sans-serif;color:#fff;text-decoration:none}
+.fav svg{width:18px;height:18px;color:#ffd54a;flex:none}.fav:hover{border-color:#ffd54a}
+footer .fav,.rodape .fav{margin-bottom:16px;color:#fff;background:none}
+.post .fav-linha{margin:8px 0 14px}
+.post article p a.fav:not(.botao):not(.pill){color:#fff;text-decoration:none}html[data-tema=claro] .post article p a.fav:not(.botao):not(.pill){color:var(--txt)}
+.lidas{margin:28px 0;text-align:left}.lidas h2{display:flex;align-items:center;gap:8px;font-size:20px;margin:0 0 6px}.lidas ol,.post .lidas ol{list-style:none;margin:0;padding:0;counter-reset:l}
+.lidas li{counter-increment:l;display:flex;gap:12px;align-items:baseline;padding:11px 0;border-bottom:1px solid #ffffff1c}.lidas li::before{content:counter(l);font:900 22px Montserrat,MontReserva,sans-serif;color:#ffd54a;min-width:20px}.lidas li a{color:inherit;text-decoration:none;font-weight:700}
+.l .tv{grid-column:1/-1;flex-basis:100%;text-align:center;font-style:normal;font-size:12.5px;color:#a5b8ac}
+.clube-mv{margin:28px 0;scroll-margin-top:70px}.clube-mv h2{display:flex;align-items:center;gap:10px}.clube-mv h3{font-size:15px;margin:14px 0 6px}
+ul.mv,.post ul.mv{list-style:none;margin:0;padding:0}ul.mv li{padding:10px 0;border-bottom:1px solid #ffffff1c}.mv small{color:#a5b8ac}
+.st{display:inline-block;font:700 11px/1.6 Montserrat,MontReserva,sans-serif;padding:1px 9px;border-radius:999px;vertical-align:.1em;white-space:nowrap}.st.ok{background:#1f8f4e;color:#fff}.st.ng{background:#ffd54a;color:#1b1f24}
+html[data-tema=claro] .fav{color:var(--txt);border-color:#00000030}html[data-tema=claro] .fav svg{color:#c99a00}html[data-tema=claro] footer .fav,html[data-tema=claro] .rodape .fav{color:var(--txt)}
+html[data-tema=claro] .lidas li::before{color:var(--destaque)}html[data-tema=claro] :is(.lidas li,ul.mv li){border-bottom-color:var(--borda)}
+html[data-tema=claro] :is(.mv small,.l .tv,.agd .cp .tv){color:var(--cinza)}
