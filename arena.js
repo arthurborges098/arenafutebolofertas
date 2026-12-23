@@ -59,11 +59,12 @@
 })();
 
 // Canal de ofertas (dono, 22/12/2026): botão do WhatsApp, apito, faixa de rolagem e pop-up de saída. HTML em blog/layout.cjs.
-// REGRA DO DONO: um aviso por visita. O que vier primeiro (apito, faixa ou saída) cancela os outros. Quem já tocou num link do canal não recebe nenhum.
+// REGRAS DO DONO: o aviso de "mensagem chegando" (balão, bolinha e som) vem SEMPRE, 1x por visita. Faixa e pop-up de saída: no máximo um deles, e nenhum se o aviso já chegou.
+// Os dois nunca ficam um em cima do outro. Quem já tocou num link do canal não recebe nada.
 // "Visita" = a aba aberta (sessionStorage): o tempo do apito soma entre as páginas.
 (function () {
   var zap = document.querySelector('.zapf'); if (!zap) return;
-  var TEMPO_APITO = 25000, ROLAGEM = 0.35; // apito depois de 25 s de navegação; faixa depois de rolar 35% da página
+  var TEMPO_APITO = 25000, ROLAGEM = 0.35; // mensagem depois de 25 s de navegação; faixa depois de rolar 35% da página
   var faixa = document.querySelector('.pf'), saida = document.querySelector('.ps'), bola = zap.querySelector('b'), balao = zap.querySelector('span');
   var mem = {}, le = function (k) { try { return sessionStorage.getItem(k); } catch (e) { return mem[k] || null; } }, grava = function (k, v) { mem[k] = v; try { sessionStorage.setItem(k, v); } catch (e) {} };
   var chegou = Date.now(), inicio = +le('arena_ini') || chegou; grava('arena_ini', String(inicio));
@@ -73,10 +74,11 @@
 
   // ---- apito: bolinha "1" + som feito na hora (sem arquivo). O navegador só libera som depois de um clique, toque ou tecla.
   var ctx = null, EV = ['click', 'touchend', 'keydown'];
-  var falta = function () { return !le('arena_som') && !le('arena_zap') && (!le('arena_aviso') || le('arena_aviso') === 'apito'); };
+  var falta = function () { return !le('arena_som') && !le('arena_zap'); };
+  var some = 0, mostra = function () { balao.hidden = false; clearTimeout(some); some = setTimeout(function () { balao.hidden = true; }, 15000); };
   var apita = function () {
-    if (!ctx || ctx.state !== 'running' || le('arena_aviso') !== 'apito' || !falta()) return;
-    grava('arena_som', '1'); solta();
+    if (!ctx || ctx.state !== 'running' || !le('arena_msg') || !falta() || aberto() || (faixa && !faixa.hidden)) return;
+    grava('arena_som', '1'); solta(); mostra(); // se o som só foi liberado agora, o balão volta junto
     [[880, 0], [1318, 0.13]].forEach(function (n) {
       var o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + n[1];
       o.type = 'sine'; o.frequency.value = n[0];
@@ -93,13 +95,15 @@
   };
   var solta = function () { EV.forEach(function (n) { removeEventListener(n, libera, true); }); };
   if (falta()) EV.forEach(function (n) { addEventListener(n, libera, true); });
-  if (le('arena_aviso') === 'apito' && !le('arena_zap')) bola.hidden = false;
+  if (le('arena_msg') && !le('arena_zap')) bola.hidden = false;
+  var faixaDesde = 0; // a faixa fica pelo menos 15 s; depois sai para a mensagem chegar
   var toca = function () {
-    if (le('arena_aviso') || le('arena_zap')) return;
-    if (document.hidden || aberto() || (cookies() && estreito())) return void setTimeout(toca, 4000);
-    usa('apito'); bola.hidden = false; balao.hidden = false; setTimeout(function () { balao.hidden = true; }, 8000); apita();
+    if (le('arena_msg') || le('arena_zap')) return;
+    if (document.hidden || aberto() || (cookies() && estreito()) || (faixa && !faixa.hidden && Date.now() - faixaDesde < 15000)) return void setTimeout(toca, 3000);
+    if (faixa) fecha();
+    grava('arena_msg', '1'); usa('apito'); bola.hidden = false; mostra(); apita();
   };
-  if (!le('arena_aviso')) setTimeout(toca, Math.max(5000, TEMPO_APITO - (chegou - inicio)));
+  if (!le('arena_msg')) setTimeout(toca, Math.max(5000, TEMPO_APITO - (chegou - inicio)));
 
   // ---- faixa de rolagem (não entra onde já existe a barra fixa de canais, como em /ofertas)
   var fecha = function () { faixa.hidden = true; document.body.classList.remove('com-pf'); };
@@ -108,7 +112,7 @@
       if (le('arena_aviso') || le('arena_zap')) return removeEventListener('scroll', rola);
       var tudo = document.documentElement.scrollHeight - innerHeight;
       if (Date.now() - chegou < 4000 || scrollY < 300 || scrollY < tudo * ROLAGEM || cookies() || aberto()) return;
-      removeEventListener('scroll', rola); usa('faixa'); faixa.hidden = false; document.body.classList.add('com-pf');
+      removeEventListener('scroll', rola); usa('faixa'); faixaDesde = Date.now(); faixa.hidden = false; document.body.classList.add('com-pf');
     };
     addEventListener('scroll', rola, { passive: true });
     faixa.querySelector('button').onclick = fecha;

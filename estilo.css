@@ -303,10 +303,12 @@ html[data-tema=claro] .chv i .i-sol{opacity:1;transform:none}
 .zapf{position:fixed;right:14px;bottom:14px;z-index:28;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 8px 22px #0007}
 .zapf svg{width:34px;height:34px}.zapf:hover{filter:brightness(1.08)}
 .zapf b{position:absolute;top:-3px;right:-3px;min-width:22px;height:22px;border-radius:50%;background:#e5202b;color:#fff;font:800 13px/22px Montserrat,MontReserva,sans-serif;text-align:center;border:0}
-.zapf span{position:absolute;right:68px;top:50%;transform:translateY(-50%);width:max-content;max-width:min(240px,calc(100vw - 100px));background:#fff;color:#14201a;border-radius:12px 12px 2px 12px;padding:9px 12px;font:600 14px/1.3 Montserrat,MontReserva,sans-serif;box-shadow:0 6px 18px #0006}
+.zapf span{position:absolute;right:0;bottom:70px;width:max-content;max-width:min(260px,calc(100vw - 28px));background:#fff;color:#14201a;border-radius:12px 12px 2px 12px;padding:9px 13px 7px;text-align:left;font:500 14px/1.35 Montserrat,MontReserva,sans-serif;box-shadow:0 8px 24px #0007;transform-origin:100% 100%;animation:msg .35s}.zapf span strong{display:block;color:#0b7a4b;font-size:13px;font-weight:800}.zapf span small{display:block;text-align:right;color:#6b7770;font-size:11px}
+@keyframes msg{from{opacity:0;transform:translateY(12px) scale(.85)}}@media(prefers-reduced-motion:reduce){.zapf span{animation:none}}
 .zapf [hidden],.pf[hidden]{display:none}
+@media(min-width:821px){body.av:has(.rd) :is(.zapf,.pf){bottom:14px}}
 body:has(.tp details[open]) .zapf{display:none}.ps h2:focus{outline:0}
-body:has(.rd) .zapf{bottom:calc(80px + env(safe-area-inset-bottom))}body.vtp .zapf{bottom:calc(88px + env(safe-area-inset-bottom))}
+body:has(.rd) .zapf{bottom:calc(72px + env(safe-area-inset-bottom))}body.vtp .zapf{bottom:calc(88px + env(safe-area-inset-bottom))}
 .pf{position:fixed;left:10px;right:10px;bottom:10px;z-index:29;max-width:540px;margin:0 auto;display:flex;align-items:center;gap:10px;background:#0f5a2c;color:#fff;border:1px solid #ffffff2e;border-radius:14px;padding:10px 6px 10px 14px;box-shadow:0 10px 28px #0008;font-family:Montserrat,MontReserva,sans-serif;animation:chega .3s}
 body:has(.rd) .pf{bottom:calc(76px + env(safe-area-inset-bottom))}
 .pf p{flex:1;margin:0;font:500 13px/1.35 Montserrat,MontReserva,sans-serif}.pf p strong{display:block;font-size:14px}
