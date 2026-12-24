@@ -202,7 +202,13 @@ a.msg{position:relative;color:#fff;text-decoration:none;padding-right:84px;min-h
 /* ganchos do canal no blog + tabela dos guias (12/12/2026) */
 .post p.cta-linha{display:flex;gap:10px;align-items:flex-start;font-size:15px!important;line-height:1.5!important;background:#2AABEE1f;border-radius:10px;padding:10px 14px;margin:16px 0}
 .post p.cta-linha .ic{flex:none;margin-top:3px;color:#2AABEE}
-.post .cta-meio p.cta-2{font-size:14px;margin-top:10px;opacity:.9}
+.post .cta-meio p.cta-2{font-size:14px;margin-top:18px;opacity:.9}
+/* par Telegram + WhatsApp das caixas do blog: mesmo tamanho; um embaixo do outro no celular, lado a lado na tela larga (24/12/2026) */
+.cta-post>b+p{margin-top:12px}
+.botoes{display:grid;grid-auto-rows:1fr;gap:12px;max-width:340px;margin:20px auto 0}
+.botoes .botao{margin:0;gap:0;padding:16px 8px;font-size:17px;letter-spacing:.2px;line-height:1.25;text-align:center;text-wrap:balance}
+@media(max-width:699px){.botoes .botao{padding:16px 22px}}
+@media(min-width:700px){.botoes{grid-auto-flow:column;grid-auto-columns:1fr;gap:16px;max-width:640px}}
 .post .tab{overflow-x:auto;margin:18px 0}.post .tab table{border-collapse:collapse;width:100%}
 .post .tab th,.post .tab td{text-align:left;padding:10px 12px;border-bottom:1px solid #ffffff24;font:500 16px/1.4 Montserrat,MontReserva,system-ui,sans-serif}
 .post .tab th{color:#ffd54a;font-weight:700}
