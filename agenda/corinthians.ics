@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Arena Futebol//pt-BR
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:401936667@arenafutebolofertas.com.br
+DTSTAMP:20270109T190000Z
+DTSTART:20270109T190000Z
+DTEND:20270109T210000Z
+SUMMARY:Corinthians x Novorizontino (Paulistão)
+DESCRIPTION:Onde passa: TNT\, HBO Max. Horário conferido em arenafutebolofertas.com.br/blog/time/corinthians/
+LOCATION:Neo Química Arena
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:O jogo começa em 30 minutos
+END:VALARM
+END:VEVENT
+END:VCALENDAR

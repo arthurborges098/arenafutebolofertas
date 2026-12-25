@@ -13,6 +13,18 @@
   // menu fecha ao tocar fora ou com Esc
   var m = document.querySelector('.tp details');
   if (m) { document.addEventListener('click', function (e) { if (m.open && !m.contains(e.target)) m.open = false; }); document.addEventListener('keydown', function (e) { if (e.key === 'Escape') m.open = false; }); }
+  // página inicial: o painel do time escolhido sai do <template>; filtro "De graça"; contagem de dias (blog/inicio.cjs)
+  var mt = $('meu-time');
+  if (mt) {
+    var casa = mt.querySelector('.casa'), mostraTime = function (id) { var t = id && mt.querySelector('template[data-de="' + id + '"]'); casa.textContent = ''; mt.classList.toggle('tem', !!t); if (t) { casa.appendChild(t.content.cloneNode(true)); casa.querySelector('.tr').onclick = function () { mostraTime(null); }; } };
+    mostraTime(meu);
+    mt.addEventListener('click', function (e) { var a = e.target.closest('a[data-time]'); if (!a || !mt.querySelector('template[data-de="' + a.dataset.time + '"]')) return; e.preventDefault(); meu = a.dataset.time; try { localStorage.setItem(K, meu); } catch (x) {} mostraTime(meu); });
+    document.querySelectorAll('[data-f]').forEach(function (b, i, l) { b.onclick = function () { document.querySelector('.tvs').classList.toggle('gratis', !!b.dataset.f); l.forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); }; });
+    var hj = new Date(), h0 = Date.UTC(hj.getFullYear(), hj.getMonth(), hj.getDate()), dias = function (s) { return Math.round((Date.parse(s) - h0) / 864e5); };
+    document.querySelectorAll('[data-faltam]').forEach(function (b) { var n = dias(b.dataset.faltam); if (n >= 0) { b.textContent = n; b.nextSibling.textContent = n === 1 ? 'dia' : 'dias'; } });
+    document.querySelectorAll('[data-hoje]').forEach(function (s) { var n = dias(s.dataset.hoje); if (n === 0) s.textContent = 'hoje'; });
+    document.querySelectorAll('[data-ate]').forEach(function (s) { if (Date.now() > Date.parse(s.dataset.ate)) s.remove(); }); // 3 h depois do início some, mesmo sem placar
+  }
   // abas da página do time
   if ($('s-jogos')) { var aba = function () { var j = location.hash === '#jogos'; $('s-jogos').hidden = !j; $('s-ultimas').hidden = j; document.querySelectorAll('.ab a').forEach(function (a, i) { var on = (i === 1) === j; a.className = on ? 'on' : ''; if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); }; addEventListener('hashchange', aba); aba(); }
   // faixas de jogos e de filtros no computador: arrastar com o mouse, setas e roda. O toque do celular continua o do navegador.

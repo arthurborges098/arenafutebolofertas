@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Arena Futebol//pt-BR
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:401937554@arenafutebolofertas.com.br
+DTSTAMP:20270115T003000Z
+DTSTART:20270115T003000Z
+DTEND:20270115T023000Z
+SUMMARY:Flamengo x Boavista (Carioca)
+DESCRIPTION:Onde passa: sportv\, Premiere. Horário conferido em arenafutebolofertas.com.br/blog/time/flamengo/
+LOCATION:Mangueirão\, em Belém
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:O jogo começa em 30 minutos
+END:VALARM
+END:VEVENT
+END:VCALENDAR
