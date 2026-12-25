@@ -71,13 +71,9 @@
   function aviso() {
     if (document.getElementById('aviso-cookies')) return;
     var d = document.createElement('div'); d.id = 'aviso-cookies';
-    d.setAttribute('style', 'position:fixed;left:10px;right:10px;bottom:' + ((document.querySelector('.rd') || {}).offsetHeight ? 92 : 10) + 'px;z-index:99;max-width:520px;margin:0 auto;' +
-      'background:#111;color:#fff;border:1px solid #ffd54a55;border-radius:12px;padding:12px 14px;font:14px/1.4 system-ui,Arial,sans-serif;' +
-      'box-shadow:0 8px 24px #000a;display:flex;gap:10px;align-items:center;flex-wrap:wrap');
-    d.innerHTML = '<span style="flex:1;min-width:200px">Usamos cookies para medir visitas e melhorar os anúncios. ' +
-      '<a href="/privacidade/" style="color:#ffd54a">Saiba mais</a></span>' +
-      '<button data-r="nao" style="background:none;color:#fff;border:1px solid #fff6;border-radius:8px;padding:8px 12px;cursor:pointer">Recusar</button>' +
-      '<button data-r="sim" style="background:#ffd54a;color:#111;border:0;border-radius:8px;padding:8px 14px;font-weight:800;cursor:pointer">Aceitar</button>';
+    d.setAttribute('role', 'region'); d.setAttribute('aria-label', 'Aviso de cookies'); // visual em estilo.css
+    d.innerHTML = '<div><p>Aceita cookies de medição e anúncio? <a href="/privacidade/">Saiba mais</a></p>' +
+      '<button type="button" data-r="nao">Recusar</button><button type="button" data-r="sim">Aceitar</button></div>';
     d.addEventListener('click', function (e) {
       var r = e.target.getAttribute && e.target.getAttribute('data-r');
       if (!r) return;
