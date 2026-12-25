@@ -1,8 +1,9 @@
 /* Central de tabelas (blog/tabelas/paginas.cjs). Celular primeiro; o tema claro fica no fim. */
 .central{--cartao-t:#ffffff0d;--sobe:#4ade80;--meio:#60a5fa;--cai:#ff7b7b}
-.camps{display:flex;flex-wrap:nowrap!important;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.camps{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 10px}
 .camps a{flex:none;padding:9px 14px;border-radius:999px;border:1px solid var(--borda);color:var(--txt);text-decoration:none;font:700 14px/1 Montserrat,MontReserva,system-ui,sans-serif}
 .camps a.on{background:#ffd54a;border-color:#ffd54a;color:#04120a}
+@media(max-width:560px){.camps{gap:6px}.camps a{padding:8px 11px;font-size:13px}}
 .filtros{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 4px;align-items:center}
 .filtros .seg{display:inline-flex;border:1px solid var(--borda);border-radius:10px;overflow:hidden}
 .filtros button{background:none;border:0;color:var(--txt);padding:10px 15px;font:700 14px Montserrat,MontReserva,system-ui,sans-serif;cursor:pointer;min-height:40px}

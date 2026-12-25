@@ -30,9 +30,10 @@
 <main>
 <div class="trilha" aria-label="Você está em"><a href="/">Início</a><svg class="ia ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.2 5.8 5.2 5.3a1.3 1.3 0 0 1 0 1.8l-5.2 5.3"/></svg><a href="/tabela-brasileirao/">Tabela do Brasileirão</a><svg class="ia ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.2 5.8 5.2 5.3a1.3 1.3 0 0 1 0 1.8l-5.2 5.3"/></svg><b>Tabela do Baianão</b></div><style>
 .central{--cartao-t:#ffffff0d;--sobe:#4ade80;--meio:#60a5fa;--cai:#ff7b7b}
-.camps{display:flex;flex-wrap:nowrap!important;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.camps{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 10px}
 .camps a{flex:none;padding:9px 14px;border-radius:999px;border:1px solid var(--borda);color:var(--txt);text-decoration:none;font:700 14px/1 Montserrat,MontReserva,system-ui,sans-serif}
 .camps a.on{background:#ffd54a;border-color:#ffd54a;color:#04120a}
+@media(max-width:560px){.camps{gap:6px}.camps a{padding:8px 11px;font-size:13px}}
 .filtros{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 4px;align-items:center}
 .filtros .seg{display:inline-flex;border:1px solid var(--borda);border-radius:10px;overflow:hidden}
 .filtros button{background:none;border:0;color:var(--txt);padding:10px 15px;font:700 14px Montserrat,MontReserva,system-ui,sans-serif;cursor:pointer;min-height:40px}
@@ -109,7 +110,7 @@ html[data-tema=claro] .central .aviso{border-left-color:#c99a00}
 <p class="nota">Atualização automática. Conferido em <span>25 de dezembro de 2026</span>. A Wikipédia é escrita por voluntários e pode demorar a registrar um resultado.</p>
 
 <p><a href="/jogos/">Agenda de jogos</a> · <a href="/tabela-brasileirao/historico/">Campeões do Brasileirão desde 2003</a></p>
-<script src="/tabelas.js?v=79b74c4c" defer></script>
+<script src="/tabelas.js?v=6a73a3a9" defer></script>
 </main>
 <footer>
 <a class="fav" href="https://www.google.com/preferences/favorites?q=arenafutebolofertas.com.br" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.6l2.8 5.9 6.3.8-4.6 4.4 1.2 6.3-5.7-3.1L6.3 20l1.2-6.3-4.6-4.4 6.3-.8z"/></svg>Adicionar aos favoritos do Google</a><br><img src="/img/icone-192.png?v=capi" alt="" width="44" height="44" loading="lazy"><nav class="rod" aria-label="Institucional"><a href="/sobre/">Sobre</a><a href="/como-fazemos/">Como fazemos</a><a href="/contato/">Contato</a><a href="/mercado-da-bola-2027/">Chegadas e saídas</a><a href="/busca/">Busca</a><a href="/privacidade/">Privacidade</a><a href="/termos/">Termos de uso</a><a href="/privacidade/#cookies" data-cookies>Preferências de cookies</a></nav><a class="rod-mail" href="mailto:contato@arenafutebolofertas.com.br">contato@arenafutebolofertas.com.br</a><br><span class="rod-canais">Ofertas oficiais: <a href="https://t.me/arenafutebolofertas" rel="noopener">Telegram</a> · <a href="https://whatsapp.com/channel/0029VbA0qUJHLHQTUKWjwP3k" rel="noopener">WhatsApp</a></span><br>© Arena Futebol. Projeto independente, sem vínculo com clubes ou lojas.

@@ -44,6 +44,7 @@
   var caixa = um('.meut'), lista = caixa && um('select', caixa);
   function marca() {
     var meu = guarda('arena_tab_time'), id = guarda('arena_time');
+    if (meu && !um('.central [data-t="' + meu + '"]')) meu = null; // guardado de outro campeonato: vale o do site
     all('.central [data-t]').forEach(function (e) { e.classList.toggle('meu', meu === null || meu === undefined ? !!id && e.getAttribute('data-id') === id : e.getAttribute('data-t') === meu); });
     return meu === null || meu === undefined ? (um('.temp:not([hidden]) [data-id="' + id + '"]') || { getAttribute: function () { return ''; } }).getAttribute('data-t') : meu;
   }
@@ -56,6 +57,7 @@
     lista.textContent = '';
     [['', 'Nenhum']].concat(times).forEach(function (t) { var o = document.createElement('option'); o.value = t[0]; o.textContent = t[1]; lista.appendChild(o); });
     lista.value = marca() || '';
+    if (lista.selectedIndex < 0) lista.value = ''; // o time guardado não joga este campeonato
   }
   if (lista) lista.onchange = function () { guarda('arena_tab_time', lista.value); marca(); };
   var h = location.hash.match(/^#([ta])(\d{4})$/);
