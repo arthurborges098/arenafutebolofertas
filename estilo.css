@@ -163,6 +163,8 @@ body.post,body.post main,body.post p,body.post li,body.post h1,body.post h2,body
 .guia{display:flex;gap:14px;align-items:flex-start;margin-top:26px}.guia>.ic{width:28px;height:28px;color:var(--amarelo)}.guia p{margin-top:4px}
 .post .meta a{color:#fff}
 a.card{color:#fff;text-decoration:none;display:block}a.card:hover{border-color:var(--amarelo)}
+a.card small{display:block;margin-top:6px;font-weight:500;font-size:13px;line-height:1.35;opacity:.8}
+.post .lg-guias{list-style:none;padding:0;margin:12px 0 0}.lg-guias li{padding:12px 0;border-bottom:1px solid #ffffff1f}.lg-guias a{font-weight:700;color:#ffd54a}.lg-guias small{display:block;margin-top:4px;font-size:14px;line-height:1.45;opacity:.85}
 
 /* VITRINE da /ofertas (03/12/2026): ofertas na própria página, gerada por vitrine.cjs */
 .cta-of{display:inline-flex;align-items:center;justify-content:center;margin-top:18px;padding:18px 30px;border-radius:999px;background:#ffd400;color:#111;font:800 21px Inter,sans-serif;text-decoration:none;box-shadow:0 8px 24px #ffd40055;animation:respira 2.2s ease-in-out infinite}
@@ -343,7 +345,8 @@ html[data-tema=claro] :is(.trilha a,.post .meta a,.post .tab td a){color:var(--t
 html[data-tema=claro] .tags a{background:#0000000f;color:var(--txt)}
 html[data-tema=claro] .post :is(article p a:not(.botao):not(.pill),p.leia-tb a){color:var(--destaque)}
 html[data-tema=claro] .post p.leia-tb{border-left-color:#e0a800}
-html[data-tema=claro] .post .tab th{color:var(--destaque)}
+html[data-tema=claro] .post .tab th{color:var(--destaque)}html[data-tema=claro] .post .tab td a{color:var(--destaque);text-decoration-color:currentColor}
+html[data-tema=claro] .lg-guias a{color:var(--destaque)}html[data-tema=claro] .lg-guias li{border-bottom-color:var(--borda)}
 html[data-tema=claro] .post .tab :is(th,td){border-bottom-color:var(--borda)}
 html[data-tema=claro] .post p.cta-linha{background:#2AABEE22}
 html[data-tema=claro] .pill{background:#ffd54a55;border-color:#c99a00;color:#4d3b00}
