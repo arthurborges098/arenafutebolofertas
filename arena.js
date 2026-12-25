@@ -22,6 +22,7 @@
     document.querySelectorAll('[data-f]').forEach(function (b, i, l) { b.onclick = function () { document.querySelector('.tvs').classList.toggle('gratis', !!b.dataset.f); l.forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); }; });
     var hj = new Date(), h0 = Date.UTC(hj.getFullYear(), hj.getMonth(), hj.getDate()), dias = function (s) { return Math.round((Date.parse(s) - h0) / 864e5); };
     document.querySelectorAll('[data-faltam]').forEach(function (b) { var n = dias(b.dataset.faltam); if (n >= 0) { b.textContent = n; b.nextSibling.textContent = n === 1 ? 'dia' : 'dias'; } });
+    var rs = mt.parentNode.querySelector('[data-resumo]'); if (rs && dias(rs.dataset.resumo) < 0) rs.textContent = 'Resumo de ' + rs.textContent.toLowerCase(); // site montado ontem: diz de que dia é
     document.querySelectorAll('[data-hoje]').forEach(function (s) { var n = dias(s.dataset.hoje); if (n === 0) s.textContent = 'hoje'; });
     document.querySelectorAll('[data-ate]').forEach(function (s) { if (Date.now() > Date.parse(s.dataset.ate)) s.remove(); }); // 3 h depois do início some, mesmo sem placar
   }

@@ -47,3 +47,4 @@ body.hm.av main h2{margin:0;letter-spacing:-.4px}body.hm.av main .painel h2{disp
 @media(min-width:900px){.hm .tp{max-width:1212px}.hm .tri .sup{align-items:center}.hm .sup.topo .vs b{font-size:60px}}
 /* celular: o que está abaixo da primeira tela só é desenhado quando chega perto (menos travada ao abrir) */
 @media(max-width:899px){.hm :is(.tvs,.ata,.mer,.sup.cx,.tab,.eu,.nots>ul){content-visibility:auto;contain-intrinsic-size:auto 420px}.varal a:nth-child(n+6){content-visibility:auto;contain-intrinsic-size:86px 92px}}
+@media(min-width:900px){.hm .t2 .sup .vs .k{width:150px;height:150px}.hm .t2 .sup .vs b{font-size:84px}.hm .t2 .sup h2{font-size:28px!important}.hm .t2 .sup>p{font-size:18px}.hm .t2 .sup>.bt{align-self:center}}
