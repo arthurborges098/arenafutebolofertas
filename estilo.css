@@ -442,3 +442,10 @@ html[data-tema=claro] :is(.mv small,.l .tv,.agd .cp .tv){color:var(--cinza)}
 }
 html[data-tema=claro] .post .tab.cartoes.rank td:nth-child(1){color:var(--destaque)}html[data-tema=claro] .post .tab.cartoes tr{background:#00000008}html[data-tema=claro] .post .tab.cartoes td::before{color:var(--destaque)}
 html[data-tema=claro] .post .autor img,html[data-tema=claro] .autor-topo img{background:#00000010}
+
+/* LISTAS DO TEXTO (dono, 26/12/2026): o reset `*{margin:0;padding:0}` zerava o recuo da lista e o recuo vinha só de margem; com isso a bolinha (marcador "outside") caía fora da caixa da lista e não aparecia, e os itens e o parágrafo seguinte ficavam colados. Recuo por padding, espaço entre itens e depois da lista. Só listas soltas do texto do post: fontes, mais lidas e listas de cartões ficam como estavam. */
+.post article>ul,.post article>ol{margin:12px 0 20px;padding-left:26px}
+.post article>ul{list-style:disc outside}.post article>ol{list-style:decimal outside}
+.post article>ul>li,.post article>ol>li{margin-top:8px}.post article>ul>li:first-child,.post article>ol>li:first-child{margin-top:0}
+.post article>ul>li::marker,.post article>ol>li::marker{color:var(--amarelo)}
+html[data-tema=claro] .post article>:is(ul,ol)>li::marker{color:var(--destaque)}
