@@ -180,6 +180,9 @@ function mostrar(D) {
     card('🌐', 'Visitas no site (7 dias)', nf(G?.sessoes ?? D.clarity?.sessoes), linha(gdias, COR.site), COR.site),
     card('🖱️', 'Cliques p/ canal ou loja', nf(G?.cliques_canal), `<span class="chip">${nf(G?.usuarios)} pessoa(s) no site</span>`, COR.telegram),
     card(icone('telegram', 24), 'Membros do Telegram', nf(D.telegram?.membros), delta(hs('telegram')) + linha(hs('telegram'), COR.telegram), COR.telegram),
+    (() => { const R2 = D.dr || {}, pts = (R2.historico || []).map((x) => ({ d: x.d, v: x.dr })), cred = '<small class="mut" style="display:block;margin-top:6px"><a href="https://ahrefs.com/" target="_blank" rel="noopener">Classificação de domínio da Ahrefs</a> (Domain Rating by <a href="https://ahrefs.com/" target="_blank" rel="noopener">Ahrefs</a>)</small>';
+      const tem = R2.dr != null, nota = tem ? '' : `<span class="chip">${R2.sem_chave ? 'aguardando chave' : R2.erro ? 'sem leitura ainda' : 'aguardando 1ª leitura'}</span>`;
+      return card('🏆', 'Autoridade do site (DR)', tem ? R2.dr + '<small> /100</small>' : '—', nota + (pts.length > 1 ? delta(pts) + linha(pts, '#ffd54a') : '') + cred, '#ffd54a'); })(),
     card('💰', 'Comissão no mês', brl(MES.voltou), `<span class="chip">${brl(MES.pendente)} pendente</span>`, '#3ddc84'),
     card('💸', 'Gasto no mês', brl(MES.total), `<span class="chip ${saldo < 0 ? 'dn' : 'up'}">saldo ${brl(saldo)}</span>`, '#ff6b6b'),
   ].join('')}</div>`;
