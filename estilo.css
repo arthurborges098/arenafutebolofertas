@@ -417,3 +417,28 @@ html[data-tema=claro] :is(.mv small,.l .tv,.agd .cp .tv){color:var(--cinza)}
 /* o que está fora da tela só é desenhado ao rolar: a página abre sem travar (25/12/2026) */
 .post article>:nth-child(n+14),aside.leia,.vizinhos,.feed>.f:nth-child(n+6){content-visibility:auto;contain-intrinsic-size:auto 160px}
 .post .pragenda{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;font-weight:600;font-size:15px}.post .pragenda a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--borda);color:var(--txt);text-decoration:none;font-weight:700}
+
+/* AUTOR (dono, 26/12/2026): quadro no fim do post, página do autor e tabela larga em cartões no celular */
+.post .autor{display:flex;gap:16px;align-items:center;margin-top:28px}
+.post .autor img,.autor-topo img{border-radius:50%;object-fit:cover;flex:none;background:#ffffff14}
+.post .autor img{width:96px;height:96px}
+.post .autor small{display:block;font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--suave)}
+.post .autor b{display:block;font-size:19px;margin:2px 0 6px}.post .autor b a{color:inherit;text-decoration:none}
+.post .autor p{font-size:15px!important;line-height:1.5!important;margin:0}
+.autor-topo{text-align:center;margin:8px 0 28px}.autor-topo img{width:160px;height:160px}
+.autor-topo h1{margin:16px 0 10px}.autor-topo p{max-width:560px;margin:0 auto;line-height:1.6}
+@media(max-width:560px){.post .autor{align-items:flex-start;gap:12px}.post .autor img{width:72px;height:72px}}
+@media(max-width:700px){
+.post .tab.cartoes{overflow:visible}.post .tab.cartoes table,.post .tab.cartoes tbody{display:block}.post .tab.cartoes thead{display:none}
+.post .tab.cartoes tr{display:block;border:1px solid var(--borda);border-radius:14px;padding:10px 14px;margin:0 0 12px;background:#ffffff08}
+.post .tab.cartoes td{display:flex;align-items:baseline;justify-content:space-between;gap:14px;border:0;padding:5px 0;font-size:15px;text-align:right;white-space:normal!important}
+.post .tab.cartoes td::before{content:attr(data-r);flex:none;max-width:46%;text-align:left;font-weight:700;color:#ffd54a}
+.post .tab.cartoes td:first-child{font-weight:800;font-size:16px}
+.post .tab.cartoes.rank tr{display:flex;flex-wrap:wrap;align-items:baseline}
+.post .tab.cartoes.rank td{flex:0 0 100%}
+.post .tab.cartoes.rank td:nth-child(-n+2)::before{display:none}
+.post .tab.cartoes.rank td:nth-child(1){flex:0 0 auto;margin-right:10px;color:#ffd54a;font-size:18px}
+.post .tab.cartoes.rank td:nth-child(2){flex:1 0 0;justify-content:flex-start;text-align:left;font-size:18px}
+}
+html[data-tema=claro] .post .tab.cartoes.rank td:nth-child(1){color:var(--destaque)}html[data-tema=claro] .post .tab.cartoes tr{background:#00000008}html[data-tema=claro] .post .tab.cartoes td::before{color:var(--destaque)}
+html[data-tema=claro] .post .autor img,html[data-tema=claro] .autor-topo img{background:#00000010}
