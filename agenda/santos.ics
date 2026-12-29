@@ -9,6 +9,7 @@ DTSTART:20270110T190000Z
 DTEND:20270110T210000Z
 SUMMARY:Santos x Guarani (Paulistão)
 DESCRIPTION:Onde passa: TNT\, HBO Max. Horário conferido em arenafutebolofertas.com.br/blog/time/santos/
+LOCATION:Estádio Municipal Dr. Mário Martins Pereira
 BEGIN:VALARM
 TRIGGER:-PT30M
 ACTION:DISPLAY
